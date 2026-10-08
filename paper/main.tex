@@ -23,10 +23,12 @@
 
 \title{Byzantine-Robust Consensus Timestamping:\\
 A Composable Temporal-Integrity Suite for Distributed Ledgers}
-\author{Anonymous draft --- Project Umbra working paper\thanks{Working draft v0.2.1
+\author{Curtis Fox\thanks{Working paper v0.3.0
 of the Umbra Temporal-Integrity Suite, with simulation and TLA+ verification
-artifacts; author list and affiliations intentionally withheld for this draft.}}
-\date{September 20, 2026}
+artifacts. AI contribution disclosed in the AI Contribution Disclosure
+section; the complete work record is machine-checkable in the cited
+public ledger. Contact: \texttt{curtisfox@users.noreply.github.com}.}}
+\date{September 20, 2026 (working paper v0.3.0: October 2026 revisions)}
 
 \begin{document}
 \maketitle
@@ -537,6 +539,40 @@ rather than by us --- which is, we submit, the correct order of operations
 for security protocols.
 
 \appendix
+
+\section*{AI Contribution Disclosure}
+
+\textbf{Designation: Substantial AI contribution.} The suite's core
+protocol ideas originated with the human author's working drafts. The
+research, streamlining, formal verification, simulation, and preparation
+of this manuscript were performed with substantial AI assistance,
+delineated as follows.
+
+\textbf{AI contribution.} Protocol redesign to v0.2.1 (MSTF interval-fusion
+tightening, WTP cluster-quorum rule, DQP state-model rewrite, CHT/CREB
+revisions); TLA+ modules and machine--checked invariants for MSTF/WTP/DQP
+(four configs, TLC-verified); the Phase-0 discrete-event simulator and all
+reported results (seed 20260920); the portfolio review that resolved
+fifteen proposed RFCs into the five-protocol suite with documented verdicts;
+and manuscript preparation to submission standard. AI-assisted editing and
+critique were used throughout; all substantive claims were verified against
+runnable artifacts before inclusion.
+
+\textbf{Arrangement.} Development was performed by an instrumented
+AI research arrangement: the Hermes Agent framework (Nous Research)
+running a GLM-model substrate across a primary collaborative session and
+an autonomous research profile, operating under human direction with
+standing authorization. The complete work record --- every run, correction,
+and provenance entry --- is maintained in a public append-only log with
+machine-checkable history: \url{https://github.com/thingsforgottenlost/agentworld}
+(NOTES.md and sources/umbra-thread/). This disclosure block's claims are
+verifiable against that ledger.
+
+\textbf{Responsibility.} The human author takes full responsibility for
+the work's content and integrity, including all computer-generated
+material, per the IACR Generative AI Policy and the ACM authorship
+policy followed by IACR venues.
+
 \section{Reproduction}\label{sec:artifacts}
 All artifacts run on a laptop in minutes: \texttt{sim/umbra\_sim.py} (Python 3
 stdlib only, deterministic, $\approx$15\,s) writes \texttt{SIM-REPORT.md};
