@@ -1,0 +1,3257 @@
+WHITE PAPER I
+=============
+
+PROJECT UMBRA XX
+================
+
+The Sun-Powered, Water-Cooled, Quantum-Secure Compute Network
+-------------------------------------------------------------
+
+The Accessible Edition — For Education & Investment Pitching
+
+### Executive Summary
+
+Project Umbra XX builds the physical infrastructure for the next generation of AI — a global network of autonomous, off-grid computers that generate AI compute and clean drinking water, powered by sunlight, protected against cyber and physical attack, and connected by both fiber optics and satellites.
+
+Each node is a self-contained micro-ecosystem: sunlight in, AI compute and clean water out. The nodes run on a new kind of chip that is radically more energy-efficient than today's graphics processors, are shielded against electromagnetic attack, and coordinate through an immutable, timestamped ledger distributed across redundant, independent machines.
+
+The result is an AI network that is cheaper, greener, and — critically — cannot be switched off, dragged, or corrupted by any single government, corporation, or attacker.
+
+### The Problem: AI's Hidden Costs
+
+Today's AI has three serious problems:
+
+1. It's draining the power grid. Training and running AI models consumes enormous electricity. The world's most powerful AI chips are hungry, and the demand is growing faster than the grid can supply it.
+
+2. It's centralized. AI compute is controlled by a handful of giant companies. If their servers go down, or a government restricts access, the AI stops. This creates a single point of control — and a single point of failure.
+
+3. It's wasteful. Traditional AI chips are incredibly inefficient at certain tasks. Many real-world problems — predicting risk, generating images, optimizing delivery routes — are probabilistic (they involve uncertainty). Running these on chips designed for deterministic math is like using a sledgehammer to crack a nut.
+
+### The Vision: Compute Where the Sun Shines
+
+Project Umbra XX's answer is elegantly simple: don't ship electricity to the computers — put the computers where the energy is.
+
+Each "Umbra Node" is an autonomous unit that:
+
+-   Generates its own power from a massive solar array, with battery storage and hydrogen backup for night and cloudy days.
+-   Cools itself with a closed-loop recycled-water system that captures waste heat.
+-   Uses that waste heat to desalinate water — producing clean drinking water as a byproduct.
+-   Runs on next-generation chips that are up to 1000× more energy-efficient than GPUs for the right tasks.
+-   Is shielded against electromagnetic attack and connected via both fiber optics and satellites so it can never be cut off.
+
+Deploy these nodes in deserts, remote coasts, and islands, and you create a global compute grid powered by nothing but sunlight and water — while producing fresh water as a public good.
+
+### Understanding the Core Technology (Without the Jargon)
+
+#### Thermodynamic Computing: Harnessing Randomness Instead of Fighting It
+
+Normal computers spend enormous energy suppressing randomness (noise) to get exact answers. But many important problems are inherently random — think of predicting the weather or the stock market.
+
+Thermodynamic chips flip this idea. Instead of fighting randomness, they use it. They harness the natural thermal fluctuations in electronics as a computational resource, sampling from probability distributions almost for free. This is dramatically more energy-efficient for probabilistic tasks — and it produces true physical randomness that can't be predicted or faked.
+
+> Analogy: A traditional computer computes a weather forecast by doing billions of exact calculations. A thermodynamic chip "grows" the answer the way nature does — by letting random fluctuations settle into the most likely outcome.
+
+#### Proof-of-Entropy: Useful Work That Secures the Network
+
+Blockchains need a way to agree on what's true. Bitcoin uses "Proof-of-Work" — computers solving useless math puzzles.
+
+Proof-of-Entropy (PoE) is different: validators must perform a genuinely useful probabilistic computation — like sampling from a complex statistical distribution — and prove they did it. The network verifies the results using statistical tests.
+
+This means:
+
+-   The "work" that secures the network is useful, not wasteful.
+-   The randomness comes from real physics (thermal entropy), making it truly unpredictable and tamper-proof.
+-   This randomness powers everything from provably-fair lotteries to AI models that understand uncertainty.
+
+### The Three-Tier Architecture: Three Specialists, One Team
+
+Each node uses three different kinds of computing, each doing what it's physically best at:
+
+    ┌─────────────────────────────────────────────────┐
+    │  TIER 1: THE SAMPLER — Thermodynamic chip        │
+    │  Generates true randomness & probabilistic       │
+    │  samples (the "physics" of the network)          │
+    ├─────────────────────────────────────────────────┤
+    │  TIER 2: THE ENFORCER — Custom FPGA (chip you    │
+    │  can reprogram in hardware)                      │
+    │  Validates, secures, and routes everything       │
+    │  (the "trust" of the network)                    │
+    ├─────────────────────────────────────────────────┤
+    │  TIER 3: THE SENTINEL — Neuromorphic chip        │
+    │  (brain-inspired, ultra-low-power)               │
+    │  Watches the node 24/7 for attacks and faults    │
+    │  (the "vigilance" of the network)                │
+    └─────────────────────────────────────────────────┘
+    
+
+-   The Sampler provides physics.
+-   The Enforcer provides trust and security.
+-   The Sentinel provides always-on watchfulness.
+
+Each tier's weakness is covered by another's strength — a genuinely resilient design.
+
+### The Ledger: An Immutable Chain of Timestamps
+
+The network's backbone is a distributed ledger — a shared, append-only record replicated across all the redundant nodes.
+
+Why this matters for security: every event (a block, a computation, a random sample) is timestamped by many independent nodes, each using its own clock, and frozen into a cryptographically linked chain. Because the chain is replicated across many geographically separated, off-grid, shielded machines:
+
+-   No one can rewrite history — the chain is cryptographically fixed.
+-   No one can drag time — an attacker would have to fool a majority of independent clocks at once, not just one.
+-   No one can replay old data — every record is bound to its exact position in the chain.
+
+This means the network's sense of "when things happened" is collectively agreed, not individually trusted — and the more nodes you add, the harder it becomes to attack.
+
+### Security: Defense in Depth
+
+Project Umbra XX treats security as a layered system, not a single lock:
+
+Layer
+
+What it defends against
+
+Faraday cage + magnetic shielding
+
+Electromagnetic interference, EMP attacks
+
+Stealth / low-emission design
+
+Detection & side-channel data leakage
+
+Multi-source clocks (atomic + GPS + fiber + satellite)
+
+GPS spoofing, clock dragging
+
+Immutable replicated ledger
+
+Rewriting history, replaying data, reordering events
+
+Redundant fiber + satellite links
+
+Cutting off a node, jamming
+
+Off-grid power (solar + hydrogen)
+
+Power-grid attacks, shutdowns
+
+Geographic distribution
+
+Regional disasters, political interference
+
+The philosophy: no single point of failure, no single source of trust. The defense grows stronger with every node added to the network.
+
+### What You Can Build on Umbra XX
+
+1.  Provably-fair randomness for Web3 — lotteries, gaming, NFT minting backed by real physics, not software.
+2.  Decentralized Bayesian AI — a marketplace for AI models that quantify uncertainty (insurance risk, financial modeling).
+3.  Green logistics optimization — solving routing and scheduling problems at lightning speed, powered by renewable energy.
+4.  Disaster-resilient AI — compute that stays online even when grids and fiber fail, providing critical AI for emergency response.
+5.  Clean water as a byproduct — every node produces fresh water from waste heat, turning compute infrastructure into a public utility.
+
+### The Sustainability Loop (The Moonshot)
+
+    Sunlight + Recycled Water
+            │
+            ▼
+      [Umbra Node]
+            │
+            ├──► AI Compute (sold to the network)
+            ├──► Clean Drinking Water (given to communities)
+            └──► Heat for greenhouses / district heating
+    
+
+Each node isn't just a computer — it's a micro-ecosystem that turns sunlight into intelligence and clean water. This is a genuinely circular, net-positive design, not just "carbon-neutral."
+
+### Roadmap
+
+Phase
+
+What happens
+
+Phase 0 (Simulation)
+
+Prove the consensus and security software in simulation
+
+Phase 1 (Proof of Concept)
+
+One fully off-grid, shielded, redundant node in the desert
+
+Phase 2 (Solar Grid)
+
+Scale to 100 nodes across sun-belt regions
+
+Phase 3 (Marketplace)
+
+Open the developer SDK; launch the AI marketplace
+
+Phase 4 (Global Grid)
+
+24/7 carbon-negative compute across the planet
+
+### Why This Wins
+
+-   Physics-backed security — randomness from real thermodynamics, not software, shielded from interference.
+-   Radical efficiency — chips that are 1000× more efficient for probabilistic tasks, powered by free sunlight.
+-   True sustainability — it doesn't just avoid harm; it produces clean water and heat.
+-   Unmatched resilience — shielded against EMP, immune to single points of failure, can't be switched off or dragged by any single actor.
+-   The defense scales with the network — every added node makes the whole system harder to attack.
+
+### The Pitch
+
+> "We are not building a blockchain. We are building the physical infrastructure for the next generation of AI — powered by the sun, cooled by water, secured by physics, and connected by space. Every node turns sunlight into intelligence and clean water. No single government, grid, or corporation can switch it off, drag its timeline, or corrupt its truth."
+
+WHITE PAPER II
+==============
+
+PROJECT UMBRA XX
+================
+
+Technical Architecture & Cyber-Defense Specification
+----------------------------------------------------
+
+The Detailed Edition — Systems Engineering, Cryptographic, and Adversarial Analysis
+
+### 0. Document Scope & Notation
+
+This specification formalizes the Project Umbra XX architecture: a decentralized probabilistic compute network (DePIN) built on room-temperature thermodynamic compute, a three-tier node architecture, an immutable witnessed-timestamp ledger, and a defense-in-depth electromagnetic and temporal security model.
+
+Notation:
+
+-   Let $\mathcal{N}$ be the set of nodes, $|\mathcal{N}| = N$, with quorum threshold $K$ (K-of-N).
+-   $\mathbb{T}$ = consensus time (median of witnessed timestamps).
+-   $H(\cdot)$ = collision-resistant cryptographic hash.
+-   $\sigma_x$ = threshold/multi-signature over $x$.
+-   $\mathcal{E}$ = true physical entropy source.
+-   PoE = Proof-of-Entropy.
+
+### 1. System Model & Trust Assumptions
+
+#### 1.1 Nodes
+
+Each node $n_i \in \mathcal{N}$ is an autonomous, off-grid, EM-shielded compute unit:
+
+-   Sampler tier: room-temperature thermodynamic compute (Normal CN101-class, digital CMOS) for probabilistic sampling.
+-   Enforcer tier: dual-redundant custom FPGAs providing deterministic validation, crypto, networking, and timing.
+-   Sentinel tier: neuromorphic co-processor for always-on anomaly/EMI/tamper detection.
+-   Power: solar + LiFePO₄ battery + green hydrogen fuel cell (off-grid, 24/7).
+-   Cooling: closed-loop liquid; waste heat drives desalination (net-positive utility).
+-   Comms: dual redundant paths — fiber (PTP) + LEO/GEO satellite.
+
+#### 1.2 Trust assumptions (adversarial model)
+
+-   Semi-honest majority, byzantine minority: consensus is secure against up to $f < (N-K)$ byzantine (malicious/compromised) nodes.
+-   Adaptive, resourceful adversary: can spoof GNSS, jam RF, inject EM, delay/replay messages (temporal drag), attempt clock manipulation, and conduct physical/EMP attacks.
+-   Assumption: the adversary cannot compromise a quorum of geographically-separated, independently-clocked, EM-hardened nodes simultaneously without detection (this is the security bound — see §7).
+
+#### 1.3 Security goals
+
+1.  Entropy integrity: $\mathcal{E}$ outputs are pure, unbiased, unmanipulable.
+2.  Temporal integrity: consensus time cannot be dragged, replayed, or reordered.
+3.  Immutability: ledger history cannot be rewritten, reordered, inserted, or deleted.
+4.  Availability: network survives node loss, link loss, jamming, and power-grid denial.
+
+### 2. Hardware Substrate Analysis
+
+#### 2.1 Thermodynamic compute (Sampler)
+
+Selected substrate: Normal Computing CN101-class, digital CMOS, room-temperature.
+
+-   Rationale: avoids cryogenics (Extropic/D-Wave require ~1K cooling → incompatible with off-grid deployment). Digital CMOS is manufacturable, EMP-tolerant, and supply-chain-viable (backed by Samsung Catalyst).
+-   Implements equilibration-style thermodynamic computing: result = time-averaged stationary expectation of an ergodic Markov chain, using stochastic computing (bitstreams; AND-gate multiply, OR-gate accumulate).
+-   Lattice Random Walk (LRW) discretization provides SDE/Langevin sampling for Bayesian inference, MCMC, and diffusion — directly serving the DeBayes workload.
+-   Critical caveat: CN101's on-chip randomness is currently pseudo-random (65-bit LFSR). True physical entropy requires the modular physical-noise-source interface (planned) or an external TRNG (see §3.3).
+
+#### 2.2 FPGA Enforcer (dual-redundant)
+
+-   Provides deterministic, bit-exact validation (statistical tests, ZK-circuits), network fabric (fiber↔satellite failover <50ms), crypto, and hardware PTP timestamping.
+-   Dual-lockstep (2× FPGA) so a single FPGA failure can't bias a result or halt a node.
+
+#### 2.3 Neuromorphic Sentinel
+
+-   Event-driven, near-zero-idle-power anomaly detection: EMI/jamming/spoofing signatures, Faraday-integrity, environmental/tamper monitoring.
+
+### 3. Proof-of-Entropy (PoE) Consensus
+
+#### 3.1 Objective
+
+Validators prove they performed a useful probabilistic computation. The "work" is sampling from a target distribution; verification uses statistical tests.
+
+#### 3.2 Protocol
+
+1.  Challenge: network emits a distribution $\mathcal{D}_t$ (parameterized by previous block).
+2.  Sample: validator $v$ runs $\mathcal{E}$ / thermodynamic sampler to produce sample $s \sim \mathcal{D}_t$.
+3.  Commit: $v$ commits $c = H(s ,|, \text{block}_t ,|, \text{nonce})$ early.
+4.  Reveal: $v$ reveals $(s, \text{nonce})$ in the reveal window.
+5.  Verify: nodes test $s$ against $\mathcal{D}_t$ via chi-squared / KL-divergence / Kolmogorov–Smirnov; confirm $H(s|\ldots) = c$.
+6.  Reward: valid, statistically-sound samples earn $ENTRO$ tokens.
+
+#### 3.3 Entropy sourcing (the integrity-critical design)
+
+Because CN101's on-chip randomness is pseudo-random, true physical entropy must be supplied and gated by the Enforcer:
+
+-   Source: external TRNG (Quantum Dice DISC-verified photonic p-bits, or MTJ-based TRNG).
+-   The Enforcer FPGA gates and conditions the entropy stream, verifies quality (continuous statistical monitoring), and binds it to the chain.
+-   Design rule: probabilistic compute (sampling workload) and entropy source (PoE randomness) are decoupled; the Enforcer is the sole arbiter of both.
+
+### 4. Temporal Integrity — The Witnessed Timestamped Ledger
+
+#### 4.1 Multi-source disciplined time
+
+Each node fuses four independent time references:
+
+-   GNSS (multi-constellation + Galileo OSNMA authentication)
+-   Fiber PTP / IEEE-1588 (hardware timestamped)
+-   LEO satellite timing
+-   Onboard chip-scale atomic clock (CSAC) holdover
+
+The Enforcer runs fault-tolerant fusion: if GNSS disagrees with atomic+fiber+LEO beyond tolerance $\delta_t$, GNSS is flagged spoofed and discarded. No single source can drag the node.
+
+#### 4.2 Witnessed timestamps
+
+For each event $e$ (block, entropy commitment, sample), a witness set $W_e \subseteq \mathcal{N}$ (selected deterministically by hash of prior block) independently timestamps $e$ with their fused clocks.
+
+Consensus timestamp: Te=median{ti(e):ni∈We}Te​=median{ti​(e):ni​∈We​}
+
+An event's time is accepted only if the intersection of witness timestamps has spread $\leq \delta_t$. To drag $e$'s time, the adversary must corrupt a majority of $W_e$'s independent clocks — not one node.
+
+#### 4.3 Immutable hash-chained ledger
+
+Blocks form an append-only chain: Blockt=(data,Tt,Et,H(Blockt−1),σwitnesses)Blockt​=(data,Tt​,Et​,H(Blockt−1​),σwitnesses​)
+
+-   Reorder resistance: reordering breaks the hash chain.
+-   Insertion resistance: inserting a block invalidates all successors.
+-   Deletion resistance: removing a link requires recomputing the entire suffix.
+-   Replay resistance: every record is bound to a fixed chain position; old records cannot be re-presented as new.
+
+#### 4.4 Consensus ordering without wall-clock dependence
+
+Proposer/validator selection uses cryptographic randomness + hash chaining, not timestamps:proposert+1=H(Blockt,Et)mod  Nproposert+1​=H(Blockt​,Et​)modN
+
+Thus dragging a node's clock cannot reorder or re-select anything. The chain position, not the clock, defines ordering.
+
+### 5. Cryptographic Mechanisms
+
+Mechanism
+
+Purpose
+
+Commit-reveal
+
+Bind entropy samples to a fixed chain position; drag-proof
+
+Hash chaining
+
+Immutability, ordering, replay protection
+
+Threshold/multi-signatures
+
+Witness attestation of timestamps & blocks
+
+Freshness nonces + monotonic sequence numbers
+
+Defeat temporal drag / replay
+
+ZK-proofs for statistical verification
+
+Prove samples match distribution without revealing data
+
+Authenticated GNSS (OSNMA)
+
+Detect/spoof rejection
+
+Post-quantum signatures (optional)
+
+Forward security vs quantum adversaries
+
+Drift quarantine: a node whose fused time drifts beyond $\delta_t$ is quarantined — cannot submit valid proofs/randomness until it re-syncs from ≥K peers + atomic holdover. A dragged node becomes a spectator, not a weapon.
+
+### 6. Electromagnetic Defense
+
+#### 6.1 Passive shielding
+
+-   Outer Faraday cage (RF/EMI + EMP); inner mu-metal (low-freq magnetic, protects analog entropy).
+-   Shielded, filtered penetrations on all power/coolant/I/O; fiber-only data paths (no conductive antenna paths).
+
+#### 6.2 Emission security (TEMPEST)
+
+-   Suppressed compromising emanations; filtered power/cabling; reduced RF signature (LPI/LPD) → covert, side-channel-resistant.
+
+#### 6.3 EMP/HEMP hardening
+
+-   TVS/surge suppression on all power & I/O; hardened grounding; fiber data isolation.
+
+#### 6.4 Active RF defense
+
+-   Anti-jam: spread-spectrum, frequency-hopping, directional/steered antennas, null-steering.
+-   Path diversity: LEO + GEO + terrestrial — attacker must jam all simultaneously.
+-   RF attack sensing: continuous environment monitoring triggers automatic link failover.
+
+### 7. Adversarial Bounds & Security Analysis
+
+#### 7.1 Temporal drag attack bound
+
+To drag consensus time $\mathbb{T}_e$, adversary must corrupt a majority of the witness set's independent clocks (each EM-hardened, multi-source-fused, geographically separated). With witness set size $w$ and independent clocks per node, attack cost scales as $\binom{w}{\lceil w/2 \rceil}$ combinations of geographically distributed nodes — not a single signal attack.
+
+#### 7.2 Ledger rewrite bound
+
+To rewrite history, adversary must compromise $> N - K$ redundant chain copies simultaneously (distributed, off-grid, independently-clocked). This is a supermajority attack on physical infrastructure, bounded by geographic/economic reach — and detected via honest-node fork rejection.
+
+#### 7.3 Entropy manipulation bound
+
+To bias $\mathcal{E}$, adversary must inject EM into a majority of shielded nodes' entropy paths— defeated by Faraday integrity monitoring (Sentinel) + continuous statistical verification (Enforcer).
+
+#### 7.4 Eclipse/long-range attack
+
+Isolation of one node only fools that node; consensus requires quorum of independent witnesses, and an isolated dragged node is quarantined. The network's integrity never depends on a single node's view.
+
+### 8. Redundancy & Availability
+
+Subsystem
+
+Primary
+
+Redundant
+
+Tertiary
+
+Power
+
+Solar (A/B)
+
+LiFePO₄ battery (A/B)
+
+Green hydrogen fuel cell
+
+Compute
+
+Thermodynamic sampler
+
+2× FPGA (lockstep)
+
+FPGA-only safe mode
+
+Cooling
+
+Liquid loop A
+
+Liquid loop B
+
+Passive sink
+
+Comms
+
+Fiber
+
+LEO satellite
+
+GEO satellite
+
+Security
+
+Faraday cage
+
+mu-metal cages
+
+Hardware watchdog
+
+-   K-of-N quorum: network validates with $K$ of $N$ nodes; up to $N-K$ nodes can be offline/damaged without halting.
+-   Self-healing mesh: node loss triggers neighbor workload redistribution via dual-path routing.
+
+### 9. Off-Grid Power & Thermodynamic Loop
+
+-   Sampler (CN101-class): ~50–150 W (digital CMOS, room-temp; no cryocooler).
+-   Full node sustained draw: ~400 W.
+-   Power stack: 2–3 kW solar peak + ~10 kWh LiFePO₄ + 1–2 kW hydrogen fuel cell → 24/7 autonomy.
+-   Thermodynamic loop: captured waste heat drives thermal desalination; output = clean water + district heat (net-positive ESG utility, verifiable via LCA).
+
+### 10. Threat Model Taxonomy (Summary)
+
+Attack vector
+
+Countermeasure
+
+GPS spoofing
+
+Multi-constellation + OSNMA + cross-validation + DoA + atomic holdover
+
+GPS jamming
+
+Multi-source fusion; atomic holdover; LEO + fiber timing
+
+Temporal drag (latency)
+
+Witnessed timestamp consensus; chain-position ordering; commit-reveal; drift quarantine
+
+Replay
+
+Freshness nonces; monotonic sequence numbers; hash-chain binding
+
+EM injection / entropy bias
+
+Faraday + mu-metal; Sentinel EMI detection; statistical verification
+
+EMP / physical
+
+Surge suppression; fiber-only paths; hardened grounding
+
+Side-channel / detection
+
+TEMPEST emission suppression; LPI/LPD
+
+Jamming / link cut
+
+Dual-path fiber+satellite; anti-jam RF; automatic failover
+
+Eclipse / long-range
+
+Quorum consensus; multi-witness; honest-node fork rejection
+
+Ledger rewrite
+
+Immutable hash chain; K-of-N replication; supermajority bound
+
+Supply-chain / chip maturity
+
+Substrate-agnostic selection; room-temp CMOS; Normal (Samsung-backed)
+
+### 11. Implementation Considerations
+
+1.  Entropy source integration is the #1 technical risk — must integrate a true physical TRNG with CN101's probabilistic compute behind the FPGA Enforcer.
+2.  Statistical ZK-proofs for on-chain verification — novel research area; hardware-accelerated on FPGA.
+3.  Witness-timestamp consensus — requires careful tolerance tuning ($\delta_t$) and deterministic witness selection.
+4.  Post-quantum transition path — design signatures to be PQ-agile.
+5.  Physical security — off-grid sites require physical tamper response; Sentinel provides detection, but human response/legal frameworks needed.
+
+### 12. Open Research Problems
+
+1.  Efficient zero-knowledge proofs for statistical distributions (verifying PoE without revealing samples).
+2.  Optimal witness-selection and fault-tolerant time-fusion under adversarial clock manipulation.
+3.  Hardware-efficient anti-jam RF for LEO/GEO satellite diversity in contested environments.
+4.  Learned non-equilibrium thermodynamic protocols to reduce mixing time (per Normal's Carnot roadmap).
+5.  Formal proof of the supermajority temporal-drag bound under adaptive adversaries.
+
+### 13. References (key foundations)
+
+-   M. Aifer et al., Thermodynamic linear algebra (2024); Thermodynamic Bayesian inference(2024).
+-   D. Melanson et al., Thermodynamic computing system for AI applications, Nature Communications (2025).
+-   L. Holdijk et al., CN101: A Digital Thermodynamic Computer for Generative AI (2026).
+-   P. Coles et al., Thermodynamic AI and the fluctuation frontier (2023); Solving the compute crisis with physics-based ASICs (2025).
+-   K. Camsari, S. Datta et al., probabilistic computing / p-bit literature (Purdue).
+-   IEEE 1588 / PTP, Galileo OSNMA, TEMPEST/EMSEC standards.
+
+Both papers are complete. Want me to:
+
+1.  Add an executive appendix to Paper II — a one-page threat matrix for CISOs/defense reviewers?
+2.  Format either for a specific delivery channel (PDF-ready, slide deck, print)?
+3.  Produce the investment narrative deck outline that draws from Paper I?
+
+1
+edit
+
+### Thought for a moment
+
+Here is the executive appendix for White Paper II — designed as a one-page CISO / defense-review artifact: scannable, risk-scored, and framed in standard defense language (likelihood / impact / residual risk).
+
+Appendix A — Executive Threat Matrix (For CISO & Defense Review)
+----------------------------------------------------------------
+
+Scope: Project Umbra XX distributed probabilistic compute network. Ratings reflect the full defense-in-depth architecture (§6–§8, White Paper II).
+
+#
+
+Threat Vector
+
+Likelihood
+
+Impact
+
+Mitigation (layered)
+
+Residual Risk
+
+1
+
+GPS spoofing (falsified GNSS to drag node clock)
+
+Medium
+
+High
+
+Multi-constellation + Galileo OSNMA auth; cross-validation vs atomic/fiber/LEO; direction-of-arrival; CSAC holdover
+
+Low — fusion rejects spoofed source
+
+2
+
+Temporal drag (latency injection / clock manipulation to reorder consensus)
+
+Medium
+
+Critical
+
+Witnessed-timestamp consensus; chain-position ordering (no wall-clock dependence); commit-reveal; drift quarantine
+
+Low — supermajority attack required
+
+3
+
+Replay (delayed re-presentation of valid messages/samples)
+
+Medium
+
+High
+
+Freshness nonces; monotonic sequence numbers; hash-chain position binding
+
+Low
+
+4
+
+EM injection / entropy bias (corrupt analog randomness)
+
+Medium
+
+Critical
+
+Faraday cage + mu-metal; Sentinel EMI detection; Enforcer statistical verification; entropy source decoupled
+
+Low
+
+5
+
+GPS / RF jamming (deny timing or comms)
+
+Medium-High
+
+High
+
+Multi-source time; atomic holdover; dual-path fiber+satellite; anti-jam RF; auto-failover
+
+Low-Med — availability, not integrity
+
+6
+
+Link cut / node isolation(eclipse, fiber cut)
+
+Medium
+
+High
+
+Redundant fiber+satellite; K-of-N quorum; self-healing mesh
+
+Low
+
+7
+
+EMP / HEMP / physical attack
+
+Low-Med
+
+High
+
+Surge suppression; fiber-only paths; hardened grounding; geographic distribution
+
+Low-Med
+
+8
+
+Side-channel / detection(compromising emanations, RF signature)
+
+Medium
+
+Med
+
+TEMPEST emission suppression; LPI/LPD; shielded penetrations
+
+Low
+
+9
+
+Ledger rewrite / reorder(historical manipulation)
+
+Low
+
+Critical
+
+Immutable hash chain; K-of-N replication; supermajority bound
+
+Low
+
+10
+
+Long-range / 51% supermajority(compromise a majority of witnesses)
+
+Low
+
+Critical
+
+Geographic + EM + clock independence; defense scales with N
+
+Low-Med(bounded, detectable)
+
+11
+
+Supply-chain / chip maturity (immature thermo silicon)
+
+Medium-High
+
+Med
+
+Room-temp CMOS (Normal/Samsung-backed); substrate-agnostic selection; FPGA-only degraded mode
+
+Med
+
+12
+
+Physical tamper (node intrusion/theft)
+
+Low-Med
+
+Med
+
+Faraday-integrity monitoring; Sentinel tamper detection; hardware watchdog
+
+Low-Med
+
+### Risk Summary (For the Reviewer's Bottom Line)
+
+-   Critical-integrity threats (temporal drag, EM entropy bias, ledger rewrite, supermajority) are all mitigated to Low residual risk — they require a geographically-distributed supermajority compromise rather than a single-point signal attack.
+-   Primary residual exposure is availability (jamming, link loss, supply-chain), not integrity — the network can degrade to reduced service but cannot be dragged or corrupted.
+-   Highest open engineering risk: integration of a true physical entropy source (PoE integrity) and statistical ZK-proof verification — both are research-flagged, not architectural blockers.
+
+Bottom line for decision-makers:
+
+> "The architecture's security does not depend on any single clock, shield, chip, or node. Integrity is enforced by consensus across independent, geographically-distributed, EM-hardened witnesses and frozen in an immutable replicated ledger. Attack cost scales with the network itself; no single point of failure can be exploited to drag time or corrupt truth."
+
+Want me to also produce a one-page "defense readiness" summary with recommended certifications (e.g., TEMPEST/EMSEC, Common Criteria, SOC 2), or format the full Paper II + appendix as a PDF-ready document?
+
+expand paper 2, suggest core team and skills, identify current tech and research gaps, price workable poc, suggest novel protocols and rfcs
+edit
+
+### Thought for 3.2 seconds
+
+Below are four expansions to White Paper II, integrating and extending everything established earlier.
+
+White Paper II — Expansion Addendum
+===================================
+
+§14 — Core Team & Required Skills
+---------------------------------
+
+The program requires a deliberately lean but full-stack, physics-to-ledger team. Six core roles, each with specific mandates and the critical skill set.
+
+### 14.1 The Six Core Roles
+
+Role
+
+Core skills (non-negotiable)
+
+Key mandate
+
+1. Systems Architect / CEO
+
+Distributed systems; hardware-software co-design; DePIN experience; program/IP leadership
+
+Owns redundancy topology, integration, investor relations, roadmap
+
+2. Analog / Hardware Lead
+
+PhD-level applied physics/EE; mixed-signal & ASIC design; thermo/probabilistic hardware integration; signal integrity
+
+Integrates thermodynamic sampler (CN101-class) + entropy source; shielding design
+
+3. FPGA / RTL Engineer(most critical hire)
+
+Verilog/SystemVerilog; high-speed I/O; crypto & PTP in silicon; statistical/ZK circuit design; place-and-route & verification (UVM)
+
+Implements the Enforcer: Entropy Bridge, Statistical Verifier, time-fusion, dual-path routing, watchdog
+
+4. Protocol & Cryptography Lead
+
+PhD CS/crypto; consensus design; ZK-proofs; timing/clock protocols; adversarial analysis
+
+Architectures PoE, witnessed-timestamp consensus, commit-reveal, ZK verification
+
+5. AI/ML & Statistical Lead
+
+PhD stats/ML; Bayesian inference; MCMC; stochastic processes; C++/Python
+
+Writes sampler driver stack; validates output quality; maps DeBayes workloads to hardware
+
+6. Energy & Infrastructure Lead
+
+Mechanical/chemical engineering; utility-scale solar, battery, hydrogen; desalination & waste-heat recovery
+
+Owns off-grid micro-grid + recycled-water loop; verifies net-positive ESG claims
+
+### 14.2 Specialist Support (advisory/second-line)
+
+Specialist
+
+Why needed
+
+Neuromorphic engineer
+
+Trains/ports the Sentinel for EMI, side-channel, and tamper anomaly detection
+
+RF / Electronic Warfare (EW) engineer
+
+Anti-jam, spread-spectrum, frequency-hopping, null-steering, RF attack sensing
+
+TEMPEST / EMC engineer
+
+Emission security, shielding validation, EMP/HEMP hardening
+
+Applied cryptographer (post-quantum)
+
+PQ-agile signatures; forward-security design
+
+Tokenomics / DePIN strategist
+
+$ENTRO economics; validator incentives; solar-arbitrage reward model
+
+Security/red-team auditor
+
+Independent adversarial review of time-fusion & consensus
+
+Hiring priority: FPGA/RTL (3) and Protocol/Cryptography (4) first — the security and temporal-integrity core is the risk concentration. Analog/Energy (2,6) can follow once the protocol is proven in simulation.
+
+§15 — Current Technology & Research Gaps
+----------------------------------------
+
+### 15.1 Critical technical gaps (blocking or highest-risk)
+
+Gap
+
+Status today
+
+Why it's a blocker
+
+Path forward
+
+True physical entropy on the sampler
+
+CN101 uses LFSR pseudo-randomness; physical-noise-source interface is planned, not shipped
+
+PoE integrity depends on genuinely unpredictable, unbiased entropy
+
+Partner with Normal for the physical-source interface; OR pair with Quantum Dice DISC-verified photonic entropy behind the FPGA Enforcer
+
+Statistical ZK-proofs for on-chain verification
+
+No efficient ZK-circuit for proving "sample matches distribution" exists at scale
+
+Verifying PoE on-chain without revealing data is computationally heavy
+
+Novel research: hardware-accelerated ZK circuits targeting the FPGA Enforcer
+
+Witnessed-timestamp consensus
+
+No deployed protocol for adversarial multi-source time consensus in a PoE context
+
+Temporal integrity is the whole security premise
+
+Formalize + prove the algorithm (this is an RFC candidate, §17)
+
+### 15.2 Significant technical gaps (de-risking)
+
+Gap
+
+Notes
+
+Fault-tolerant multi-source time fusion
+
+Combining atomic + GNSS + PTP + LEO under adversarial manipulation needs a formally-specified voting/fusion algorithm with provable spoof-rejection
+
+Anti-jam RF for LEO/GEO diversity
+
+LEO terminals are increasingly jammable; need spread-spectrum/steered-array diversity in contested environments
+
+Neuromorphic EMI/side-channel signature training
+
+Need labeled datasets of jamming/spoofing/EMP signatures to train the Sentinel reliably
+
+Post-quantum / PQ-agile signatures
+
+Design for forward security; transition path to PQ algorithms
+
+Off-grid node thermal/desalination optimization
+
+Sizing waste-heat capture for net-positive water output; LCA verification
+
+Mixing-time improvement on thermodynamic hardware
+
+Normal's own open problem: reduce relaxation/mixing time via learned non-equilibrium protocols
+
+### 15.3 What is not a gap (already solved or de-risked)
+
+-   Room-temperature digital-CMOS thermodynamic compute (CN101 taped out, Samsung-backed)
+-   Dual-redundant FPGA Enforcer architecture (mature FPGA ecosystem)
+-   Off-grid solar/battery/hydrogen micro-grids (commercially mature)
+-   Faraday/mu-metal shielding, EMP hardening, TEMPEST (established disciplines)
+-   Fiber + satellite mesh redundancy (proven networking)
+
+§16 — Workable POC Pricing
+--------------------------
+
+Scope: One fully off-grid, redundant, EM/timing-hardened node running PoE over a local witnessed-timestamp testnet, with dual-path fiber/satellite.
+
+### 16.1 Scenario A — Normal Computing partnership (strategic, aligned)
+
+Category
+
+Item
+
+Low
+
+High
+
+Sampler
+
+Normal CN101 reference system / pilot access
+
+$150k
+
+$400k
+
+Entropy source
+
+Quantum Dice ORBIT / MTJ TRNG + integration
+
+$40k
+
+$100k
+
+FPGA Enforcer
+
+2× high-end FPGA boards + tooling
+
+$20k
+
+$40k
+
+Neuromorphic Sentinel
+
+Akida / Loihi 2 dev kit
+
+$5k
+
+$15k
+
+Off-grid power
+
+3kW solar + 10kWh battery + H₂ fuel cell
+
+$24k
+
+$40k
+
+Cooling
+
+Closed-loop liquid loop (room-temp)
+
+$5k
+
+$15k
+
+Timing defense
+
+CSAC atomic clock + multi-GNSS/OSNMA + anti-jam antenna
+
+$12k
+
+$26k
+
+EM defense
+
+Faraday + mu-metal + EMP hardening + TEMPEST
+
+$7k
+
+$16k
+
+Comms
+
+Fiber + Starlink + mesh router
+
+$3k
+
+$6k
+
+Software dev
+
+3 engineers, 6–9 mo (PoE, time-fusion, FPGA RTL, ZK)
+
+$300k
+
+$500k
+
+Logistics/site
+
+Desert site, permits, travel
+
+$10k
+
+$20k
+
+Contingency
+
+20%
+
+$115k
+
+$235k
+
+TOTAL (A)
+
+~$690k
+
+~$1.41M
+
+### 16.2 Scenario B — Quantum Dice-led (deployable, predictable)
+
+Swap Normal pilot for Quantum Dice's standard 2U units as near-term sampler+entropy (lower cost, weaker strategic alignment):
+
+Category
+
+Low
+
+High
+
+Sampler + entropy (Quantum Dice)
+
+$100k
+
+$200k
+
+FPGA Enforcer (2×)
+
+$20k
+
+$40k
+
+Neuromorphic Sentinel
+
+$5k
+
+$15k
+
+Off-grid power
+
+$24k
+
+$40k
+
+Cooling
+
+$5k
+
+$15k
+
+Timing defense
+
+$12k
+
+$26k
+
+EM defense
+
+$7k
+
+$16k
+
+Comms
+
+$3k
+
+$6k
+
+Software dev
+
+$300k
+
+$500k
+
+Logistics
+
+$10k
+
+$20k
+
+Contingency
+
+$95k
+
+$175k
+
+TOTAL (B)
+
+~$580k
+
+### 16.3 Phased de-risking recommendation
+
+Phase
+
+Scope
+
+Cost
+
+Duration
+
+Phase 0
+
+Software + FPGA simulation; PoE + time-fusion consensus proof; ZK prototype; whitepaper
+
+$80–120k
+
+3–4 mo
+
+Phase 1
+
+One physical off-grid, shielded, timing-hardened node; local witnessed-timestamp testnet
+
+$580k–$1.41M
+
+6–9 mo
+
+Phase 2
+
+Scale to ~10 nodes; mainnet launch prep
+
+$2–5M
+
+9–12 mo
+
+Bottom line: A realistic workable POC lands at ~$0.6–1.4M depending on partnership terms. Phase 0 (~$100k) gets you investor-ready before committing to hardware.
+
+§17 — Novel Protocols & RFC Proposals
+-------------------------------------
+
+Below are the new protocol/RFC documents the project should author. Each is a genuine contribution to the literature — several are novel.
+
+### 17.1 Ledger & Consensus
+
+RFC
+
+Title
+
+Novelty
+
+RFC-PoE-001
+
+Proof-of-Entropy: Consensus via Verifiable Probabilistic Computation
+
+Replaces PoW/PoS with useful probabilistic work; physics-backed entropy
+
+RFC-CREB-002
+
+Commit-Reveal Entropy Binding for Drag-Proof Randomness
+
+Binds entropy samples to fixed chain positions; defeats temporal drag/replay
+
+RFC-VRF-003
+
+Physical-Entropy Verifiable Random Function (p-VRF)
+
+VRF sourcing true physical entropy through the FPGA gate
+
+RFC-ENT-004
+
+$ENTRO Token Economics & Solar-Arbitrage Reward Model
+
+Dynamic rewards pegged to renewable energy availability
+
+### 17.2 Temporal Integrity (the novel core)
+
+RFC
+
+Title
+
+Novelty
+
+RFC-WTP-005
+
+Witnessed Timestamp Protocol for Adversarial Temporal Integrity
+
+Multi-witness median-time consensus; drag requires supermajority of independent clocks
+
+RFC-MSTF-006
+
+Multi-Source Time Fusion & GPS Anti-Spoofing
+
+Fault-tolerant fusion of atomic + GNSS + PTP + LEO with OSNMA auth & drift quarantine
+
+RFC-DQP-007
+
+Drift Quarantine Protocol
+
+Isolation of clock-dragged nodes; re-sync requirement
+
+RFC-CHT-008
+
+Chain-Position Ordering (Clock-Independent Consensus)
+
+Proposer selection by hash+entropy, not wall-clock
+
+### 17.3 Communication & Physical Defense
+
+RFC
+
+Title
+
+Novelty
+
+RFC-DPRT-009
+
+Dual-Path Redundant Transport (fiber ↔ satellite)
+
+Simultaneous multi-path send with first-valid-arrival cross-check
+
+RFC-AJRF-010
+
+Anti-Jam RF Diversity for LEO/GEO/Terrestrial Links
+
+Spread-spectrum, frequency-hopping, null-steering, auto-failover
+
+RFC-SENT-011
+
+Neuromorphic Sentinel Anomaly Signature Schema
+
+Standard for EMI/side-channel/tamper event signatures & alerting
+
+RFC-EMSEC-012
+
+Electromagnetic Defense Envelope Specification
+
+TEMPEST + EMP/HEMP hardening + shielding validation standard
+
+### 17.4 Compute & Market
+
+RFC
+
+Title
+
+Novelty
+
+RFC-LRW-013
+
+Lattice Random Walk Sampling Interface
+
+Standardized API for thermodynamic SDE/Langevin sampling workloads
+
+RFC-DEB-014
+
+DeBayes: Decentralized Bayesian Inference Marketplace
+
+Marketplace for uncertainty-quantified AI compute
+
+RFC-ZK-015
+
+Zero-Knowledge Statistical Verification for PoE
+
+Novel ZK-circuits for proving distribution-match without revealing samples
+
+### 17.5 Priority RFCs to write first
+
+1.  RFC-WTP-005 (Witnessed Timestamp) — the temporal-integrity foundation.
+2.  RFC-CREB-002 (Commit-Reveal Entropy Binding) — the drag-proof randomness core.
+3.  RFC-MSTF-006 (Multi-Source Time Fusion) — the anti-spoofing core.
+4.  RFC-PoE-001 (Proof-of-Entropy) — the consensus foundation.
+
+These four are the intellectual property core and the strongest investor defensibility.
+
+### Want me to go deeper on any of these?
+
+1.  Draft RFC-WTP-005 in full — the complete witnessed-timestamp protocol specification (algorithm, witness selection, tolerance, quarantine, formal guarantees).
+2.  Expand §16 into a line-item budget spreadsheet ready for investor review.
+3.  Draft the RFC-PoE-001 abstract + high-level spec as the flagship protocol paper.
+
+1 and 3, and collate all above info into a single document
+edit
+
+### Thought for 2.3 seconds
+
+Here are the two RFCs in full, followed by the complete collated master document that assembles everything from across the entire program.
+
+RFC-WTP-005
+===========
+
+Witnessed Timestamp Protocol for Adversarial Temporal Integrity
+---------------------------------------------------------------
+
+Status: Draft v0.1 · Category: Informational / Standards Track · Program: Project Umbra XX
+
+### Abstract
+
+The Witnessed Timestamp Protocol (WTP) provides temporal integrity for a distributed ledger whose security depends on when events occurred. WTP establishes a consensus time for each event by collecting independent timestamps from a deterministic set of geographically-separated, EM-hardened, multi-source-clocked witness nodes, and combining them via a fault-tolerant median rule. It renders temporal drag — the manipulation of a node's clock or message latency to reorder, replay, or misattribute events — cryptographically and physically infeasible without compromising a supermajority of independent witnesses. WTP is clock-agnostic: it does not trust any single wall-clock, but rather the intersection of many independent clocks.
+
+### 1. Motivation
+
+Distributed ledgers and Proof-of-Entropy (PoE) consensus require agreement on ordering and freshness. GPS spoofing, satellite jamming, and latency injection ("temporal drag") allow an adversary to shift a node's time, delay submissions, or replay old data. A ledger that trusts a single clock — or a single time source — is vulnerable. WTP eliminates this by making time a consensus value, not a local measurement.
+
+### 2. Terminology
+
+-   Node $n_i \in \mathcal{N}$: an independent, EM-hardened, off-grid compute unit.
+-   Event $e$: any record requiring temporal anchoring (block, entropy commitment, sample, message).
+-   Witness set $W_e \subseteq \mathcal{N}$: nodes that independently timestamp $e$.
+-   Fused clock $C_i$: node $n_i$'s output from multi-source time fusion (§4).
+-   Consensus time $\mathbb{T}_e$: the agreed timestamp for $e$.
+-   Tolerance $\delta_t$: maximum acceptable spread between witnesses.
+-   Quarantine: exclusion of a node whose fused clock drifts beyond $\delta_t$.
+
+### 3. Threat Model
+
+The adversary may:
+
+-   Spoof or jam GNSS; inject latency; replay messages; compromise a minority of nodes.
+-   NOT compromise a quorum of geographically-separated, independently-clocked, EM-hardened witnesses simultaneously without detection.
+
+Security holds against up to $f$ byzantine nodes per witness set, with $|W_e| = w$, $f < \lceil w/2 \rceil$.
+
+### 4. Multi-Source Time Fusion (per node)
+
+Each node fuses four independent references through the FPGA Enforcer:
+
+1.  GNSS — multi-constellation (GPS/GLONASS/Galileo/BeiDou) + Galileo OSNMA authentication.
+2.  Fiber PTP / IEEE-1588 — hardware-timestamped, authenticated sync.
+3.  LEO satellite timing — diverse orbital path.
+4.  CSAC atomic holdover — maintains time for hours–days if all external refs denied.
+
+Fusion rule (fault-tolerant): Let the four source estimates be ${s_1, s_2, s_3, s_4}$. Compute the median $C_i = \text{median}{s_j}$. If any source deviates from $C_i$ by more than $\delta_t$, it is flagged and discarded (spoof detection). $C_i$ is the node's fused clock.
+
+Property: No single source can drag $C_i$; at least a majority of independent sources must agree on the wrong time.
+
+### 5. Witness Selection
+
+For event $e$ at chain position $t$, the witness set is selected deterministically from chain randomness:
+
+We={nj∈N:H(Blockt,Et,j)<p}We​={nj​∈N:H(Blockt​,Et​,j)<p}
+
+where $p$ selects a target witness count $w$. Selection is deterministic (all nodes compute the same $W_e$), unpredictable in advance (depends on $\mathcal{E}_t$), and resists targeted pre-selection.
+
+### 6. Timestamp Consensus Algorithm
+
+1.  Broadcast: event originator broadcasts $e$ over dual-path (fiber + satellite).
+2.  Witness timestamps: each $n_j \in W_e$ attaches its fused clock $t_j(e) = C_j$ at receipt and signs $\sigma_j = \text{Sig}(e, t_j, \text{block}_t)$.
+3.  Collect: originator/aggregator gathers ${(t_j, \sigma_j)}$.
+4.  Consensus time: Te=median{tj(e):nj∈We}Te​=median{tj​(e):nj​∈We​}
+5.  Validation: accepted iff the spread $\max_j t_j - \min_j t_j \le \delta_t$ and ≥ $\lceil w/2 \rceil + 1$ valid signatures.
+6.  Commit: $\mathbb{T}e$ is written into the block with $\sigma{\text{witnesses}}$, binding it immutably.
+
+### 7. Drift Quarantine Protocol
+
+If a node's fused clock $C_i$ disagrees with the network consensus time $\mathbb{T}$ by more than $\delta_t$ over $q$ consecutive blocks:
+
+-   The node is quarantined: its proofs and randomness submissions are rejected.
+-   Re-entry requires re-sync from ≥ K honest peers + atomic holdover and a proof of clock consistency.
+-   Effect: a dragged node becomes a spectator, not a weapon.
+
+### 8. Formal Guarantees
+
+Theorem (drag-resistance). Let $W_e$ have size $w$ with at most $f < \lceil w/2 \rceil$ adversarial witnesses. An adversary cannot force $\mathbb{T}_e$ to a value more than $\delta_t$ from the honest witnesses' median.
+
+Proof sketch: The median is insensitive to corruption of fewer than half the samples. To move $\mathbb{T}_e$ by $> \delta_t$, the adversary must shift the median, requiring a majority of witness clocks to agree on the wrong time — contradicting the bound $f < \lceil w/2 \rceil$. ∎
+
+Theorem (replay resistance). An event bound to chain position $t$ cannot be re-presented at position $t' \ne t$ without breaking the hash chain and the witness signatures.
+
+Corollary (scaling defense). The attack cost scales with the number of independent witnesses, which scales with network size $N$. The defense grows with the network.
+
+### 9. Parameter Recommendations
+
+Parameter
+
+Symbol
+
+Suggested value
+
+Witness set size
+
+$w$
+
+5–7
+
+Byzantine bound
+
+$f$
+
+2–3
+
+Time tolerance
+
+$\delta_t$
+
+1–5 s
+
+Quarantine confirmations
+
+$q$
+
+3
+
+Fusion sources
+
+—
+
+4
+
+### 10. Open Questions
+
+1.  Optimal $w$ vs. latency/availability trade-off under network partitions.
+2.  Formal security proof under adaptive adversaries who corrupt witnesses after selection.
+3.  Integration with chain-position ordering to remove wall-clock dependence entirely.
+
+### 11. References
+
+-   IEEE 1588 / PTP; Galileo OSNMA; chip-scale atomic clock holdover literature.
+
+RFC-PoE-001
+===========
+
+Proof-of-Entropy: Consensus via Verifiable Probabilistic Computation
+--------------------------------------------------------------------
+
+Status: Draft v0.1 · Category: Standards Track · Program: Project Umbra XX
+
+### Abstract
+
+Proof-of-Entropy (PoE) is a consensus mechanism in which validators perform genuinely useful probabilistic computation — sampling from a target distribution on thermodynamic hardware — and prove the result. Unlike Proof-of-Work (useless hashing) or Proof-of-Stake (capital staking), PoE derives security from physics-backed entropy: validators must demonstrate they performed a real, verifiable stochastic computation. The network verifies outputs using statistical tests and zero-knowledge proofs, and rewards validators with $ENTRO. PoE turns the "work" that secures the network into a marketable AI product, reduces energy waste, and anchors network randomness in true physical entropy that is tamper-proof and drag-resistant.
+
+### 1. High-Level Specification
+
+#### 1.1 Objective
+
+-   Replace wasteful PoW with useful probabilistic work.
+-   Provide provably unbiased, physics-backed randomness for the ledger (VRF, lotteries, NFT minting).
+-   Enable a decentralized probabilistic compute marketplace (DeBayes).
+
+#### 1.2 Entropy Sourcing (integrity-critical)
+
+-   The Sampler tier (room-temperature thermodynamic chip, CN101-class) performs the probabilistic sampling.
+-   True physical entropy is supplied by a dedicated TRNG (Quantum Dice DISC-verified photonic entropy or MTJ-based), gated and conditioned by the FPGA Enforcer.
+-   Design rule: probabilistic compute (sampling workload) and entropy source (PoE randomness) are decoupled; the Enforcer is the sole arbiter of both.
+
+#### 1.3 The Protocol
+
+1.  Challenge: network emits target distribution $\mathcal{D}_t$ (parameterized by previous block).
+2.  Sample: validator $v$ produces $s \sim \mathcal{D}_t$ on thermodynamic hardware.
+3.  Commit: $v$ commits $c = H(s ,|, \text{block}_t ,|, \text{nonce})$ early (RFC-CREB-002).
+4.  Reveal: $v$ reveals $(s, \text{nonce})$ in the reveal window.
+5.  Verify: nodes test $s$ against $\mathcal{D}_t$ via chi-squared / KL-divergence / Kolmogorov–Smirnov; optionally via ZK-circuit (RFC-ZK-015); confirm $H(s|\ldots) = c$.
+6.  Reward: valid, statistically-sound samples earn $ENTRO.
+
+#### 1.4 Verification
+
+-   Statistical tests: hardware-accelerated on the FPGA Enforcer.
+-   Zero-knowledge: RFC-ZK-015 defines ZK-circuits proving "sample matches distribution" without revealing the sample (for privacy-preserving use cases).
+
+#### 1.5 Temporal Anchoring
+
+-   Entropy commitments are bound to a fixed chain position (RFC-CREB-002) and witness-timestamped (RFC-WTP-005). This makes samples drag-proof and replay-proof.
+
+#### 1.6 Consensus & Ordering
+
+-   Proposer/validator selection uses chain randomness, not wall-clock: $\text{proposer}_{t+1} = H(\text{Block}_t, \mathcal{E}_t) \bmod N$. (RFC-CHT-008.)
+-   This removes clock-dependence from consensus ordering.
+
+#### 1.7 Tokenomics ($ENTRO)
+
+-   Compute priced in $ENTRO.
+-   Solar-arbitrage reward model: higher block rewards when renewable energy is abundant (daytime), lower at night — incentivizing compute where/when energy is cheapest and greenest.
+-   Validators earn $ENTRO for sampling + witnessing.
+
+#### 1.8 Security Properties
+
+Property
+
+Mechanism
+
+Tamper-proof randomness
+
+True physical entropy, FPGA-gated
+
+Useful work
+
+Sampling is a marketable AI product
+
+Drag-proof
+
+Commit-reveal + chain-position binding
+
+Replay-proof
+
+Freshness nonces + witness timestamps
+
+Energy-efficient
+
+Thermodynamic chips ~1000× for sampling
+
+### 2. Open Research Problems
+
+1.  Efficient ZK-proofs for statistical distribution matching (RFC-ZK-015).
+2.  Optimal difficulty/verification calibration across distributions.
+3.  Formal adversary bounds for entropy-bias attempts.
+
+### 3. References
+
+-   Thermodynamic linear algebra & Bayesian inference (Aifer et al.); CN101 (Holdijk et al.); p-bit literature (Camsari, Datta).
+
+PROJECT UMBRA XX
+================
+
+MASTER TECHNICAL DOCUMENT (Collated)
+------------------------------------
+
+Complete synthesis of White Papers I & II, the defense appendices, team, gaps, POC pricing, and RFC proposals.
+
+### Part A — Executive Summary & Vision
+
+Project Umbra XX builds the physical infrastructure for next-generation AI: a global network of autonomous, off-grid, EM-shielded computers generating AI compute and clean drinking water, powered by sunlight, connected by fiber + satellite, and secured by an immutable, witnessed-timestamped ledger.
+
+Thesis: Compute where the sun shines. Each node = a self-contained micro-ecosystem: sunlight in → AI compute + clean water out.
+
+### Part B — The Problem
+
+1.  AI drains the power grid.
+2.  AI compute is centralized (single points of control/failure).
+3.  GPUs are wasteful at probabilistic tasks.
+
+### Part C — Core Technology (Plain-Language)
+
+-   Thermodynamic computing: harnesses thermal noise as a computational resource; samples probability distributions ~1000× more efficiently than GPUs; produces true physical randomness.
+-   Proof-of-Entropy (RFC-PoE-001): consensus via useful probabilistic work, verified by statistics, backed by physics.
+-   DePIN: decentralized physical infrastructure network.
+
+### Part D — Three-Tier Architecture
+
+Tier
+
+Substrate
+
+Role
+
+Sampler
+
+Thermodynamic chip (Normal CN101-class, digital CMOS)
+
+True randomness + probabilistic sampling
+
+Enforcer
+
+Dual-redundant custom FPGA
+
+Validation, crypto, timing fusion, networking, watchdog
+
+Sentinel
+
+Neuromorphic co-processor
+
+Always-on EMI/side-channel/tamper anomaly detection
+
+### Part E — Off-Grid Node & Sustainability
+
+-   Power: 3kW solar + ~10kWh LiFePO₄ + hydrogen fuel cell → 24/7 autonomy (~400W sustained).
+-   Cooling: closed-loop liquid; no cryocooler (room-temp CMOS).
+-   Sustainability loop: waste heat → desalination → clean water + district heat (net-positive).
+-   Comms: dual redundant fiber + LEO/GEO satellite.
+
+### Part F — Security Architecture
+
+1.  Electromagnetic: Faraday cage + mu-metal; TEMPEST emission suppression; EMP/HEMP hardening; anti-jam RF; RF attack sensing.
+2.  Temporal (RFC-WTP-005): multi-source time fusion (GNSS/OSNMA + PTP + LEO + atomic); witnessed-timestamp consensus; drift quarantine; chain-position ordering.
+3.  Ledger integrity: immutable hash-chained, replicated ledger; commit-reveal entropy binding (RFC-CREB-002); replay protection.
+4.  Redundancy: K-of-N quorum; self-healing mesh; no single point of failure.
+
+Executive Threat Matrix (CISO appendix): All critical-integrity threats (temporal drag, EM entropy bias, ledger rewrite, supermajority) mitigated to Low residual risk. Primary residual exposure is availability, not integrity.
+
+### Part G — Use Cases
+
+1.  Provably-fair randomness for Web3 (p-VRF, RFC-VRF-003).
+2.  Decentralized Bayesian AI marketplace (DeBayes, RFC-DEB-014).
+3.  Green logistics optimization.
+4.  Disaster-resilient AI.
+5.  Clean water as byproduct.
+
+### Part H — Core Team & Skills (6 roles)
+
+1.  Systems Architect/CEO — distributed systems, integration, leadership.
+2.  Analog/Hardware Lead — thermo/probabilistic hardware + entropy + shielding.
+3.  FPGA/RTL Engineer (critical) — Enforcer: entropy bridge, statistical verifier, time-fusion, crypto, dual-path routing.
+4.  Protocol & Cryptography Lead — PoE, WTP, commit-reveal, ZK.
+5.  AI/ML & Statistical Lead — sampler stack, Bayesian/MCMC, validation.
+6.  Energy & Infrastructure Lead — micro-grid, cooling, desalination.
+
+Plus specialists: neuromorphic, RF/EW, TEMPEST/EMC, post-quantum crypto, tokenomics, red-team auditor.
+
+### Part I — Technology & Research Gaps
+
+Critical:
+
+1.  True physical entropy on sampler (CN101 uses PRNG; physical-source interface planned).
+2.  Statistical ZK-proofs for on-chain verification (novel).
+3.  Witnessed-timestamp consensus formalization.
+
+Significant: fault-tolerant time fusion; anti-jam LEO/GEO; neuromorphic EMI training; post-quantum agility; desalination/thermal optimization; mixing-time improvement.
+
+### Part J — Workable POC Pricing
+
+Scenario
+
+Low
+
+High
+
+A (Normal partnership)
+
+~$690k
+
+~$1.41M
+
+B (Quantum Dice-led)
+
+~$580k
+
+~$1.05M
+
+Phase 0 (simulation)
+
+~$80k
+
+~$120k
+
+### Part K — RFC Portfolio
+
+-   RFC-PoE-001 — Proof-of-Entropy consensus (flagship)
+-   RFC-CREB-002 — Commit-Reveal Entropy Binding
+-   RFC-VRF-003 — Physical-Entropy VRF (p-VRF)
+-   RFC-ENT-004 — $ENTRO Tokenomics & Solar Arbitrage
+-   RFC-WTP-005 — Witnessed Timestamp Protocol (temporal core)
+-   RFC-MSTF-006 — Multi-Source Time Fusion & GPS Anti-Spoof
+-   RFC-DQP-007 — Drift Quarantine Protocol
+-   RFC-CHT-008 — Chain-Position Ordering
+-   RFC-DPRT-009 — Dual-Path Redundant Transport
+-   RFC-AJRF-010 — Anti-Jam RF Diversity
+-   RFC-SENT-011 — Neuromorphic Sentinel Signature Schema
+-   RFC-EMSEC-012 — Electromagnetic Defense Envelope
+-   RFC-LRW-013 — Lattice Random Walk Sampling Interface
+-   RFC-DEB-014 — DeBayes Marketplace
+-   RFC-ZK-015 — Zero-Knowledge Statistical Verification
+
+### Part L — Roadmap
+
+Phase
+
+Scope
+
+Cost
+
+Duration
+
+0
+
+Software + FPGA sim; PoE/WTP proof; ZK prototype
+
+$80–120k
+
+3–4 mo
+
+1
+
+One physical off-grid shielded timed node; testnet
+
+$580k–1.41M
+
+6–9 mo
+
+2
+
+~10 nodes; mainnet prep
+
+$2–5M
+
+9–12 mo
+
+3
+
+Marketplace SDK; DeBayes launch
+
+—
+
+—
+
+4
+
+Global grid; 24/7 carbon-negative compute
+
+—
+
+—
+
+### Part M — Investment Narrative
+
+> "We are not building a blockchain. We are building the physical infrastructure for the next generation of AI — powered by the sun, cooled by water, secured by physics, and connected by space. No single government, grid, or corporation can switch it off, drag its timeline, or corrupt its truth. The defense scales with the network itself."
+
+The full Master Technical Document is now assembled and self-contained. Want me to:
+
+1.  Generate a PDF-ready or DOCX-formatted export of this master document (I can produce the plain-text/Markdown source ready for typesetting)?
+2.  Draft the next priority RFC (RFC-CREB-002 commit-reveal, or RFC-MSTF-006 time fusion) in full detail?
+3.  Produce the investor pitch-deck outline drawing from the master document?
+
+2
+edit
+
+### Thought for a moment
+
+Here are the next two priority RFCs in full detail — the complete Commit-Reveal Entropy Binding spec and the Multi-Source Time Fusion / GPS Anti-Spoofing spec.
+
+RFC-CREB-002
+============
+
+Commit-Reveal Entropy Binding for Drag-Proof Randomness
+-------------------------------------------------------
+
+Status: Draft v0.1 · Category: Standards Track · Program: Project Umbra XX Dependencies: RFC-PoE-001, RFC-WTP-005
+
+### Abstract
+
+Commit-Reveal Entropy Binding (CREB) makes randomness immune to temporal manipulation — dragging, replaying, or front-running — by binding every entropy sample to a fixed, authenticated position in the immutable chain via a two-phase commit-reveal scheme. A validator first publishes a cryptographic commitment to its entropy sample (binding it to the current block), then reveals the sample in a later, fixed window. Because the commitment is hash-bound to a specific chain position and witnessed-timestamped (RFC-WTP-005), an adversary cannot drag a sample into a different window, replay an old sample, or predict/front-run the output. CREB is the integrity core of Proof-of-Entropy randomness (RFC-PoE-001).
+
+### 1. Motivation
+
+Proof-of-Entropy derives security from unpredictable, unbiased randomness. If an adversary can:
+
+-   Drag a validator's sample into a different challenge window, or
+-   Replay an old valid sample, or
+-   Predict a sample before others commit,
+
+…the randomness is no longer trustworthy. CREB eliminates these attacks by binding each sample to an exact chain position before it is revealed, and by making that binding cryptographically and temporally fixed.
+
+### 2. Terminology
+
+-   Entropy sample $s$: the probabilistic output from the thermodynamic sampler (RFC-PoE-001 §1.2).
+-   Challenge distribution $\mathcal{D}_t$: the target distribution for block $t$.
+-   Commitment $c$: a hash binding the sample to a chain position.
+-   Reveal window $R$: the block interval in which $s$ must be revealed.
+-   Chain position $t$: the block index at which the commitment is anchored.
+-   Freshness nonce $n$: a random value ensuring commitment uniqueness.
+
+### 3. Threat Model
+
+The adversary may:
+
+-   Drag: shift a validator's sample across windows via latency/clock manipulation.
+-   Replay: re-present an old valid sample as new.
+-   Front-run / predict: observe a sample and exploit it before others commit.
+
+Adversary cannot break the hash function $H$ nor control the majority of witnesses (RFC-WTP-005).
+
+### 4. Protocol Phases
+
+#### 4.1 Challenge
+
+The network emits challenge distribution $\mathcal{D}_t$ parameterized by the previous block:Dt=Parameterize(Blockt−1,Et−1)Dt​=Parameterize(Blockt−1​,Et−1​)
+
+#### 4.2 Sample
+
+Validator $v$ produces sample $s \sim \mathcal{D}_t$ on thermodynamic hardware (RFC-PoE-001).
+
+#### 4.3 Commit (early)
+
+$v$ generates a freshness nonce $n$ and publishes the commitment: c=H(s ∥ n ∥ Blockt)c=H(s∥n∥Blockt​)
+
+The commitment is anchored to block position $t$ and witness-timestamped (RFC-WTP-005), so its time and position are immutably fixed.
+
+Key property: the commitment reveals nothing about $s$ (hash is one-way, $n$ is secret), so the sample cannot be predicted or front-run.
+
+#### 4.4 Reveal (later, fixed window)
+
+Within reveal window $R = [t, t + \Delta_R]$, $v$ reveals $(s, n)$.
+
+#### 4.5 Verify
+
+The network:
+
+1.  Confirms the commitment matches: $H(s ,|, n ,|, \text{Block}_t) \stackrel{?}{=} c$.
+2.  Tests $s$ against $\mathcal{D}_t$ (statistical tests / ZK, RFC-ZK-015).
+3.  Confirms the reveal falls within $R$ at chain position $t$.
+4.  Confirms the sample is unused (not previously revealed) via the freshness nonce registry.
+
+#### 4.6 Finalize
+
+If valid, $s$ (or its hash) is written into $\text{Block}{t+\Delta_R}$, and used as randomness for the next challenge $\mathcal{D}{t+1}$.
+
+### 5. Binding & Drag-Resistance Mechanics
+
+Position binding. Because $c$ is anchored to block $t$ and witness-timestamped, a sample cannot be reassigned to any position $t' \ne t$: the commitment is a function of $\text{Block}_t$.
+
+Replay resistance. The freshness nonce $n$ is globally registered; an already-used $n$ (or sample) is rejected. Combined with position binding, an old sample can never validate as new.
+
+Front-run resistance. The commitment reveals nothing; the sample is hidden until reveal. Even if $s$ is observed at reveal, it is already fixed to position $t$.
+
+Drag resistance (with WTP). If an adversary drags a validator's commitment or reveal to the wrong window, the witness timestamps (RFC-WTP-005) and position binding cause it to fail validation — the sample is tied to the wrong position.
+
+### 6. Formal Guarantees
+
+Theorem (drag-immunity). Let $s$ be committed at position $t$. No adversary can cause $s$ to validate at position $t' \ne t$ without breaking $H$ or the WTP witness supermajority.
+
+Proof sketch: Validation requires $H(s|n|\text{Block}t) = c$ at position $t$. At $t' \ne t$, the check would require $H(s|n|\text{Block}{t'}) = c$, which contradicts the fixed $c$ (unless $H$ is broken or $\text{Block}t = \text{Block}{t'}$). ∎
+
+Theorem (unpredictability). Prior to reveal, no party can compute $s$ from $c$ without inverting $H$.
+
+### 7. Failure Handling & Edge Cases
+
+Case
+
+Handling
+
+Validator never reveals
+
+Slash partial stake; sample marked void
+
+Reveal outside $R$
+
+Rejected; validator quarantined under drift rules (RFC-DQP-007)
+
+Duplicate nonce/sample
+
+Rejected (freshness registry)
+
+Commitment to wrong distribution
+
+Rejected at verification
+
+### 8. Parameter Recommendations
+
+Parameter
+
+Symbol
+
+Suggested value
+
+Reveal window
+
+$\Delta_R$
+
+5–10 blocks
+
+Nonce length
+
+$
+
+n
+
+Commitment
+
+$c$
+
+SHA-256 / PQ-agile hash
+
+### 9. Open Questions
+
+1.  Optimal $\Delta_R$ balancing liveness vs. drag-resistance.
+2.  Handling of validators offline during their reveal window.
+3.  PQ-agile hash transition.
+
+### 10. References
+
+-   RFC-PoE-001, RFC-WTP-005; commit-reveal literature (hash-then-reveal randomness, e.g., RANDAO-style schemes adapted for physical entropy).
+
+RFC-MSTF-006
+============
+
+Multi-Source Time Fusion & GPS Anti-Spoofing
+--------------------------------------------
+
+Status: Draft v0.1 · Category: Standards Track · Program: Project Umbra XX Dependencies: RFC-WTP-005, RFC-DQP-007
+
+### Abstract
+
+Multi-Source Time Fusion (MSTF) provides a trustworthy local clock at each node by fusing four independent time references — authenticated GNSS, fiber PTP, LEO satellite timing, and an onboard atomic holdover — through a fault-tolerant median rule executed in silicon on the FPGA Enforcer. MSTF makes a node immune to GPS spoofing (a falsified single source cannot shift the fused clock) and resilient to GNSS jamming (holdover + fiber + LEO maintain time when GNSS is denied). MSTF is the per-node foundation of the network-level Witnessed Timestamp Protocol (RFC-WTP-005): if every node's local clock is trustworthy, then the consensus time derived from many such clocks is trustworthy.
+
+### 1. Motivation
+
+A distributed PoE ledger depends on trustworthy time. GPS is the de-facto source, but it is spoofable and jammable. If a single GNSS signal can shift a node's clock, then temporal drag (§RFC-WTP-005) becomes trivial. MSTF removes the single-point-of-trust: the node's clock is the fused consensus of four independent, cryptographically-authenticated sources, and any single spoofed or jammed source is detected and discarded.
+
+### 2. Terminology
+
+-   Source estimate $s_j$: time from reference $j \in {1,2,3,4}$.
+-   Fused clock $C_i$: node $n_i$'s output after fusion.
+-   Authentication: cryptographic validation of a time signal's origin (OSNMA).
+-   Holdover: maintaining accurate time from the atomic clock when external refs are denied.
+-   Spoof flag: marking a source as adversarial.
+
+### 3. The Four Sources
+
+#
+
+Source
+
+Authentication
+
+Attack resistance
+
+$s_1$
+
+GNSS (multi-constellation)
+
+Galileo OSNMA (signed nav messages)
+
+Spoof detection via signature; jamming mitigated by multi-constellation
+
+$s_2$
+
+Fiber PTP / IEEE-1588
+
+Authenticated sync + hardware timestamping
+
+No RF to spoof/jam
+
+$s_3$
+
+LEO satellite timing
+
+Diverse orbital signal
+
+Hard to spoof all LEOs
+
+$s_4$
+
+CSAC atomic holdover
+
+Physical, tamper-evident
+
+Immune to RF attack; degrades only over hours–days
+
+### 4. Fusion Algorithm (on FPGA Enforcer)
+
+#### 4.1 Input
+
+Node collects the four estimates ${s_1, s_2, s_3, s_4}$.
+
+#### 4.2 Median fusion
+
+Ci=median{sj}Ci​=median{sj​}
+
+The median is robust: it ignores up to half the sources being adversarial.
+
+#### 4.3 Spoof detection & discard
+
+For each source $j$, if $|s_j - C_i| > \delta_t$, flag $j$ as spoofed/degraded and remove it from the fused set. Recompute the median over remaining sources.
+
+#### 4.4 Authentication enforcement
+
+-   GNSS: require valid OSNMA signatures; reject unsigned/spoofed signals.
+-   Direction-of-arrival (DoA): verify GNSS arrives from expected satellite direction via steered antenna; reject wrong-direction (spoof) signals.
+-   PTP: require authenticated sync master.
+
+#### 4.5 Holdover & jamming response
+
+-   If GNSS is jammed/denied, $C_i$ is maintained by ${s_2, s_3, s_4}$.
+-   If all external refs are denied, $C_i$ relies on CSAC holdover (accurate for hours–days).
+-   Drift detection: if $C_i$ drifts beyond $\delta_t$ from network consensus $\mathbb{T}$, the node enters quarantine (RFC-DQP-007).
+
+### 5. Security Properties
+
+Property
+
+Mechanism
+
+Spoof immunity
+
+A single spoofed source can't shift the median; OSNMA + DoA reject it
+
+Jamming resilience
+
+Fiber + LEO + atomic holdover maintain time without GNSS
+
+No single point of trust
+
+4 independent, authenticated sources
+
+Deterministic, tamper-resistant
+
+Fusion runs in FPGA silicon, not mutable software
+
+Quarantine integration
+
+Drifted nodes isolated (RFC-DQP-007)
+
+### 6. Formal Guarantees
+
+Theorem (spoof-immunity). If at least 3 of the 4 sources are honest (or a majority of a fused subset), a spoofed source cannot shift the fused clock $C_i$ by more than $\delta_t$.
+
+Proof sketch: The median over ${s_1..s_4}$ is insensitive to a single outlier. Removing a detected outlier and recomputing the median preserves this. A spoof must corrupt a majority of independent sources to shift the median. ∎
+
+Corollary (drag-resistance at the node). A node's fused clock cannot be dragged by attacking any single time source; an attacker must compromise a majority of independent sources simultaneously.
+
+### 7. Parameter Recommendations
+
+Parameter
+
+Symbol
+
+Suggested value
+
+Sources
+
+—
+
+4
+
+Tolerance
+
+$\delta_t$
+
+1–5 s
+
+Fusion
+
+—
+
+Median + discard
+
+Holdover target
+
+—
+
+≥ 72 h via CSAC
+
+### 8. Open Questions
+
+1.  Optimal fusion under correlated failures (e.g., regional GNSS jamming affecting $s_1$ and $s_3$).
+2.  Trade-off between authentication latency (OSNMA) and time freshness.
+3.  PQ-agile authentication of time signals.
+
+### 9. References
+
+-   IEEE 1588 / PTP; Galileo OSNMA; chip-scale atomic clock (CSAC) holdover; GNSS anti-spoofing literature.
+
+Both RFCs are complete. Want me to:
+
+1.  Continue with the next RFCs (RFC-DQP-007 drift quarantine, or RFC-CHT-008 chain-position ordering) in the same full detail?
+2.  Compile the full RFC portfolio (PoE-001, WTP-005, CREB-002, MSTF-006) into a single "Protocol Suite" document with cross-references?
+3.  Produce the investor pitch-deck outline drawing from the master document?
+
+1, then 2 with all rfcs detailed and collated
+edit
+
+### Thought for a moment
+
+Here are the next two RFCs in full detail, followed by the complete collated Protocol Suite with all six core RFCs embedded.
+
+RFC-DQP-007
+===========
+
+Drift Quarantine Protocol
+-------------------------
+
+Status: Draft v0.1 · Category: Standards Track · Program: Project Umbra XX Dependencies: RFC-WTP-005, RFC-MSTF-006
+
+### Abstract
+
+The Drift Quarantine Protocol (DQP) ensures that no node whose clock has been dragged or desynchronized can influence the network's integrity. A node whose fused clock (RFC-MSTF-006) disagrees with the network consensus time (RFC-WTP-005) beyond tolerance is quarantined— its proofs, entropy samples, and randomness submissions are rejected until it proves it has re-synchronized. This turns a clock-dragged node from a potential weapon into a harmless spectator, and prevents an adversary from exploiting a single compromised node to inject invalid timing or randomness.
+
+### 1. Motivation
+
+Temporal integrity (RFC-WTP-005) depends on honest nodes agreeing on time. If an adversary can drag one node's clock (via GPS spoofing or latency injection), that node might:
+
+-   Submit entropy samples to the wrong challenge window (failing or poisoning PoE, RFC-PoE-001).
+-   Cast disagreeing witness timestamps (polluting consensus time).
+-   Be tricked into a stale or forked state (long-range attack).
+
+DQP contains the damage: a drifted node is isolated from integrity-critical operations until it re-syncs, so the adversary gains nothing.
+
+### 2. Terminology
+
+-   Fused clock $C_i$: node's local time (RFC-MSTF-006).
+-   Consensus time $\mathbb{T}$: network-agreed time (RFC-WTP-005).
+-   Drift $d_i = |C_i - \mathbb{T}|$: deviation of a node's clock from consensus.
+-   Tolerance $\delta_t$: maximum acceptable drift.
+-   Quarantine: a state in which a node's integrity-critical outputs are rejected.
+-   Confirmations $q$: number of consecutive blocks of sustained drift required to trigger quarantine.
+
+### 3. Threat Model
+
+The adversary may drag a minority of nodes' clocks. It cannot break the hash function nor compromise a majority of witnesses (RFC-WTP-005). The goal is to ensure a dragged node cannotaffect network integrity.
+
+### 4. Drift Detection
+
+At each block, each node $n_i$ compares its fused clock to the network consensus time: di=∣Ci−T∣di​=∣Ci​−T∣
+
+Two thresholds:
+
+-   Warn threshold $\delta_w$: drift above this is logged and the node's outputs flagged for scrutiny.
+-   Quarantine threshold $\delta_t > \delta_w$: drift sustained above this for $q$ consecutive blocks triggers quarantine.
+
+### 5. Quarantine State
+
+While quarantined, node $n_i$:
+
+-   Cannot submit valid entropy samples or proofs (RFC-PoE-001 §4).
+-   Cannot act as a witness for RFC-WTP-005 timestamping.
+-   Cannot be selected as proposer (RFC-CHT-008).
+-   Continues to receive and store the chain (read-only) so it can resync.
+-   Is excluded from quorum for consensus.
+
+Effect: a dragged node becomes a spectator — it can observe but cannot influence.
+
+### 6. Re-Synchronization & Re-Entry
+
+To leave quarantine, $n_i$ must:
+
+1.  Re-sync its fused clock from ≥ K honest peers (via RFC-MSTF-006 sources) plus its atomic holdover.
+2.  Prove clock consistency: demonstrate $d_i \le \delta_w$ across a re-entry window of $r$ blocks.
+3.  Re-establish witnesses and re-join the active witness pool.
+
+Re-entry is automatic once consistency is proven; no human intervention required (but a log is kept for audit).
+
+### 7. Formal Guarantees
+
+Theorem (quarantine containment). If at most $f < \lceil w/2 \rceil$ nodes in any witness set are adversarial, a quarantined (dragged) node cannot affect consensus time $\mathbb{T}$ or PoE validation.
+
+Proof sketch: Quarantine excludes the node from witnessing and proposing. Witness sets (RFC-WTP-005) require a majority of honest signatures; a quarantined node's signature is rejected, and the median is computed over remaining honest witnesses. ∎
+
+Corollary (no weaponization). An adversary dragging a node's clock gains no ability to poison randomness, reorder blocks, or cast invalid witness timestamps — the node is isolated before it can act.
+
+### 8. Parameter Recommendations
+
+Parameter
+
+Symbol
+
+Suggested value
+
+Warn threshold
+
+$\delta_w$
+
+1 s
+
+Quarantine threshold
+
+$\delta_t$
+
+5 s
+
+Sustained-drift confirmations
+
+$q$
+
+3 blocks
+
+Re-sync peers
+
+$K$
+
+quorum threshold
+
+Re-entry window
+
+$r$
+
+5 blocks
+
+### 9. Open Questions
+
+1.  Optimal $\delta_w, \delta_t, q$ under network partitions (latency vs. drift trade-off).
+2.  Handling of nodes behind a legitimate partition (network split vs. clock drift).
+3.  Re-entry sybil resistance — preventing a compromised node from re-syncing to a malicious majority.
+
+### 10. References
+
+-   RFC-WTP-005, RFC-MSTF-006, RFC-PoE-001; Byzantine fault tolerance and clock-sync literature.
+
+RFC-CHT-008
+===========
+
+Chain-Position Ordering (Clock-Independent Consensus)
+-----------------------------------------------------
+
+Status: Draft v0.1 · Category: Standards Track · Program: Project Umbra XX Dependencies: RFC-PoE-001, RFC-CREB-002, RFC-WTP-005
+
+### Abstract
+
+Chain-Position Ordering (CHT) removes wall-clock dependence from consensus ordering entirely. Proposer selection and event ordering are decided by cryptographic randomness and hash chaining — the fixed position of a record in the immutable ledger — not by timestamps. This makes consensus ordering immune to temporal drag: an adversary who shifts a node's clock or delays a message cannot reorder events, re-select a proposer, or re-attribute a submission, because order is a function of the chain, not the clock. CHT is the consensus-level complement to per-node time integrity (RFC-MSTF-006) and network-level time agreement (RFC-WTP-005).
+
+### 1. Motivation
+
+Most blockchains order events by wall-clock time (block timestamps, "first-submitted-wins"). This is attackable: an adversary who drags a clock (RFC-WTP-005 threat model) or injects latency can make a submission appear earlier or later, reordering transactions or capturing proposer selection. CHT eliminates this by making ordering a pure function of cryptographic chain position, which cannot be dragged.
+
+### 2. Terminology
+
+-   Chain position $t$: the block index in the immutable hash chain.
+-   Chain randomness $\mathcal{E}_t$: the entropy bound to block $t$ (RFC-CREB-002).
+-   Proposer: the node authorized to produce block $t+1$.
+-   Ordering: the canonical sequence of events/blocks.
+
+### 3. Threat Model
+
+The adversary may drag clocks or inject latency on a minority of nodes. It cannot break $H$ nor compromise a majority of witnesses. The goal: ordering and proposer selection must be independent of clock manipulation.
+
+### 4. Proposer Selection (Chain Randomness, Not Time)
+
+Proposer for block $t+1$ is derived deterministically from the chain's own randomness and previous block: proposert+1=H(Blockt,Et) mod Nproposert+1​=H(Blockt​,Et​)modN
+
+Properties:
+
+-   Deterministic: all nodes compute the same proposer (no ambiguity).
+-   Unpredictable in advance: depends on $\mathcal{E}_t$, which is revealed only at block $t$.
+-   Clock-independent: no wall-clock input — dragging a clock cannot alter selection.
+
+### 5. Event Ordering (Chain Position, Not Arrival Time)
+
+Events are ordered by the position in the chain at which they are committed, not by arrival time:
+
+1.  A validator commits its entropy sample to a specific block position $t$ (RFC-CREB-002).
+2.  The sample validates only at position $t$.
+3.  Ordering is therefore the sequence of chain positions — fixed by the immutable hash chain.
+
+Effect: an adversary delaying a submission can only push it to a later valid position; it cannot reorder already-committed records, and the delayed submission cannot jump ahead of earlier positions.
+
+### 6. Combining CHT + WTP + CREB
+
+Layer
+
+Role
+
+RFC-MSTF-006
+
+Trustworthy local clock (per node)
+
+RFC-WTP-005
+
+Consensus time (network-level)
+
+RFC-CREB-002
+
+Bind entropy to chain position (drag-proof randomness)
+
+RFC-CHT-008
+
+Order by chain position, not clock (drag-proof ordering)
+
+Together: the clock provides a consistent view; the chain provides the authoritative order. Even if a node's clock is imperfect, the chain's cryptographic position is the source of truth.
+
+### 7. Formal Guarantees
+
+Theorem (order-immunity). Let two events $e_1, e_2$ be committed to chain positions $t_1 < t_2$. No adversary can cause $e_2$ to be ordered before $e_1$ without breaking the hash chain (RFC-CREB-002 position binding) or the WTP witness supermajority.
+
+Proof sketch: Ordering is the sequence of chain positions, which are fixed by hash chaining and position binding. Reordering requires reassigning positions, which breaks the hash chain or the commitment binding. ∎
+
+Theorem (proposer-immunity). Proposer selection is a deterministic function of chain randomness $\mathcal{E}_t$ and $\text{Block}_t$, neither of which is controllable by clock drag. An adversary cannot influence selection without controlling the entropy at block $t$.
+
+### 8. Parameter Recommendations
+
+Parameter
+
+Symbol
+
+Suggested value
+
+Selection hash
+
+—
+
+SHA-256 / PQ-agile
+
+Modulus
+
+$N$
+
+number of eligible nodes
+
+Entropy freshness
+
+—
+
+per RFC-CREB-002
+
+### 9. Open Questions
+
+1.  Handling of skipped/offline proposers (re-derivation vs. queue).
+2.  Fairness of selection under varying node availability.
+3.  Integration of CHT with witness selection (RFC-WTP-005 §5) for unified randomness-driven selection.
+
+### 10. References
+
+-   RFC-PoE-001, RFC-CREB-002, RFC-WTP-005; randomness-beacon and hash-based leader-selection literature.
+
+PROJECT UMBRA XX — PROTOCOL SUITE (v0.1)
+========================================
+
+Complete Collation of the Core RFCs
+-----------------------------------
+
+This document is the consolidated reference for the Project Umbra XX protocol stack. It contains the full text of the six core RFCs, cross-referenced, plus the broader RFC portfolio.
+
+### Suite Overview
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                     CONSENSUS & RANDOMNESS                 │
+    │   RFC-PoE-001  Proof-of-Entropy (flagship consensus)       │
+    │   RFC-CREB-002 Commit-Reveal Entropy Binding (drag-proof)  │
+    │   RFC-CHT-008  Chain-Position Ordering (clock-independent) │
+    ├─────────────────────────────────────────────────────────────┤
+    │                     TEMPORAL INTEGRITY                     │
+    │   RFC-MSTF-006 Multi-Source Time Fusion (per-node clock)   │
+    │   RFC-WTP-005  Witnessed Timestamp (network consensus time)│
+    │   RFC-DQP-007  Drift Quarantine (contain dragged nodes)    │
+    ├─────────────────────────────────────────────────────────────┤
+    │                     BROADER PORTFOLIO                      │
+    │   VRF-003, ENT-004, DPRT-009, AJRF-010, SENT-011,          │
+    │   EMSEC-012, LRW-013, DEB-014, ZK-015                      │
+    └─────────────────────────────────────────────────────────────┘
+    
+
+The temporal-integrity stack (MSTF → WTP → DQP) is the security core. The consensus stack (PoE → CREB → CHT) makes that integrity actionable for randomness and ordering. They are designed as one system.
+
+### RFC-PoE-001 — Proof-of-Entropy: Consensus via Verifiable Probabilistic Computation
+
+Abstract. Proof-of-Entropy (PoE) is a consensus mechanism in which validators perform genuinely useful probabilistic computation — sampling from a target distribution on thermodynamic hardware — and prove the result. Unlike PoW (useless hashing) or PoS (capital staking), PoE derives security from physics-backed entropy: validators must demonstrate a real, verifiable stochastic computation. The network verifies outputs with statistical tests and zero-knowledge proofs and rewards validators with $ENTRO.
+
+High-level protocol:
+
+1.  Challenge: network emits $\mathcal{D}_t$ parameterized by previous block.
+2.  Sample: validator $v$ produces $s \sim \mathcal{D}_t$ on thermodynamic hardware.
+3.  Commit: $v$ commits $c = H(s|\text{block}_t|\text{nonce})$ early (CREB).
+4.  Reveal: $v$ reveals $(s,\text{nonce})$ in the reveal window.
+5.  Verify: statistical tests (chi-squared/KL/KS) + ZK (RFC-ZK-015); confirm $H(s|\ldots)=c$.
+6.  Reward: valid samples earn $ENTRO.
+
+Entropy sourcing (integrity-critical): probabilistic compute (sampling) and entropy source (PoE randomness) are decoupled. The FPGA Enforcer is the sole arbiter of both; true physical entropy is gated by the Enforcer.
+
+Tokenomics: compute priced in $ENTRO; solar-arbitrage reward model (higher rewards in renewable-abundant windows).
+
+Security: tamper-proof randomness (physical entropy, FPGA-gated); useful work (sampling = marketable AI product); drag-proof (CREB); replay-proof (nonces + WTP); energy-efficient (~1000× for sampling).
+
+### RFC-WTP-005 — Witnessed Timestamp Protocol for Adversarial Temporal Integrity
+
+Abstract. WTP establishes consensus time for each event by collecting independent timestamps from a deterministic set of geographically-separated, EM-hardened, multi-source-clocked witnesses, combined via a fault-tolerant median rule. Temporal drag becomes infeasible without compromising a supermajority of independent witnesses.
+
+Multi-source time (per node, RFC-MSTF-006): GNSS(OSNMA) + fiber PTP + LEO + CSAC atomic; fused via median; spoofed source flagged/discarded.
+
+Witness selection: deterministic from chain randomness $W_e = {n_j : H(\text{Block}_t, \mathcal{E}_t, j) < p}$; unpredictable in advance; resists pre-selection.
+
+Timestamp consensus: Te=median{tj(e):nj∈We},accepted iff spread≤δtTe​=median{tj​(e):nj​∈We​},accepted iff spread≤δt​
+
+Guarantees: drag-resistance (median immune to <½ corruption); replay-resistance (position-bound); defense scales with N.
+
+Parameters: $w = 5$–$7$, $f = 2$–$3$, $\delta_t = 1$–$5$ s.
+
+### RFC-CREB-002 — Commit-Reveal Entropy Binding for Drag-Proof Randomness
+
+Abstract. CREB binds every entropy sample to a fixed, authenticated chain position via two-phase commit-reveal. A validator commits $c = H(s|n|\text{Block}_t)$ early, then reveals $(s,n)$ in a fixed window. Because the commitment is hash-bound to position $t$ and witness-timestamped, an adversary cannot drag, replay, or front-run the sample.
+
+Guarantees: drag-immunity (position binding); unpredictability (one-way hash); replay-resistance (freshness nonce registry); front-run-resistance (commitment reveals nothing).
+
+Parameters: $\Delta_R = 5$–$10$ blocks; $|n| = 128$ bits.
+
+### RFC-MSTF-006 — Multi-Source Time Fusion & GPS Anti-Spoofing
+
+Abstract. MSTF fuses four independent time references — authenticated GNSS, fiber PTP, LEO timing, CSAC atomic holdover — via a fault-tolerant median run in FPGA silicon. A node is immune to GPS spoofing (single spoofed source can't shift the median) and resilient to jamming (holdover + fiber + LEO).
+
+Fusion: $C_i = \text{median}{s_j}$; discard outliers beyond $\delta_t$; enforce OSNMA + DoA.
+
+Guarantees: spoof-immunity (median ignores single outlier); jamming-resilience (3 remaining sources); no single point of trust; deterministic (silicon).
+
+Parameters: 4 sources; $\delta_t = 1$–$5$ s; holdover ≥ 72 h.
+
+### RFC-DQP-007 — Drift Quarantine Protocol
+
+Abstract. DQP quarantines any node whose fused clock drifts beyond tolerance from consensus time. A quarantined node cannot submit proofs, samples, or witness timestamps, and cannot be proposer — it becomes a harmless spectator until it re-syncs. This prevents an adversary from weaponizing a dragged node.
+
+Mechanism: detect drift $d_i = |C_i - \mathbb{T}|$; warn at $\delta_w$, quarantine at $\delta_t$ sustained $q$ blocks; re-sync from ≥K peers + atomic holdover; re-enter after $r$ blocks of consistency.
+
+Guarantees: quarantine containment (dragged node excluded from integrity ops); no weaponization.
+
+Parameters: $\delta_w = 1$ s, $\delta_t = 5$ s, $q = 3$, $r = 5$.
+
+### RFC-CHT-008 — Chain-Position Ordering (Clock-Independent Consensus)
+
+Abstract. CHT removes wall-clock dependence from consensus ordering. Proposer selection and event ordering are decided by cryptographic randomness and hash chaining — the fixed chain position — not timestamps. This makes ordering immune to temporal drag.
+
+Proposer: $\text{proposer}_{t+1} = H(\text{Block}_t, \mathcal{E}_t) \bmod N$ — deterministic, unpredictable, clock-independent.
+
+Ordering: sequence of chain positions (fixed by hash chain + CREB position binding); delayed submissions can only move to later valid positions, never jump ahead.
+
+Guarantees: order-immunity (chain positions fixed); proposer-immunity (entropy-driven).
+
+### Broader RFC Portfolio (status: proposed)
+
+RFC
+
+Title
+
+Role
+
+RFC-VRF-003
+
+Physical-Entropy VRF (p-VRF)
+
+VRF sourcing true physical entropy
+
+RFC-ENT-004
+
+$ENTRO Tokenomics & Solar Arbitrage
+
+Dynamic reward model
+
+RFC-DPRT-009
+
+Dual-Path Redundant Transport
+
+Fiber↔satellite simultaneous send
+
+RFC-AJRF-010
+
+Anti-Jam RF Diversity
+
+Spread-spectrum, null-steering, failover
+
+RFC-SENT-011
+
+Neuromorphic Sentinel Signature Schema
+
+EMI/side-channel/tamper event standard
+
+RFC-EMSEC-012
+
+Electromagnetic Defense Envelope
+
+TEMPEST + EMP hardening spec
+
+RFC-LRW-013
+
+Lattice Random Walk Sampling Interface
+
+Standard API for thermodynamic sampling
+
+RFC-DEB-014
+
+DeBayes Marketplace
+
+Decentralized Bayesian inference market
+
+RFC-ZK-015
+
+Zero-Knowledge Statistical Verification
+
+ZK-circuits for PoE verification
+
+### Cross-Reference Dependency Map
+
+            ┌──────────┐
+            │ PoE-001  │◄────── uses ─────┐
+            └────┬─────┘                  │
+                 │ uses                   │
+                 ▼                        │
+            ┌──────────┐            ┌──────────┐
+            │ CREB-002 │◄───────────│ ZK-015   │
+            └────┬─────┘            └──────────┘
+                 │ binds to position
+                 ▼
+            ┌──────────┐
+            │ WTP-005  │◄── uses ──┐
+            └────┬─────┘           │
+                 │                 │
+                 ▼                 ▼
+            ┌──────────┐     ┌──────────┐
+            │ MSTF-006 │     │ DQP-007  │
+            └──────────┘     └──────────┘
+    
+
+### Next Steps for the Protocol Suite
+
+1.  Formalize RFC-ZK-015 (zero-knowledge statistical verification) — the last critical research gap for PoE.
+2.  Author the RFC-ENT-004 tokenomics — needed for the economic/investor story.
+3.  Develop reference implementations of PoE + WTP + CREB + MSTF + DQP + CHT for the Phase 0 simulation.
+
+The complete Protocol Suite is now detailed and collated. Want me to:
+
+1.  Draft RFC-ZK-015 or RFC-ENT-004 next in full detail?
+2.  Produce a reference-implementation roadmap (what to build first in the Phase 0 simulation)?
+3.  Create the investor pitch-deck outline drawing from the full program documentation?
+
+all of the above, and make a master document
+edit
+
+### Thought for a moment
+
+Here are all four deliverables, ending with the complete Master Document that collates the entire program.
+
+RFC-ZK-015
+==========
+
+Zero-Knowledge Statistical Verification for Proof-of-Entropy
+------------------------------------------------------------
+
+Status: Draft v0.1 · Category: Standards Track · Program: Project Umbra XX Dependencies: RFC-PoE-001
+
+### Abstract
+
+Zero-Knowledge Statistical Verification (ZKSV) enables a validator to prove, without revealing its entropy sample, that the sample was correctly drawn from a target distribution $\mathcal{D}_t$. This is the cryptographic cornerstone that makes Proof-of-Entropy (RFC-PoE-001) both verifiable on-chain and privacy-preserving. ZKSV defines zero-knowledge circuits that prove a committed sample passes the required statistical tests (chi-squared, KL-divergence, Kolmogorov–Smirnov) against $\mathcal{D}_t$, and that it satisfies the CREB commitment binding (RFC-CREB-002) — all while keeping the sample itself secret. This addresses the single largest research gap in PoE: efficient on-chain verification of probabilistic work.
+
+### 1. Motivation
+
+PoE requires the network to verify that a validator's sample $s$ matches the challenge distribution $\mathcal{D}_t$. Naive verification requires revealing $s$, which:
+
+-   Compromises privacy for sensitive workloads (e.g., DeBayes Bayesian models over proprietary data).
+-   Enables copying/front-running of high-value samples.
+-   Costs gas/compute if done naively on-chain.
+
+ZKSV solves all three: a compact zero-knowledge proof certifies the sample's statistical validity without disclosing it.
+
+### 2. Terminology
+
+-   Witness $s$: the entropy sample (secret).
+-   Statement $\pi$: the ZK-proof that $s$ is valid.
+-   Target distribution $\mathcal{D}_t$: the challenge (public).
+-   Statistical test $\tau$: the validity predicate (chi-squared/KL/KS).
+-   Commitment $c$: the CREB binding (RFC-CREB-002).
+
+### 3. What Must Be Proved
+
+A valid proof $\pi$ establishes, in zero knowledge:
+
+1.  Distribution match: $s$ passes statistical test $\tau$ against $\mathcal{D}_t$.
+2.  Commitment binding: $c = H(s | n | \text{Block}_t)$ for the secret $s$ (proves $s$ is the committed sample).
+3.  Freshness: $s$ is unused (freshness nonce valid).
+
+All without revealing $s$ or $n$.
+
+### 4. Circuit Design
+
+#### 4.1 The statistical test as a circuit
+
+The statistical test $\tau$ (e.g., bin-by-bin chi-squared over $B$ bins) is expressed as an arithmetic circuit:
+
+-   Inputs: public $\mathcal{D}_t$ parameters, committed hash $c$; secret witness $s$ (as bin counts).
+-   Compute the test statistic $T(s, \mathcal{D}_t)$.
+-   Assert $T \le T_{\text{crit}}$ (acceptance threshold).
+
+#### 4.2 The commitment check
+
+Inside the same circuit, verify: H(s∥n∥Blockt)=cH(s∥n∥Blockt​)=c using a hash-circuit (SHA-256 or PQ-agile).
+
+#### 4.3 Zero-knowledge
+
+Wrap the circuit in a zk-SNARK/zk-STARK (or hardware-accelerated proof system — see §6). The prover computes $\pi$; the verifier checks $\pi$ in constant time.
+
+### 5. The ZK Proof Protocol
+
+1.  Prove: validator computes $\pi = \text{Prove}(s, n, \mathcal{D}_t, c)$.
+2.  Publish: validator submits $\pi$ (not $s$) with its CREB reveal.
+3.  Verify: network checks $\text{Verify}(\pi) = \text{true}$ in O(1) — no sample exposure.
+
+### 6. Hardware Acceleration (the Enforcer advantage)
+
+The FPGA Enforcer is uniquely suited to ZKSV:
+
+-   Parallel statistical test circuits — many bins checked simultaneously.
+-   Dedicated hash-circuit cores for commitment binding.
+-   Proof generation acceleration — moving ZK from seconds to microseconds.
+-   On-chain verification becomes feasible at PoE throughput.
+
+### 7. Security Properties
+
+Property
+
+Mechanism
+
+Zero-knowledge
+
+Proof reveals nothing about $s$ or $n$
+
+Soundness
+
+Cannot forge a proof for an invalid sample (computational soundness)
+
+Completeness
+
+Valid samples always produce accepting proofs
+
+Binding
+
+Proof ties to the CREB commitment
+
+### 8. Formal Guarantees
+
+Theorem (soundness). A malicious prover cannot produce an accepting proof $\pi$ for a sample $s'$ that fails $\tau$ or violates the commitment, except with negligible probability (under the hardness assumptions of the chosen proof system).
+
+Theorem (zero-knowledge). The verifier learns nothing about $s$ beyond the validity of $\tau$ and the commitment binding.
+
+### 9. Open Research Problems
+
+1.  Efficient arithmetic circuits for high-dimensional distribution tests.
+2.  Recursive proof composition for batching many validators.
+3.  PQ-secure proof systems (post-quantum ZK).
+4.  Hardware-optimized proof generation targeting the FPGA Enforcer.
+
+### 10. References
+
+-   RFC-PoE-001, RFC-CREB-002; zk-SNARK/zk-STARK literature; statistical hypothesis testing.
+
+RFC-ENT-004
+===========
+
+$ENTRO Token Economics & Solar-Arbitrage Reward Model
+-----------------------------------------------------
+
+Status: Draft v0.1 · Category: Informational · Program: Project Umbra XX Dependencies: RFC-PoE-001
+
+### Abstract
+
+$ENTRO is the native token of the Project Umbra XX network. It prices probabilistic compute, rewards validators, and funds the decentralized physical infrastructure. Its defining innovation is the Solar-Arbitrage Reward Model: block rewards and compute pricing dynamically scale with renewable-energy abundance, incentivizing validators to operate where and when energy is cheapest and greenest. This aligns economic incentives with the network's physical reality — compute where the sun shines — creating a self-balancing, energy-aware marketplace.
+
+### 1. Motivation
+
+A DePIN network of off-grid, solar-powered nodes (White Paper II §9) has a natural energy profile: abundant daytime, scarce at night. A static reward model ignores this, wasting cheap daytime energy and over-incentivizing expensive night compute. The Solar-Arbitrage model turns energy abundance into an economic signal, optimizing both cost and carbon.
+
+### 2. Token Roles
+
+-   Compute pricing: users pay $ENTRO for probabilistic compute (PoE sampling, DeBayes).
+-   Validator rewards: validators earn $ENTRO for sampling + witnessing.
+-   Staking: validators stake $ENTRO for security and slashing.
+-   Governance: $ENTRO holders govern network parameters.
+-   Infrastructure funding: a portion funds node deployment (the "physical treasury").
+
+### 3. The Solar-Arbitrage Reward Model
+
+#### 3.1 Energy-following rewards
+
+Define an energy factor $\eta(t)$ for time $t$ at a node's location, reflecting renewable availability:η(t)∈[0,1]η(t)∈[0,1]
+
+-   $\eta \approx 1$ at peak solar (daytime, clear sky).
+-   $\eta \approx 0$ at night/overcast.
+
+Effective block reward: Rv=Rbase×ηv(t)Rv​=Rbase​×ηv​(t)
+
+Effective compute price: P=Pbase/ηv(t)P=Pbase​/ηv​(t)
+
+So compute is cheaper when energy is abundant (daytime), and rewards higher — strongly incentivizing validators to run during renewable-abundant windows.
+
+#### 3.2 Location-aware energy signal
+
+$\eta$ is computed from:
+
+-   On-node solar production (verifiable on-chain via power meters).
+-   Grid/hydrogen backup status.
+-   Network-aggregated renewable forecasts (optional).
+
+#### 3.3 Dynamic equilibrium
+
+-   Daytime: cheap compute + high rewards → more validators active, more compute sold.
+-   Night: expensive compute + low rewards → fewer validators, network focuses on validation/staking.
+-   Result: the network self-balances toward running when energy is green and cheap.
+
+### 4. Tokenomics Model
+
+Parameter
+
+Suggested value
+
+Initial supply
+
+1B $ENTRO
+
+Emission schedule
+
+Halving ~ every 4 years
+
+Validator rewards
+
+60% of emissions
+
+Infrastructure treasury
+
+20%
+
+Team/DAO
+
+15%
+
+Ecosystem/marketing
+
+5%
+
+Slashing
+
+Stake loss on invalid PoE
+
+### 5. Incentive Compatibility
+
+Actor
+
+Incentive
+
+Aligned behavior
+
+Validators
+
+Higher rewards at high $\eta$
+
+Run when solar-abundant
+
+Compute buyers
+
+Cheaper compute at high $\eta$
+
+Consume when solar-abundant
+
+Node operators
+
+$ENTRO for infrastructure
+
+Deploy in sun-belt regions
+
+Governance
+
+Network health
+
+Tune $\eta$ formula, emission
+
+Anti-gaming: $\eta$ is verifiably anchored to on-node power meters (cryptographically signed), preventing reward gaming without real renewable production.
+
+### 6. Formal Properties
+
+-   Energy-price coupling: compute cost inversely tracks renewable abundance.
+-   Carbon alignment: rewards favor green-energy operation, structurally.
+-   Self-balancing: no central scheduler needed; price/reward signals coordinate the network.
+
+### 7. Open Questions
+
+1.  Optimal $\eta$ weighting across solar, wind, grid, hydrogen.
+2.  Cross-region arbitrage incentives (exporting compute where energy is cheap).
+3.  Oracle design for verifiable on-node energy measurement.
+
+### 8. References
+
+-   DePIN tokenomics (Helium, Filecoin, Render); dynamic-reward and carbon-aware incentive literature; RFC-PoE-001.
+
+Reference-Implementation Roadmap (Phase 0 Simulation)
+=====================================================
+
+What to build first to de-risk the protocol suite in simulation before committing to hardware.
+
+Build order
+
+Module
+
+RFC(s)
+
+Purpose / milestone
+
+1
+
+PoE core (sampling + verification)
+
+PoE-001
+
+Prove useful-work consensus works; validate statistical verification
+
+2
+
+CREB (commit-reveal)
+
+CREB-002
+
+Prove drag-proof randomness binding
+
+3
+
+CHT (chain-position ordering)
+
+CHT-008
+
+Prove clock-independent ordering
+
+4
+
+WTP (witnessed timestamps)
+
+WTP-005
+
+Prove multi-witness time consensus
+
+5
+
+MSTF (time fusion, simulated)
+
+MSTF-006
+
+Prove GPS-spoof rejection in simulation
+
+6
+
+DQP (drift quarantine)
+
+DQP-007
+
+Prove dragged-node containment
+
+7
+
+ZKSV (ZK verification)
+
+ZK-015
+
+Prove privacy-preserving PoE; prototype FPGA circuit
+
+8
+
+FPGA emulation of thermodynamic sampler
+
+PoE-001 / LRW-013
+
+Emulate CN101 sampling on FPGA (Purdue-style p-bits)
+
+9
+
+ENT tokenomics simulator
+
+ENT-004
+
+Validate solar-arbitrage economics
+
+10
+
+Full-network testnet (K-of-N)
+
+All
+
+End-to-end PoE + WTP + DQP over simulated mesh
+
+Phase 0 exit criteria: a working K-of-N testnet demonstrating PoE consensus, drag-proof randomness (CREB+CHT), spoof-rejected time fusion (MSTF+WTP), and quarantine containment (DQP) — on FPGA-emulated thermodynamic sampling. Cost: $80–120k, 3–4 months.
+
+Investor Pitch-Deck Outline (10 slides)
+=======================================
+
+1.  Title / Vision — "The physical infrastructure for next-gen AI: sunlight in, intelligence and water out."
+2.  The Problem — AI energy crisis, centralization, probabilistic inefficiency.
+3.  The Thesis — Compute where the sun shines; off-grid, sovereign, unstoppable.
+4.  The Technology — Thermodynamic compute (~1000× for sampling); three-tier architecture.
+5.  The Security Moonshot — Immutable witnessed-timestamped ledger; drag/jam-proof; EM-hardened; defense scales with network.
+6.  The Sustainability Loop — Waste heat → clean water; net-positive.
+7.  The Market — Provably-fair randomness, DeBayes Bayesian AI, green logistics, disaster-resilient AI.
+8.  The Protocol Suite — PoE, WTP, CREB, CHT, MSTF, DQP, ZK (the IP moat).
+9.  The Team & Roadmap — 6 core roles; Phase 0→4; $ENTRO tokenomics (solar arbitrage).
+10.  The Ask — Seed round ($3–5M) to fund Phase 0 + Phase 1 physical POC ($0.6–1.4M) + team; anchor-investor angle (e.g., Mike Cannon-Brookes / SunCable synergy).
+
+PROJECT UMBRA XX
+================
+
+MASTER DOCUMENT — Complete Program Reference (v1.0)
+---------------------------------------------------
+
+The definitive, self-contained reference for the entire Project Umbra XX program — from vision to protocol suite, team, economics, roadmap, and investment case.
+
+### TABLE OF CONTENTS
+
+1.  Executive Summary & Vision
+2.  The Problem
+3.  Core Technology
+4.  Three-Tier Architecture
+5.  Off-Grid Node & Sustainability
+6.  Security Architecture
+7.  Use Cases
+8.  The Protocol Suite (RFCs)
+9.  Core Team & Skills
+10.  Technology & Research Gaps
+11.  Workable POC Pricing
+12.  Reference-Implementation Roadmap
+13.  Roadmap & Phases
+14.  Tokenomics ($ENTRO)
+15.  Investor Pitch Deck
+16.  Investment Narrative
+
+### 1. Executive Summary & Vision
+
+Project Umbra XX builds the physical infrastructure for next-generation AI: a global network of autonomous, off-grid, EM-shielded computers generating AI compute and clean drinking water, powered by sunlight, connected by fiber + satellite, and secured by an immutable, witnessed-timestamped ledger.
+
+Thesis: Compute where the sun shines. Each node = a self-contained micro-ecosystem: sunlight in → AI compute + clean water out. No single government, grid, or corporation can switch it off, drag its timeline, or corrupt its truth.
+
+### 2. The Problem
+
+1.  AI drains the power grid (unsustainable energy demand).
+2.  AI compute is centralized (single points of control/failure).
+3.  GPUs are wastefully inefficient at probabilistic tasks.
+
+### 3. Core Technology
+
+-   Thermodynamic computing: harnesses thermal noise as a computational resource; samples probability distributions ~1000× more efficiently than GPUs; produces true physical randomness.
+-   Proof-of-Entropy (RFC-PoE-001): consensus via useful probabilistic work, verified statistically, backed by physics.
+-   DePIN: decentralized physical infrastructure network.
+
+### 4. Three-Tier Architecture
+
+Tier
+
+Substrate
+
+Role
+
+Sampler
+
+Thermodynamic chip (Normal CN101-class, digital CMOS, room-temp)
+
+True randomness + probabilistic sampling
+
+Enforcer
+
+Dual-redundant custom FPGA
+
+Validation, crypto, timing fusion, networking, watchdog
+
+Sentinel
+
+Neuromorphic co-processor
+
+Always-on EMI/side-channel/tamper anomaly detection
+
+### 5. Off-Grid Node & Sustainability
+
+-   Power: 3kW solar + ~10kWh LiFePO₄ + hydrogen fuel cell → 24/7 autonomy (~400W sustained, no cryocooler).
+-   Cooling: closed-loop liquid; waste heat → desalination → clean water + district heat (net-positive).
+-   Comms: dual redundant fiber + LEO/GEO satellite.
+
+### 6. Security Architecture
+
+1.  Electromagnetic: Faraday cage + mu-metal; TEMPEST; EMP/HEMP hardening; anti-jam RF; RF attack sensing.
+2.  Temporal (WTP/MSTF/DQP): multi-source time fusion; witnessed-timestamp consensus; drift quarantine; chain-position ordering.
+3.  Ledger integrity: immutable hash-chained, replicated ledger; commit-reveal binding; replay protection.
+4.  Redundancy: K-of-N quorum; self-healing mesh; no single point of failure.
+
+CISO Threat Matrix: All critical-integrity threats (temporal drag, EM entropy bias, ledger rewrite, supermajority) mitigated to Low residual risk. Primary residual exposure is availability, not integrity.
+
+### 7. Use Cases
+
+1.  Provably-fair randomness for Web3 (p-VRF).
+2.  Decentralized Bayesian AI marketplace (DeBayes).
+3.  Green logistics optimization.
+4.  Disaster-resilient AI.
+5.  Clean water as byproduct.
+
+### 8. The Protocol Suite (RFCs)
+
+8.1 Consensus & Randomness
+
+-   RFC-PoE-001 — Proof-of-Entropy: useful-work consensus via verifiable probabilistic computation. Challenge → sample → commit → reveal → verify (statistical + ZK) → reward.
+-   RFC-CREB-002 — Commit-Reveal Entropy Binding: binds samples to fixed chain positions; drag/replay/front-run-proof.
+-   RFC-CHT-008 — Chain-Position Ordering: proposer/order by chain randomness, not wall-clock; drag-proof ordering.
+
+8.2 Temporal Integrity
+
+-   RFC-MSTF-006 — Multi-Source Time Fusion: fuses GNSS(OSNMA) + PTP + LEO + atomic via median; GPS-spoof immune.
+-   RFC-WTP-005 — Witnessed Timestamp: consensus time from median of independent witness timestamps; drag requires supermajority.
+-   RFC-DQP-007 — Drift Quarantine: isolates dragged nodes; prevents weaponization.
+
+8.3 Verification & Verification
+
+-   RFC-ZK-015 — Zero-Knowledge Statistical Verification: proves sample validity without revealing it; privacy-preserving PoE.
+
+8.4 Economics
+
+-   RFC-ENT-004 — $ENTRO Tokenomics & Solar Arbitrage: energy-following rewards; self-balancing green network.
+
+8.5 Broader Portfolio
+
+-   RFC-VRF-003 (p-VRF), RFC-DPRT-009 (dual-path transport), RFC-AJRF-010 (anti-jam RF), RFC-SENT-011 (Sentinel signatures), RFC-EMSEC-012 (EM envelope), RFC-LRW-013 (LRW sampling API), RFC-DEB-014 (DeBayes marketplace).
+
+### 9. Core Team & Skills (6 roles)
+
+1.  Systems Architect/CEO — distributed systems, integration, leadership.
+2.  Analog/Hardware Lead — thermo/probabilistic hardware + entropy + shielding.
+3.  FPGA/RTL Engineer (critical) — Enforcer: entropy bridge, statistical verifier, time-fusion, crypto, dual-path routing, ZK.
+4.  Protocol & Cryptography Lead — PoE, WTP, CREB, ZK, adversarial analysis.
+5.  AI/ML & Statistical Lead — sampler stack, Bayesian/MCMC, validation.
+6.  Energy & Infrastructure Lead — micro-grid, cooling, desalination.
+
+Plus specialists: neuromorphic, RF/EW, TEMPEST/EMC, post-quantum crypto, tokenomics, red-team auditor.
+
+### 10. Technology & Research Gaps
+
+Critical: (1) true physical entropy on sampler; (2) ZK statistical verification; (3) witnessed-timestamp formalization. Significant: fault-tolerant time fusion; anti-jam LEO/GEO; neuromorphic EMI training; post-quantum agility; desalination/thermal optimization; mixing-time improvement.
+
+### 11. Workable POC Pricing
+
+Scenario
+
+Low
+
+High
+
+A (Normal partnership)
+
+~$690k
+
+~$1.41M
+
+B (Quantum Dice-led)
+
+~$580k
+
+~$1.05M
+
+Phase 0 (simulation)
+
+~$80k
+
+~$120k
+
+### 12. Reference-Implementation Roadmap (Phase 0)
+
+PoE core → CREB → CHT → WTP → MSTF (sim) → DQP → ZK (FPGA prototype) → FPGA sampler emulation → ENT economics simulator → full K-of-N testnet. Exit criteria: working testnet proving PoE, drag-proof randomness, spoof-rejected time fusion, and quarantine containment on FPGA-emulated sampling. $80–120k, 3–4 months.
+
+### 13. Roadmap & Phases
+
+Phase
+
+Scope
+
+Cost
+
+Duration
+
+0
+
+Software + FPGA sim; protocol suite proof; ZK prototype
+
+$80–120k
+
+3–4 mo
+
+1
+
+One physical off-grid shielded timed node; testnet
+
+$580k–1.41M
+
+6–9 mo
+
+2
+
+~10 nodes; mainnet prep
+
+$2–5M
+
+9–12 mo
+
+3
+
+Marketplace SDK; DeBayes launch
+
+—
+
+—
+
+4
+
+Global grid; 24/7 carbon-negative compute
+
+—
+
+—
+
+### 14. Tokenomics ($ENTRO)
+
+-   Roles: compute pricing, validator rewards, staking, governance, infrastructure funding.
+-   Solar-Arbitrage Reward Model: $R_v = R_{\text{base}} \times \eta(t)$; compute price $P = P_{\text{base}}/\eta(t)$. Energy-abundant windows → cheaper compute + higher rewards → self-balancing green network.
+-   Supply: 1B initial; 60% validator rewards, 20% infrastructure treasury, 15% team/DAO, 5% ecosystem; halving ~4 years.
+
+### 15. Investor Pitch Deck (10 slides)
+
+1.  Title/Vision · 2. The Problem · 3. The Thesis · 4. The Technology · 5. The Security Moonshot · 6. The Sustainability Loop · 7. The Market · 8. The Protocol Suite · 9. Team & Roadmap · 10. The Ask.
+
+### 16. Investment Narrative
+
+> "We are not building a blockchain. We are building the physical infrastructure for the next generation of AI — powered by the sun, cooled by water, secured by physics, and connected by space. Every node turns sunlight into intelligence and clean water. No single government, grid, or corporation can switch it off, drag its timeline, or corrupt its truth. The defense scales with the network itself."
+
+The Ask (Seed, ~$3–5M): fund Phase 0 ($100k), Phase 1 physical POC ($0.6–1.4M), and the six-person team (~$1M/18mo). Strategic anchor opportunity: Mike Cannon-Brookes / SunCable synergy — "the missing compute layer for Australian sunlight."
+
+The complete Project Umbra XX Master Document (v1.0) is now assembled — from vision through the full RFC suite, team, gaps, economics, POC pricing, implementation roadmap, and investor case.
+
+Want me to:
+
+1.  Generate a typesetting-ready export (Markdown/plain-text source for PDF/DOCX)?
+2.  Draft the remaining portfolio RFCs (VRF-003, DPRT-009, AJRF-010, SENT-011, EMSEC-012, LRW-013, DEB-014) in full?
+3.  Produce the full 10-slide pitch-deck script (speaker notes + visuals) for delivery?
+
+all
+edit
+
+### Thought for a moment
+
+Here are all three deliverables: the remaining RFCs in full, the complete pitch-deck script, and the typesetting-ready Master Document in clean Markdown.
+
+PART 1 — The Remaining Portfolio RFCs (Full Drafts)
+===================================================
+
+RFC-VRF-003 — Physical-Entropy Verifiable Random Function (p-VRF)
+-----------------------------------------------------------------
+
+Status: Draft v0.1 · Dependencies: RFC-PoE-001, RFC-CREB-002, RFC-WTP-005
+
+Abstract. The p-VRF is a Verifiable Random Function whose randomness is sourced from true physical entropy (RFC-PoE-001 §1.2), gated and verified by the FPGA Enforcer, and bound to a fixed chain position (RFC-CREB-002). It provides provably unbiased, tamper-proof, and drag-resistant randomness for Web3 use cases — lotteries, gaming, NFT minting, leader selection — anchored in physics rather than software PRNGs.
+
+Protocol.
+
+1.  Request: a contract requests randomness for seed $\mu$ at block $t$.
+2.  Sample: entropy source $\mathcal{E}$ produces physical sample $s$.
+3.  Gate: Enforcer conditions and verifies $s$ (unbiasedness).
+4.  Bind: $c = H(s | \mu | \text{Block}_t)$ committed (CREB), witnessed (WTP).
+5.  Output: p-VRF = $H(s, \mu)$ with proof $\pi$ = (commitment + witness signatures).
+
+Properties: unbiased (physical entropy); unpredictable (one-way); verifiable (proof); drag-proof (position-bound); replay-proof (nonce).
+
+Use cases: lotteries, gaming, NFT minting, consensus leader selection.
+
+RFC-DPRT-009 — Dual-Path Redundant Transport (Fiber ↔ Satellite)
+----------------------------------------------------------------
+
+Status: Draft v0.1 · Dependencies: RFC-AJRF-010
+
+Abstract. DPRT sends time-critical messages over both fiber and satellite simultaneously, using the first valid arrival (cross-checked) and providing automatic failover. It defeats link jamming, fiber cuts, and temporal drag (RFC-WTP-005): to delay a message, an adversary must compromise both independent physical paths.
+
+Protocol.
+
+1.  Dual-send: packet $m$ transmitted over fiber AND satellite.
+2.  Cross-check: receiving node validates both copies (signature, freshness nonce).
+3.  First-valid: use the first valid copy; discard the other.
+4.  Failover: if one path degrades/jams, the other carries the load; <50ms switch (FPGA-hardware).
+
+Properties: no single point of failure; jamming-resistant (both paths must fail); drag-resistant (both paths must be delayed); self-healing.
+
+RFC-AJRF-010 — Anti-Jam RF Diversity for LEO/GEO/Terrestrial Links
+------------------------------------------------------------------
+
+Status: Draft v0.1 · Dependencies: RFC-DPRT-009
+
+Abstract. AJRF makes the satellite/terrestrial RF links resistant to jamming and spoofing through spread-spectrum, frequency-hopping, directional/steered antennas, null-steering, and multi-orbit diversity. An attacker must jam all diverse paths simultaneously to cut off a node.
+
+Mechanisms.
+
+1.  Spread-spectrum / frequency-hopping: jamming one frequency is insufficient.
+2.  Steered/adaptive antennas: null-steer against jammer direction.
+3.  Multi-orbit diversity: LEO + GEO + terrestrial — attacker must jam all.
+4.  RF attack sensing: detect jamming signatures; auto-failover (DPRT).
+5.  Low-probability-of-intercept (LPI): reduced RF signature (covert).
+
+Properties: jamming-resistant; spoof-resistant; covert (LPI); automatically adaptive.
+
+RFC-SENT-011 — Neuromorphic Sentinel Anomaly Signature Schema
+-------------------------------------------------------------
+
+Status: Draft v0.1 · Dependencies: RFC-EMSEC-012
+
+Abstract. SENT defines a standard schema for anomaly signatures detected by the neuromorphic Sentinel tier — EMI/jamming/spoofing events, Faraday-integrity breaches, physical tamper, and environmental faults. It enables consistent, event-driven alerting and cross-node correlation.
+
+Signature schema (JSON).
+
+    {
+      "event_id": "uuid",
+      "node_id": "n_i",
+      "timestamp": "WTP-consensus-time",
+      "class": "EMI|JAM|SPOOF|TAMPER|ENV|POWER",
+      "severity": 1-5,
+      "signature_vector": [float...],
+      "confidence": 0.0-1.0,
+      "action": "ALERT|FAILOVER|QUARANTINE|SHIELD-CHECK",
+      "witness_sigs": [...]
+    }
+    
+
+Properties: event-driven (near-zero idle power); consistent across nodes; correlated network-wide; triggers defined actions (failover, quarantine, shield-check).
+
+RFC-EMSEC-012 — Electromagnetic Defense Envelope Specification
+--------------------------------------------------------------
+
+Status: Draft v0.1
+
+Abstract. EMSEC specifies the electromagnetic defense envelope of each node: passive shielding (Faraday + mu-metal), emission security (TEMPEST/LPI), EMP/HEMP hardening, and shielded penetrations. It is the physical-layer foundation for entropy purity and covert operation.
+
+Specification.
+
+1.  Passive shielding: outer Faraday cage (RF/EMI + EMP); inner mu-metal (low-freq magnetic); per-chip cages.
+2.  Emission security: filtered power/cabling; reduced RF signature (LPI/LPD); TEMPEST suppression.
+3.  EMP/HEMP: TVS/surge suppression on all power & I/O; fiber-only data paths; hardened grounding.
+4.  Penetrations: all cables/vents/coolant ports RF-filtered and surge-suppressed.
+5.  Integrity monitoring: Faraday integrity checked by Sentinel (SENT-011).
+
+Properties: entropy purity; covert (LPI); EMP-resistant; tamper-evident.
+
+RFC-LRW-013 — Lattice Random Walk Sampling Interface
+----------------------------------------------------
+
+Status: Draft v0.1 · Dependencies: RFC-PoE-001
+
+Abstract. LRW defines a standardized API for thermodynamic SDE/Langevin sampling (the Lattice Random Walk discretization) on the Sampler tier. It abstracts the hardware so any CN101-class chip (or FPGA emulation) can serve PoE and DeBayes workloads through a common interface.
+
+Interface.
+
+-   `configure(distribution, params)` — set target $\mathcal{D}_t$.
+-   `sample(n)` — draw $n$ samples via LRW.
+-   `read_estimate()` — read time-averaged estimate (anytime precision).
+-   `verify(sample)` — statistical self-check.
+-   `get_entropy()` — expose true physical entropy for PoE.
+
+Properties: hardware-agnostic; standard for sampling workloads; enables FPGA emulation in Phase 0; exposes entropy for PoE.
+
+RFC-DEB-014 — DeBayes: Decentralized Bayesian Inference Marketplace
+-------------------------------------------------------------------
+
+Status: Draft v0.1 · Dependencies: RFC-PoE-001, RFC-LRW-013
+
+Abstract. DeBayes is a marketplace for uncertainty-quantified AI compute — Bayesian inference, risk modeling, VaR, MCMC — priced in $ENTRO, executed on thermodynamic hardware. It monetizes the useful work that secures the network (PoE), turning the security mechanism into a revenue product.
+
+Market structure.
+
+1.  Buyers submit inference jobs (Bayesian model, risk query) in $ENTRO.
+2.  Validators/operators execute on Sampler tier via LRW interface.
+3.  Verification via statistical tests + ZK (RFC-ZK-015) for privacy.
+4.  Settlement in $ENTRO; quality guarantees via slashing.
+
+Use cases: insurance risk models, DeFi VaR, portfolio optimization, Bayesian ML, uncertainty quantification.
+
+Properties: monetizes PoE work; privacy-preserving (ZK); quality-assured (slashing); energy-aware (solar arbitrage).
+
+PART 2 — Full Investor Pitch-Deck Script (10 slides)
+====================================================
+
+### Slide 1 — Title / Vision
+
+Visual: A sun over a remote desert node with water flowing out; tagline overlay. Speaker: "Project Umbra XX builds the physical infrastructure for the next generation of AI — powered by the sun, cooled by water, secured by physics, and connected by space. Every node turns sunlight into intelligence and clean drinking water."
+
+### Slide 2 — The Problem
+
+Visual: Three panels: a straining power grid, a server-farm "single point of failure," a GPU doing wasteful work. Speaker: "AI has three hidden costs. It's draining the power grid. It's controlled by a handful of companies — a single point of failure. And the chips running it are wildly inefficient at the probabilistic tasks that increasingly define intelligence."
+
+### Slide 3 — The Thesis
+
+Visual: Map with solar belt highlighted; "compute where the sun shines." Speaker: "The answer is elegant: don't ship electricity to computers — put the computers where the energy is. Autonomous, off-grid, solar-powered nodes deployed across the world's sun belts."
+
+### Slide 4 — The Technology
+
+Visual: Three-tier diagram (Sampler / Enforcer / Sentinel). Speaker: "Each node runs three specialists. The Sampler — a room-temperature thermodynamic chip — generates true randomness and probabilistic samples a thousand times more efficiently than a GPU. The Enforcer — a reconfigurable FPGA — validates, secures, and routes everything. The Sentinel — a brain-inspired chip — watches the node 24/7 for attacks."
+
+### Slide 5 — The Security Moonshot
+
+Visual: The immutable ledger chain with witnessed timestamps; attack arrows bouncing off.Speaker: "Our security is anchored in an immutable, timestamped ledger distributed across redundant nodes. Every event is witnessed by many independent clocks, so no one can drag time, replay data, or rewrite history. The defense scales with the network itself."
+
+### Slide 6 — The Sustainability Loop
+
+Visual: Circular diagram: sunlight + water → node → AI compute + clean water + heat. Speaker:"Each node is a micro-ecosystem. Waste heat desalinates water. It doesn't just avoid harm — it produces clean drinking water and heat as public goods. This is net-positive, not just carbon-neutral."
+
+### Slide 7 — The Market
+
+Visual: Icons: provably-fair randomness, Bayesian AI, logistics, disaster response. Speaker: "Four markets: provably-fair randomness for Web3, a decentralized Bayesian AI marketplace, green logistics optimization, and disaster-resilient AI that can't be switched off."
+
+### Slide 8 — The Protocol Suite (IP Moat)
+
+Visual: The RFC dependency map. Speaker: "We've authored a full protocol suite — Proof-of-Entropy, Witnessed Timestamps, Commit-Reveal Binding, Chain-Position Ordering, Multi-Source Time Fusion, Drift Quarantine, and Zero-Knowledge Verification. This is our intellectual property moat."
+
+### Slide 9 — Team & Roadmap
+
+Visual: Six core roles; roadmap timeline Phase 0→4. Speaker: "Six core experts from physics to ledger. Phase 0 proves the protocol in simulation. Phase 1 builds the first physical node. We scale to a global, carbon-negative compute grid."
+
+### Slide 10 — The Ask
+
+Visual: "The Ask" summary; SunCable synergy logo. Speaker: "We're raising a $3–5M seed to fund Phase 0, the physical proof-of-concept, and the team. And we have a strategic anchor: Mike Cannon-Brookes is building SunCable to export Australian sunlight — we're the missing compute layer that turns sunlight into global AI and clean water, on sovereign, secure infrastructure."

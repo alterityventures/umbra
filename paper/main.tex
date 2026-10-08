@@ -1,0 +1,600 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\Dt}{\Delta_t}
+\newcommand{\Dsrc}{\Delta_{\mathrm{src}}}
+\newcommand{\Dw}{\Delta_w}
+\newcommand{\Dq}{\Delta_q}
+\newcommand{\esrc}{\varepsilon_{\mathrm{src}}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathcal{E}}
+
+\title{Byzantine-Robust Consensus Timestamping:\\
+A Composable Temporal-Integrity Suite for Distributed Ledgers}
+\author{Anonymous draft --- Project Umbra working paper\thanks{Working draft v0.2.1
+of the Umbra Temporal-Integrity Suite, with simulation and TLA+ verification
+artifacts; author list and affiliations intentionally withheld for this draft.}}
+\date{September 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Distributed ledgers make security-critical decisions that depend on \emph{when}
+events happened: randomness beacons, validity windows, and freshness proofs all
+consume time. Each of these decisions is a separate attack surface for an
+adversary who can spoof time sources, jam links, or inject latency
+(``temporal drag''). We present a composable suite of five protocols that makes
+network time a \emph{byzantine-robust consensus artifact} rather than a local
+measurement: per-node multi-source time fusion (MSTF) built on interval
+intersection, committee-based witnessed timestamping (WTP) with a
+cluster-quorum acceptance rule, deterministic chain-derived quarantine of
+clock-drifted nodes (DQP), clock-free ordering and leader selection (CHT),
+and a position-bound commit--reveal randomness beacon hardened with a verifiable
+delay function (CREB). The suite is hardware-agnostic and admits an incremental
+trust story: ordering never consumes time, so drag attacks degrade audit
+metadata rather than validity. We report three validation efforts. A
+discrete-event simulation over five adversarial scenarios shows the cluster rule
+retains 100\% liveness where a natural max--min spread rule collapses to
+27\%, that quarantine contains dragged nodes with zero false positives among
+honest partitioned nodes, and that the beacon's withholding bias drops from
++13.8 percentage points to statistical noise when the VDF delay is present.
+Exhaustive TLA+ model checking verifies the fusion bounds, the cluster rule's
+liveness and safety over all timestamp assignments, and the quarantine state
+machine's invariants. The model checker also \emph{refuted} one of our own
+stated bounds --- the accepted fusion interval need not lie in the honest
+sources' mutual intersection --- leading to a corrected $\esrc$-containment
+lemma; we document this as a case study in why machine-checked claims matter
+for protocol papers. We state exactly what the suite does not claim: last
+revealer influence is bounded and priced, not eliminated; committee capture
+remains possible at the usual supermajority cost; and the composition theorem
+is argued, not machine-checked.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Blockchains order events by chain position, but they still \emph{consume} time.
+Randomness beacons commit and reveal within windows; light-client proofs attest
+freshness; validator liveness and clock-sync assumptions underpin every
+practical deployment. GNSS time is the de facto reference, and GNSS is
+spoofable with commodity hardware~\cite{gpsspoof}, jammable, and --- through
+meaconing (record-and-replay of \emph{authenticated} signals) --- delayable in
+ways cryptographic authentication cannot detect. An adversary who can shift a
+node's sense of time, or delay its messages, gains leverage over every
+time-consuming decision the protocol makes. We call this family of attacks
+\emph{temporal drag}.
+
+Prior work treats pieces of this problem: secure time synchronization
+(NTS~\cite{nts}, PTP with security extensions~\cite{ptp}), byzantine clock
+synchronization theory~\cite{st87,dlpsw86}, randomness beacons with bias
+mitigation~\cite{vdf,drand}, and consensus with authenticated
+messages~\cite{dlpsw86}. What is missing is a composition: a protocol suite
+where per-node clock integrity, network-level time agreement, containment of
+compromised nodes, clock-free ordering, and beacon security are designed
+together, each covering the next's premises, with a single coherent adversary
+model and a stated, checkable lemma chain.
+
+This paper presents that suite (Section~\ref{sec:suite}), validates it three
+ways (Sections~\ref{sec:sim}--\ref{sec:formal}), and is deliberately honest
+about its limits (Section~\ref{sec:limits}). Three design decisions carry most
+of the weight:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Time is a consensus artifact, not an input.} Ordering, leader
+selection, and validity windows are pure functions of chain position; consensus
+time $\T(h)$ is an output the chain commits, consumed only for audit, drift
+detection, and freshness bounds (Section~\ref{sec:cht}).
+\item \textbf{Committee structure makes drag expensive.} A witness committee
+selected by sortition from beacon output timestamps a canonical heartbeat;
+acceptance requires a $\Dt$-wide cluster holding quorum (Section~\ref{sec:wtp}).
+Dragging $\T$ then requires corrupting a majority of a randomly selected
+committee \emph{after} its selection is known --- a supermajority cost that
+scales with the network.
+\item \textbf{Containment is chain-derived and evidence-based.} Quarantine state
+is a deterministic function of committed data, so every honest node computes the
+same quarantine set with no voting or gossip reputation; absence of data
+(partition) is never punished, only \emph{present-but-offset} data is
+(Section~\ref{sec:dqp}).
+\end{enumerate}
+
+The suite originated in a design review of an earlier, hardware-coupled draft;
+this paper abstracts the protocol content, which is hardware-agnostic, from
+that context.\footnote{The review found four critical defects in the earlier
+drafts --- a liveness bug in a max--min acceptance rule, an internally
+inconsistent parameter table, unaddressed grinding and last-revealer bias, and
+an aggregator trust hole --- all corrected here and documented in the
+accompanying artifacts. We keep them visible in the record because ``we found
+and fixed our own bugs'' is a load-bearing claim about the validation
+methodology.}
+
+\paragraph{Contributions.}
+(1) A five-protocol temporal-integrity suite with a single adversary model and
+an explicit lemma chain (Table~\ref{tab:params} fixes the parameter set).
+(2) A cluster-quorum timestamp acceptance rule with quorum $q_w = w - f_{\max}$,
+with a proof that it strengthens, rather than weakens, the drag-resistance
+bound (Theorem~\ref{thm:cluster}); simulation shows the natural alternative rule
+loses liveness entirely under coordinated drag.
+(3) A corrected fusion lemma (Lemma~\ref{lem:fusion}): the accepted interval is
+$\esrc$-close to true time, \emph{not} contained in the honest sources' mutual
+intersection --- a counterexample to the stronger reading was found by our own
+model checker and we report it.
+(4) Simulation and TLA+ artifacts, reproducible on a laptop in minutes
+(Section~\ref{sec:artifacts}).
+
+\section{Model and Suite Overview}\label{sec:suite}
+
+\paragraph{Adversary.} The adversary corrupts fewer than half the validator
+nodes overall; within any witness committee of size $w$ it corrupts
+$f < \lceil w/2 \rceil$; within a node's set of $m$ time sources it controls
+$f_s$ with $m \ge 2f_s + 1$. It can spoof GNSS, meacon (delayed replay of
+authenticated signals), jam RF, inject latency on any link subset, replay
+messages, and capture individual nodes physically. It cannot break the hash
+function $H$, signature schemes, or VDFs, and cannot corrupt a majority of a
+randomly selected committee after selection is revealed (the adaptive
+corruption window is bounded by sortition secrecy; this is an assumption, and
+we flag in Section~\ref{sec:limits} that the composition argument over it is
+written, not machine-checked).
+
+\paragraph{Protocols.} Five components, layered:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{MSTF} (per-node clock): fuses $m \ge 2f_s{+}1$ authenticated time
+sources via interval intersection with a plausibility pre-filter, slew-only
+corrections, holdover on the local oscillator, and streak-based source
+flagging with shadow revalidation (\S\ref{sec:mstf}).
+\item \textbf{WTP} (network time): witness committees selected by VRF
+sortition from beacon output broadcast signed timestamps of a canonical
+heartbeat; $\T(h)$ is the accepted cluster median committed in block headers
+(\S\ref{sec:wtp}).
+\item \textbf{DQP} (containment): per-node state (ACTIVE / OFFLINE / WARNED /
+DRIFTED / RE-ENTRY) computed identically by every honest node from committed
+heartbeat data (\S\ref{sec:dqp}).
+\item \textbf{CHT} (ordering): conformance invariants --- no security-relevant
+decision reads a clock; all windows are heights; leaders are chosen by ranked
+sortition with a timeout-free fallback ladder (\S\ref{sec:cht}).
+\item \textbf{CREB} (randomness): deterministic per-position validator shares,
+commit--reveal with position binding, and a VDF tail whose delay $\ge$ twice the
+reveal window; the VDF converts a targeted withholding attack into a blind,
+priced no-op (\S\ref{sec:creb}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Param & Meaning & Default & Constraint \\
+\midrule
+$m, f_s$ & sources / tolerated faulty & $4, 1$ & $m \ge 2f_s{+}1$ \\
+$\Dsrc$ & source plausibility window & $50\,$ms & ms-class \\
+$w, f$ & committee / byzantine bound & $7, 3$ & $f < \lceil w/2 \rceil$ \\
+$q_w$ & cluster quorum & $w - f_{\max} = 4$ & (Thm.~\ref{thm:cluster}) \\
+$\Dt$ & cluster width & $\max(2\,\mathrm{p99}$ skew, $1\,$s$)$ & s-class \\
+$\Dw, \Dq$ & warn / quarantine drift & $1\,$s, $5\,$s & vs.\ $\T$ \\
+$q, r$ & quarantine / re-entry heights & $3, 5$ & hysteresis \\
+$e_s$ & flag / revalidation streak & $3$ ticks & shadow obs. \\
+$\Delta_R$ & reveal window & $8$ heights & chain units \\
+$t_{\mathrm{VDF}}$ & VDF delay & $\ge 2\Delta_R$ & blinds revealer \\
+\bottomrule
+\end{tabular}
+\caption{Locked parameter set (default profile). One symbol no longer serves
+three unrelated jobs; in earlier drafts a single $\delta$ did, and the
+conflation produced internally inconsistent recommendations.}
+\label{tab:params}
+\end{table}
+
+\paragraph{Lemma chain.} The suite's security argument is an explicit chain:
+\begin{lemma}[Fusion]\label{lem:fusion}
+If at most $f_s$ of $m$ sources are faulty ($m \ge 2f_s{+}1$) and honest sources
+report true time within $\esrc$, then any point covered by $\ge m - f_s$
+sources is covered by $\ge m - 2f_s$ honest sources and hence lies within
+$\esrc$ of true time; so do the accepted interval and the fused clock. Moving
+the fused clock beyond $\esrc$ requires corrupting $f_s{+}1$ sources.
+\end{lemma}
+
+This is the \emph{corrected} form. Our earlier drafts (and, we suspect, the
+intuition of most readers) stated that the accepted interval lies within the
+honest sources' \emph{mutual intersection}. That is false: honest sources
+reporting within $\esrc$ of true time need not intersect one another at all,
+and the max-count accepted point can be carried jointly by honest and faulty
+sources outside the honest intersection. The counterexample was found by TLC
+(Section~\ref{sec:formal}); the $\esrc$-containment form above is what the
+mechanism actually proves, and it is the form the rest of the chain needs.
+
+\begin{lemma}[Committee time]\label{lem:committee}
+If $\ge w - f$ committee members are honest (hence satisfy
+Lemma~\ref{lem:fusion}) and pairwise delivery skew is within $\Dt$, then the
+accepted cluster median is within $\max(\esrc, \Dt/2)$ of true time, and
+dragging it beyond that requires making a quorum of committee members faulty
+or dragged.
+\end{lemma}
+
+\begin{theorem}[Drag cost]\label{thm:drag}
+Committee selection is by sortition from beacon output finalized $k \ge 1$
+positions earlier; membership is secret until signatures are produced.
+Dragging $\T$ beyond Lemma~\ref{lem:committee}'s bound therefore requires
+corrupting a majority of a randomly selected committee after its selection
+becomes known; expected attack cost grows superlinearly in the committee
+count and selection secrecy (committee-sampling analysis \`a la
+Algorand~\cite{algorand}; we state this as an argued cost model, not a
+machine-checked theorem).
+\end{theorem}
+
+\begin{corollary}[Containment and ordering]
+Nodes failing Lemma~\ref{lem:fusion} are quarantined by chain-derived state
+(DQP), preserving the premises of Lemmas~\ref{lem:fusion}--\ref{lem:committee}
+for the remaining committee pool; ordering and selection never consume time, so
+drag attacks degrade audit metadata only.
+\end{corollary}
+
+\section{MSTF: Per-Node Time Fusion}\label{sec:mstf}
+
+Each node collects per-source \emph{intervals} $I_j = [a_j, b_j]$ (offset
+estimates with uncertainty), rejects unauthenticated sources, pre-filters
+intervals disjoint from the node's live clock estimate $\pm \Dsrc$, and selects
+the accepted interval as the maximum-source-count atomic interval (ties: minimal
+width), outputting its midpoint as the fused clock $C_i$. Corrections slew
+monotonically; a backward step is itself treated as an attack signature.
+
+Three refinements over textbook Marzullo~\cite{marzullo} proved necessary in
+simulation: (i) interval selection must prefer \emph{source count} over minimal
+width, else sliver intervals spuriously drop healthy sources; (ii) a source
+merely absent from the accepted interval is \emph{not} faulty --- flagging
+requires $e_s$ consecutive ticks of persistent disagreement; (iii) flagged
+sources are \emph{shadow-monitored}: observed against the accepted interval
+without affecting it, and re-admitted after $e_s$ in-region shadow
+observations. Without (iii), exclusion is permanent --- a jam-recovered GNSS
+source can never revalidate, because revalidation requires the in-region ticks
+that fusion, by excluding it, denies it. This deadlock is exactly the kind of
+liveness defect that passes review and dies in deployment; the simulation
+found it when the recovery window failed at $0\%$ flag-correct.
+
+Source independence is defined on the stratum-1 \emph{upstream}, not the radio
+path: a LEO timing service that is itself GNSS-disciplined upstream provides
+path diversity against jamming but no independence against spoofing, and must
+not be counted toward $m$ for spoof tolerance.
+
+\section{WTP: Witnessed Timestamps}\label{sec:wtp}
+
+For each height $h$ a committee $W_h$, selected by VRF sortition over beacon
+output from height $h-k$, signs the canonical heartbeat event with the node's
+fused clock; signatures are broadcast (never privately returned to an
+originator, closing the aggregator hole). Any node may assemble a certificate.
+
+\paragraph{Cluster-quorum acceptance.} Sort the delivered timestamps; find the
+largest cluster of width $\Dt$; accept iff it contains at least
+\begin{equation}
+q_w \;=\; w - f_{\max}, \qquad f_{\max} = \lceil w/2 \rceil - 1
+\label{eq:qw}
+\end{equation}
+timestamps; set $\T(h)$ to the cluster median; record out-of-cluster
+signatures as quarantine evidence. If no such cluster exists, the heartbeat is
+NACKed --- liveness of time itself must be observable, not silently forced.
+
+The natural rule one writes first --- accept iff the full spread
+$\max - \min \le \Dt$ --- is maximally fragile: a single wild witness vetoes
+any event it dislikes, and under withholding the quorum fails outright.
+Figure-row ``v0.1'' in Table~\ref{tab:wtp} shows the collapse empirically.
+
+\begin{theorem}[Cluster safety and liveness]\label{thm:cluster}
+\emph{(Safety)} Any accepted cluster of size $\ge q_w = w - f_{\max}$ contains
+at least one honest witness, since a pure-adversary cluster has size
+$\le f_{\max} < q_w$; hence $\T(h)$ is within $\Dt/2$ of an honest witness's
+timestamp, and by Lemma~\ref{lem:fusion} within $\max(\esrc, \Dt/2)$ of true
+time. Moreover, whenever $\ge q_w$ honest witnesses assemble, they form the
+largest cluster, so the median is honest.
+\emph{(Liveness)} If $\ge w - f$ honest witnesses are present and pairwise
+delivery skew is within $\Dt$, the honest timestamps form a cluster of size
+$\ge w - f \ge w - f_{\max} = q_w$, so a valid certificate always exists.
+\end{theorem}
+
+The quorum revision $q_w = w - f_{\max}$ (from an earlier $\lfloor w/2\rfloor{+}1$)
+matters: under a full coordinated drag by $f_{\max}$ witnesses only
+$w - f_{\max}$ honest timestamps exist, so the earlier quorum NACKs the honest
+cluster --- safety held, but liveness stalled exactly when under attack. The
+revision \emph{raises} the adversarial bar: a pure-adversary cluster can never
+reach quorum, whereas under the old rule a captured $\lfloor w/2\rfloor{+}1$
+majority could both reach quorum and control the median.
+
+\section{DQP: Drift Quarantine}\label{sec:dqp}
+
+Per-node state is a deterministic function of committed heartbeat data:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{OFFLINE}: no delivered data for $o_{\max}$ heights. Not a fault;
+no penalty; automatic ACTIVE on the first consistent reading.
+\item \textbf{DRIFTED}: present data with $|C_i - \T| > \Dq$ for $q$
+consecutive heights. Excluded from sortition pools; signatures invalid for
+certificates.
+\item \textbf{RE-ENTRY}: after a resync proof, $r$ consecutive consistent
+heights return the node to ACTIVE; the episode remains in the chain record.
+\end{itemize}
+The OFFLINE/DRIFTED split is the difference between a protocol that survives
+partitions and one that excommunicates its own honest members: absence of
+evidence is not evidence of drag. Protocol violations (late reveals,
+withholding) are slashing matters and are never routed into quarantine ---
+conflating the two punishes partition victims as adversaries.
+
+\section{CHT: Clock-Free Ordering}\label{sec:cht}
+
+CHT is a conformance contract more than a mechanism: no security-relevant rule
+reads a clock (chain position is the only ordering authority); all windows are
+heights; leader selection is ranked sortition
+$\mathrm{leader}_{h+1} = \mathrm{VRF}(sk, H(\E_{h-k} \| ``\mathrm{leader}''))$
+with a fallback ladder that advances on accepted blocks, never on timers.
+We do not claim novelty for ordering by chain position --- every blockchain
+does; the v0.1 drafts' claim to that effect was a strawman, and this paper
+deliberately reframes CHT's contribution as the systematic exclusion of clocks
+from every decision surface, plus the audit checklist (Appendix~\ref{app:conformance})
+that the rest of the suite was checked against.
+
+\section{CREB: The Beacon}\label{sec:creb}
+
+Shares are deterministic functions of validator key and chain position,
+$\mathrm{share}_j(t) = H(sk_j \| \mathrm{Block}_{t-1})$: there is no candidate
+set to grind, and key rotation within a cooldown is slashable. The seed is the
+canonical set of revealed shares; the beacon output is $E_t =
+\mathrm{VDF}(\mathrm{seed}_t)$ with delay $t_{\mathrm{VDF}} \ge 2\Delta_R$.
+
+The residual attack is the last-revealer problem~\cite{randao}: a committee
+member seeing all other shares can withhold to veto one outcome. Without the
+VDF it can do strictly better --- evaluate candidate outcomes and withhold
+only when a veto wins. With $t_{\mathrm{VDF}} \ge 2\Delta_R$ the withholder
+cannot evaluate $E_t$ before the reveal deadline, so withholding is blind,
+slashable, and carries zero expected gain. Section~\ref{sec:sim} measures both
+regimes. We claim bounding, not elimination: one bit of vetto power at a
+priced, detectable cost is the honest statement.
+
+\section{Simulation}\label{sec:sim}
+
+A discrete-event simulation (deterministic, seed 20260920; artifact:
+\texttt{sim/umbra\_sim.py}) exercises five adversarial scenarios with the
+default profile ($m{=}4/f_s{=}1$, $w{=}7/f{=}3$, $\Dt{=}2$\,s, honest witness
+error $\sigma \approx 2$\,ms, lognormal latency p99 $\approx 0.76$\,s).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Attack & \multicolumn{2}{c}{Accept rate} & \multicolumn{3}{c}{$|\T$ err$|$ (ms)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+ & v0.2.1 & v0.1 rule & p50 & p99 & max \\
+\midrule
+none            & 100.000\% & 100.000\% & 0.00 & 2.08 & 3.09 \\
+wild ($\pm$30\,s)      & 100.000\% & 30.600\% & 0.04 & 2.17 & 4.27 \\
+drag $+3$\,s (coordinated) & 100.000\% & 27.000\% & 0.02 & 2.25 & 3.51 \\
+drag $+1.5$\,s (sub-$\Dt$) & 100.000\% & 100.000\% & 0.36 & 3.40 & 5.07 \\
+withhold $f{=}3$ of $7$  & 100.000\% & 97.150\% & 0.00 & 2.27 & 3.40 \\
+\bottomrule
+\end{tabular}
+\caption{WTP acceptance over 2000 heights per attack. The cluster rule keeps
+100\% liveness in every attack; the max--min spread rule (``v0.1'') collapses
+under wild and coordinated drag (one bad witness vetoes the event) and loses
+quorum under withholding. $\T$ never leaves honest witness spread.}
+\label{tab:wtp}
+\end{table}
+
+\paragraph{C1: WTP liveness (Table~\ref{tab:wtp}).} Under every attack profile
+the cluster rule accepts every heartbeat. The $+3$\,s coordinated drag fails to
+move $\T$: the dragged trio is never the largest cluster, and the accepted
+median lands on an honest witness. The sub-$\Dt$ drag merges all seven
+timestamps into one cluster; the median is still honest because honest
+witnesses hold the cluster's majority. The v0.1 spread rule drops to
+27--31\% acceptance under the same traces --- one wild witness vetoing at
+will.
+
+\paragraph{C2: Ordering immutability.} Re-running the commit logic with all
+clocks offset (constant and random offsets) produces a byte-identical chain;
+50/50 replays of old (event, binding) pairs at new positions are rejected by
+position binding; latency injection only ever moves events to later heights.
+Commit reads no clock, so there is nothing for a drag to attack.
+
+\paragraph{C3: Quarantine hygiene.} Across 30 nodes and 70 heights with a
+20-height partition isolating 5 honest nodes and a $+8$\,s clock capture of 2
+nodes (fixed at $h{=}40$): zero false quarantines among the 23 always-connected
+honest nodes; partitioned nodes go OFFLINE and re-enter ACTIVE on their first
+consistent heartbeat; dragged nodes enter DRIFTED at $h{=}22$ and re-enter at
+$h{=}44$ after $r{=}5$ consistent heights. $\T$ NACKs: 0; max $|\T$ err$|$:
+2.55\,ms.
+
+\paragraph{C4: Beacon bias (Table~\ref{tab:beacon}).} With adversary nodes
+holding $\ge 1$ committee seat in 73.2\% of 2000 rounds: without VDF delay, a
+strictly-gain withholder lands the next leader in the adversary set 28.05\% of
+the time versus a 14.29\% fair share ($+13.8$\,pp, $\approx 2\times$); with the
+VDF delay the same adversary, blind at decision time, is indistinguishable
+from noise (15.55\%, within $2\sigma$). Zero beacon stalls in both regimes.
+A methodological note: our first adversary evaluated
+$\mathrm{leader}(\mathrm{seed})$ while the protocol consumes
+$\mathrm{leader}(H(\mathrm{seed}))$; optimizing the wrong objective, it
+withheld at random and showed \emph{no} bias. The reported $+13.8$\,pp is the
+bias of an adversary that evaluates the true outcome function.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Leader-in-adversary rate (2000 rounds) & rate & vs.\ fair \\
+\midrule
+fair share ($3/21$ nodes) & 14.29\% & --- \\
+no VDF: strictly-gain withholding & 28.05\% & $+13.8$\,pp ($\approx 2\times$) \\
+with VDF ($t_{\mathrm{VDF}} \ge 2\Delta_R$) & 15.55\% & within $2\sigma$ \\
+\bottomrule
+\end{tabular}
+\caption{CREB last-revealer bias, with and without the VDF delay.}
+\label{tab:beacon}
+\end{table}
+
+\paragraph{C5: Fusion under attack.} Over 10{,}000 one-second ticks in eight
+windows (baseline, spoof-with-auth, spoof-no-auth, 200\,ms meacon, 20\,ms
+meacon, GNSS jam, double outage, recovery): every attack window is 100\%
+flag-correct; the $+10$\,s spoof is rejected on both authentication and
+pre-filter paths; the 200\,ms meacon exceeds the 50\,ms pre-filter budget;
+the 20\,ms meacon passes the pre-filter but is flagged by the $e_s$-streak
+after interval exclusion; the double outage holds over on the local oscillator
+for exactly its window; the recovery window shows the spoofed source
+revalidating in $e_s$ shadow-observed ticks (99.9\% flag-correct; the
+remaining 0.1\% is the revalidation transient itself). Fused error never
+exceeds 0.033\,ms against the 50\,ms budget.
+
+\section{TLA+ Verification}\label{sec:formal}
+
+Three TLA+ models were checked exhaustively with TLC 1.8.0 (artifacts:
+\texttt{formal/*.tla}).
+
+\paragraph{MSTF (144{,}342 states).} Over all interval assignments with
+honest sources within $\esrc$ of true time and one arbitrary faulty interval:
+the pre-filter never drops an honest source; the corrected Lemma~\ref{lem:fusion}
+($\esrc$-containment) holds. We also checked the earlier, stronger sentence
+--- accepted interval within the honest mutual intersection --- and TLC
+refuted it with a concrete counterexample (honest $[-2,0]$ and $[-1,0]$ disjoint
+from the accepted point under a miscalibrated estimate). This is
+finding F-24 of the design review, and the reason
+Lemma~\ref{lem:fusion} in this paper is stated in $\esrc$-containment form.
+
+\paragraph{WTP (3{,}888 states = all timestamp assignments).} Liveness (honest
+present $\Rightarrow$ quorum cluster exists) and safety (every maximum-size
+$\Dt$-cluster's median within bound, under \emph{any} tie-break) hold.
+
+\paragraph{DQP (full state graph).} No-false-quarantine (a node with no dragged
+reading in its entire history is never quarantined), containment ($q$
+consecutive dragged readings force DRIFTED, including from OFFLINE and the
+RE-ENTRY relapse path), and re-entry completion ($r$ consecutive consistent
+readings return ACTIVE).
+
+Three of the suite's specification changes (cluster quorum, Marzullo selection
+policy, shadow revalidation) were found by building these models and the
+simulation; the fourth (Lemma~\ref{lem:fusion}'s form) was found by the model
+checker itself. We consider this the strongest argument in the paper for
+machine-checking protocol claims before publishing them: the sentence everyone
+writes by analogy is not always the sentence the mechanism proves.
+
+\section{Limitations}\label{sec:limits}
+
+Stated plainly, because the suite's credibility depends on it:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Last-revealer influence is bounded, not eliminated.} A
+withholding committee member retains a one-bit veto at a slashable,
+detectable cost. The threshold-BLS alternative removes it at the price of a
+setup ceremony.
+\item \textbf{Committee capture remains possible} at the usual supermajority
+cost; Theorem~\ref{thm:drag}'s cost model is an argued committee-sampling
+analysis, not a machine-checked theorem, and the adaptive-adversary window
+(sortition secrecy) is an assumption inherited from the VRF construction.
+\item \textbf{The VDF is modeled as an evaluation-availability oracle}, not as
+a timed computation; with/without contrasts are the claim tested, not VDF
+internals.
+\item \textbf{Correlated time sources} can erode effective $m$: the
+stratum-1 independence rule is declarative in the spec and requires
+deployment-profile honesty to enforce.
+\item \textbf{The sim is single-evaluator, all-or-nothing partition}, no
+$k$-reachability topology; DQP determinism is true by construction in the
+model and still deserves an independent implementation review.
+\item \textbf{Formal coverage is three modules}; the composition
+(Lemmas~\ref{lem:fusion}--\ref{lem:committee} + Theorem~\ref{thm:drag}) is a
+written argument, and the CHT/CREB components are validated by simulation and
+inspection, not TLC.
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+
+Byzantine clock synchronization bounds go back to Srikanth--Toueg~\cite{st87}
+and Dolev et al.~\cite{dlpsw86}; Marzullo's interval-intersection
+algorithm~\cite{marzullo} underlies NTP's source-selection thinking, and
+secure time transfer is addressed by NTS~\cite{nts} and PTP-2019's security
+annex~\cite{ptp}. Timestamping services (RFC 3161, OpenTimestamps) anchor
+events but do not defend the anchoring committee. Algorand's
+sortition~\cite{algorand} supplies the committee machinery we compose with
+time; VDFs~\cite{vdf} and threshold beacons~\cite{drand} supply the
+randomness primitives whose bias economics we measure. To our knowledge the
+composition --- byzantine-robust consensus time with chain-derived containment
+and clock-free ordering, as one parameter-consistent suite with a stated lemma
+chain --- has not previously been written down and validated as a unit; the
+components individually all have sound prior art, and we claim the composition
+and its validation, not the parts.
+
+\section{Conclusion}
+
+Time is the last untrusted input most distributed ledgers still consume
+blindly. The suite presented here makes network time a consensus artifact:
+fused per node, witnessed by random committees, contained by chain-derived
+quarantine, consumed by nothing that orders or selects, and produced alongside
+a beacon hardened against the drag attacks it must survive. Every claim in
+this paper is backed by a laptop-reproducible artifact, and two of the
+specification's four post-review corrections were found by those artifacts
+rather than by us --- which is, we submit, the correct order of operations
+for security protocols.
+
+\appendix
+\section{Reproduction}\label{sec:artifacts}
+All artifacts run on a laptop in minutes: \texttt{sim/umbra\_sim.py} (Python 3
+stdlib only, deterministic, $\approx$15\,s) writes \texttt{SIM-REPORT.md};
+\texttt{formal/*.tla} run under TLC 1.8.0 (MSTF $\approx$54\,s, WTP
+$\approx$11\,s, DQP $<$1\,s). The artifact bundle includes the five protocol
+specifications (v0.2.1) and a design review numbering 24 findings (F-1--F-24)
+from the v0.1 drafts to the validated suite; where this paper references a
+finding number, it refers to that document. Four of those findings were
+produced by the validation artifacts themselves (F-20: cluster quorum; F-21:
+interval-selection policy; F-23: shadow revalidation; F-24: the fusion lemma
+form), which is the methodology claim of Section~\ref{sec:formal} in concrete
+form.
+
+\section{CHT Conformance Checklist}\label{app:conformance}
+(1) No rule reads a local or consensus clock. (2) All windows are heights.
+(3) No arrival-time input to any deterministic rule. (4) Block timestamps are
+audit metadata and drift evidence only. Each suite protocol was audited
+against these; the checklist is the enforceable form of CHT.
+
+\begin{thebibliography}{10}\small
+
+\bibitem{marzullo} K.~Marzullo and S.~Owicki.
+``Maintaining the Time in a Distributed System.''
+\emph{ACM Operating Systems Review} 19(3), 1984.
+
+\bibitem{st87} S.~Srikanth and S.~Toueg.
+``Simulating Authenticated Broadcasts to Derive Simple Fault-Tolerant
+Algorithms.'' \emph{Distributed Computing} 2, 1987.
+
+\bibitem{dlpsw86} D.~Dolev, N.~Lynch, S.~Pinter, E.~Stark, W.~Weihl.
+``Reaching Approximate Agreement in the Presence of Faults.''
+\emph{JACM} 33(3), 1986.
+
+\bibitem{nts} K.~Deutsch \emph{et al.}.
+``Network Time Security.'' RFC 8915, IETF, 2020.
+
+\bibitem{ptp} IEEE. ``IEEE Standard for a Precision Clock Synchronization
+Protocol for Network Measurement and Control Systems (PTP).'' IEEE 1588-2019.
+
+\bibitem{algorand} Y.~Gilad, R.~Hemo, S.~Micali, G.~Vlachos, N.~Zeldovich.
+``Algorand: Scaling Byzantine Agreements for Cryptocurrencies.''
+\emph{SOSP}, 2017.
+
+\bibitem{vdf} D.~Boneh, J.~Bonneau, B.~B\"unz, B.~Fisch.
+``Verifiable Delay Functions.''
+\emph{CRYPTO}, 2018.
+
+\bibitem{drand} N.~Gailly \emph{et al.}
+``A Distributed and Publicly Verifiable Randomness Beacon.''
+\emph{CT-RSA}, 2022. (The drand protocol.)
+
+\bibitem{randao} Ethereum Foundation. ``RANDAO: DAO-managed randomness.''
+\url{https://github.com/randao/randao}, 2017.
+
+\bibitem{gpsspoof} J.~Bhatti and T.~Humphreys.
+``Hostile Control of Ships via False GPS Signals.'' IEEE/ION
+PLANS, 2014.
+
+\end{thebibliography}
+
+\end{document}
