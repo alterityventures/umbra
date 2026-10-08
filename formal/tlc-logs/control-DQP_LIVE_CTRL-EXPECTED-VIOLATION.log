@@ -1,0 +1,104 @@
+TLC2 Version 2026.09.17.032053 (rev: 142d0ba)
+Running breadth-first search Model-Checking with fp 29 and seed -4713234740019040061 with 1 worker on 8 cores with 3641MB heap and 64MB offheap memory [pid: 10575] (Mac OS X 26.3 aarch64, Homebrew 26.0.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/curtisfox/umbra/formal/DQP_LIVE.tla
+Parsing file /Users/curtisfox/umbra/formal/DQP.tla
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/_TLCTrace.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/Integers.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/TLC.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/Naturals.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/Sequences.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/FiniteSets.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-12067820624042283212/TLCExt.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module DQP
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module DQP_LIVE
+Linting of module DQP
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module DQP_LIVE
+Starting... (2026-10-08 20:35:34)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-10-08 20:35:34.
+Progress(27) at 2026-10-08 20:35:34: 481 states generated, 120 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 120 total distinct states at (2026-10-08 20:35:34)
+Error: Temporal property BareProgress was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ everBad = FALSE
+/\ state = 100
+/\ d = 1
+/\ badRun = 0
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 0
+
+State 2: <Feed(3) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+/\ everBad = TRUE
+/\ state = 102
+/\ d = 3
+/\ badRun = 1
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 0
+
+State 3: <Feed(3) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+/\ everBad = TRUE
+/\ state = 102
+/\ d = 3
+/\ badRun = 2
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 0
+
+State 4: <Feed(3) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+/\ everBad = TRUE
+/\ state = 103
+/\ d = 3
+/\ badRun = 3
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 0
+
+State 5: <Feed(0) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+/\ everBad = TRUE
+/\ state = 103
+/\ d = 0
+/\ badRun = 0
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 1
+
+State 6: <Feed(3) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+/\ everBad = TRUE
+/\ state = 103
+/\ d = 3
+/\ badRun = 1
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 0
+
+State 7: <Feed(3) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+/\ everBad = TRUE
+/\ state = 103
+/\ d = 3
+/\ badRun = 2
+/\ h = 0
+/\ goodRun = 0
+/\ missRun = 0
+
+Back to state 4: <Feed(3) line 44, col 3 to line 83, col 30 of module DQP_LIVE>
+
+Finished checking temporal properties in 00s at 2026-10-08 20:35:34
+481 states generated, 120 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 27.
+Finished in 00s at (2026-10-08 20:35:34)
+Trace exploration spec path: ./DQP_LIVE_TTrace_1791452133.tla

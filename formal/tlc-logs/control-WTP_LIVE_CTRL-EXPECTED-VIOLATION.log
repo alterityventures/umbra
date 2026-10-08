@@ -1,0 +1,57 @@
+TLC2 Version 2026.09.17.032053 (rev: 142d0ba)
+Running breadth-first search Model-Checking with fp 20 and seed 1825347829920045547 with 1 worker on 8 cores with 3641MB heap and 64MB offheap memory [pid: 10551] (Mac OS X 26.3 aarch64, Homebrew 26.0.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/curtisfox/umbra/formal/WTP_LIVE.tla
+Parsing file /Users/curtisfox/umbra/formal/WTP.tla
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/_TLCTrace.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/Integers.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/FiniteSets.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/TLC.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/Naturals.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/Sequences.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16840159568870817336/TLCExt.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module WTP
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module WTP_LIVE
+Linting of module WTP
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module WTP_LIVE
+Starting... (2026-10-08 20:35:29)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Computed 8192 initial states...
+Computed 16384 initial states...
+Finished computing initial states: 31104 distinct states generated at 2026-10-08 20:35:29.
+Checking temporal properties for the current state space with 13973 total distinct states at (2026-10-08 20:35:33)
+Error: Temporal property LiveGate was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ D = {}
+/\ ts = <<-1, -1, -1, -5, -5>>
+
+State 2: Stuttering
+Finished checking temporal properties in 00s at 2026-10-08 20:35:33
+65360 states generated, 56220 distinct states found, 47080 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 04s at (2026-10-08 20:35:33)
+Trace exploration spec path: ./WTP_LIVE_TTrace_1791452129.tla
