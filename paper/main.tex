@@ -236,7 +236,7 @@ priced no-op (\S\ref{sec:creb}).
 Param & Meaning & Default & Constraint \\
 \midrule
 $m, f_s$ & sources / tolerated faulty & $4, 1$ & $m \ge 2f_s{+}1$ \\
-$\Dsrc$ & source plausibility window & $50\,$ms & $=\Dsrc_0$; widens in holdover: $\Dsrc(\tau)=\Dsrc_0+\rho\tau$ (Sec.~\ref{sec:mstf}) \\
+$\Dsrc$ & source plausibility window & $50\,$ms & $\Dsrc^{(0)}$, widens in holdover: $\Dsrc(\tau)=\Dsrc^{(0)}+\rho\tau$ (Sec.~\ref{sec:mstf}) \\
 $\esrc$ & honest source bound (box) & $\ll 1\,$s & $I_j \subseteq [t \pm \esrc]$ (Lem.~\ref{lem:fusion}) \\
 $\delta_{\mathrm{skew}}$ & certificate-availability bound (wall-clock span of signature collection) & $\ll t_{\mathrm{block}}\!\cdot\!\Delta_R$ & height-closing rule (not a timestamp-error term; Sec.~\ref{sec:wtp}) \\
 $w, f$ & committee / byzantine bound & $7, 3$ & $f \le f_{\max} = \lceil w/2 \rceil - 1$; $w$ toy-profile (Sec.~\ref{sec:suite}) \\
@@ -444,7 +444,7 @@ $\sim$hour --- holdover deadlock, the node unable to re-acquire without
 a resync. The window therefore widens with the holdout duration
 $\tau$:
 \[
-\Dsrc(\tau) \;=\; \Dsrc_0 + \rho\,\tau
+\Dsrc(\tau) \;=\; \Dsrc^{(0)} + \rho\,\tau
 \]
 (NTP-class clock models' standard form): honest intervals survive
 filtering while the node's own drift stays modelled, and Table 1
