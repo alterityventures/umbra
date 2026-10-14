@@ -388,9 +388,28 @@ Section~\ref{sec:sim}'s drag-band table.
 
 Each node collects per-source \emph{intervals} $I_j = [a_j, b_j]$ (offset
 estimates with uncertainty), rejects unauthenticated sources, pre-filters
-intervals disjoint from the node's live clock estimate $\pm \Dsrc$, and selects
-the accepted interval as the maximum-source-count atomic interval (ties: minimal
-width), outputting its midpoint as the fused clock $C_i$. Corrections slew monotonically; a backward step is itself treated as an attack
+intervals disjoint from the node's live clock estimate $\pm \Dsrc$, and
+fuses by the \emph{acceptance-region rule} (F2's selection rule, in its
+final form):
+\[
+N(x) = |\{j : x \in I_j\}|, \qquad
+R = \{x : N(x) \ge m - f_s\};
+\]
+\emph{publish iff $R \ne \emptyset$}, and the fused clock is
+$C_i = $ the midpoint of $\mathrm{hull}(R)$ (the smallest interval
+containing the region). Two properties carry the rule. \emph{No
+tie-break}: any maximiser of the old atomic-interval rule was a subinterval
+of $R$, and Lemma~\ref{lem:fusion}'s coverage premise holds for
+\emph{every} point of $R$, so the midpoint's safety is the region's
+safety --- the former rule's sliver degeneracies (maximal atomic intervals
+of near-zero width; tie-classes among equal counts) are undefined cases
+of a rule whose output space was the wrong one; the region-form has no
+degeneracy (any non-empty $R$ publishes; wider $R$ only means wider
+$\Dsrc$-guard, never a different rule). \emph{Refinement-monotone}:
+tightening any $I_j$ can only shrink $R$ (no discontinuity at
+tie-boundaries --- the old rule's $N(x)$-plateaus made selection
+jump when a tie flipped; the region-form moves continuously).
+Corrections slew monotonically; a backward step is itself treated as an attack
 signature. A \emph{resync proof} --- an authenticated re-establishment of the
 source set after an outage or capture fix --- authorises a one-off bounded
 step from the slew path under chain-visible evidence; without that exception
@@ -456,6 +475,34 @@ recovery path when it fails. The MSTF model's premise class now
 carries this form (the holdover-drift negative control: the simulated
 double-outage with $\Dsrc(\tau)$ never starves; the fixed-$\Dsrc$
 variant starves --- the control that makes the widening load-bearing).
+
+\paragraph{The pre-filter's metrics (F3: four, named).} The pre-filter's
+evaluation --- and any future pre-filter's --- is measured on four
+separate axes, because single-metric comparisons conflate failure modes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Source availability}: the fraction of \emph{honest} source-seconds
+the filter passes (1.0 = never drops honest data --- the property the
+$\Dsrc(\tau)$ widening exists to hold at exactly 1.0; the fixed-window
+variant's starvation is this metric going to 0);
+\item \emph{Attack rejection}: the fraction of \emph{spoofed/meaconed}
+source-seconds rejected at the filter (the 200\,ms meacon row's class ---
+full rejection here is the filter's job; sub-$\Dsrc$ attacks are
+\emph{deliberately not} this filter's job, flagged downstream by the
+streak class instead);
+\item \emph{Fuse-error propagation}: the fused clock's error contribution
+\emph{attributable} to the filter's decisions itself (measured as
+$\mathrm{err}(\text{filter on}) - \mathrm{err}(\text{filter off, oracle
+sources})$ --- the filter's own cost, wanted at zero);
+\item \emph{State-recovery latency}: heights-to-reacquire after the
+filter's transient (the $e_s$-streak's shadow-observed revalidation ---
+the simulated 99.9\%-flag-correct class's measure).
+\end{enumerate}
+The pre-filter's safety-role is thus \emph{scoped}: it is an
+availability-preserving attack-\emph{reducer} (axis 2), not a
+safety-critical component (the suite's safety rests on the
+fuselage of box-premises and quorum discipline, not on the filter);
+stating it this way closes the availability/precision ambiguity the
+reference corpus's review named.
 
 \section{WTP: Witnessed Timestamps}\label{sec:wtp}
 
