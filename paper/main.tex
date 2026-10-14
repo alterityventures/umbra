@@ -637,6 +637,19 @@ under a full coordinated drag or withhold by $f_{\max}$ witnesses, the
 $w - f_{\max}$ remaining honest witnesses still meet $q_w$ \emph{exactly},
 with zero margin --- one additional honest loss (delivery failure) NACKs
 the height.
+\emph{(Tighter statistics, stated; the median kept, C.22)}
+The alternative statistic ---
+the cluster \emph{mid-range}, $(\max+\min)/2$: the midpoint of the
+Marzullo intersection, within $\Dt/2$ of every cluster member ---
+carries a worst case of $\esrc + \Dt/2$ per-member against the
+median's $\esrc + \Dt$; the trade-off is real and neither dominates:
+under the all-merge $+1.5$\,s attack the median errs by
+$\approx 2$\,ms and the mid-range by $749$\,ms; under the adaptive
+attack, $2000$\,ms versus $1000$\,ms. The suite keeps the median (the
+head-class the simulation measures) and notes the convergence: at a
+millisecond-class $\Dt$ (Section~\ref{sec:wtp}'s achievable operating
+point) the two statistics' difference becomes immaterial --- the
+trade-off is a property of the wide-guard regime only.
 \end{theorem}
 
 \paragraph{FLP restated (liveness assumptions made explicit).} A blanket
