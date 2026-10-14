@@ -236,7 +236,7 @@ priced no-op (\S\ref{sec:creb}).
 Param & Meaning & Default & Constraint \\
 \midrule
 $m, f_s$ & sources / tolerated faulty & $4, 1$ & $m \ge 2f_s{+}1$ \\
-$\Dsrc$ & source plausibility window & $50\,$ms & ms-class \\
+$\Dsrc$ & source plausibility window & $50\,$ms & $=\Dsrc_0$; widens in holdover: $\Dsrc(\tau)=\Dsrc_0+\rho\tau$ (Sec.~\ref{sec:mstf}) \\
 $\esrc$ & honest source bound (box) & $\ll 1\,$s & $I_j \subseteq [t \pm \esrc]$ (Lem.~\ref{lem:fusion}) \\
 $\delta_{\mathrm{skew}}$ & certificate-availability bound (wall-clock span of signature collection) & $\ll t_{\mathrm{block}}\!\cdot\!\Delta_R$ & height-closing rule (not a timestamp-error term; Sec.~\ref{sec:wtp}) \\
 $w, f$ & committee / byzantine bound & $7, 3$ & $f \le f_{\max} = \lceil w/2 \rceil - 1$; $w$ toy-profile (Sec.~\ref{sec:suite}) \\
@@ -422,13 +422,40 @@ bound holds for points covered by $\ge m - f_s$ sources \emph{only when an
 interval has such coverage}; the selection rule must therefore say what
 happens when no interval does (e.g.\ every source count is $1$ --- arbitrary
 intervals can leave maximum counts below $m - f_s$). The rule: the fused
-clock is published only when the accepted interval's coverage is
-$\ge m - f_s$ with the selected interval's sources agreeing on its
-$\esrc$-box reading; otherwise the node enters \emph{holdover} on its local
-oscillator and publishes no time. An honest interval is the box
+clock is published iff the maximum source-coverage is $\ge m - f_s$
+(the acceptance-region form:
+$R = \{x : N(x) \ge m - f_s\}$, publish iff $R \ne \emptyset$, output
+$C_i = $ the midpoint of $\mathrm{hull}(R)$ --- Lemma~\ref{lem:fusion}
+then covers \emph{every} point of $R$, so no tie-break class exists and
+no sliver-atomic region needs special handling); otherwise the node
+enters \emph{holdover} on its local oscillator and publishes no time.
+An honest interval is the box
 $I_j \subseteq [t - \esrc,\, t + \esrc]$ (its midpoint's error is then
 bounded by $\esrc$, not merely its intersection with truth); every
 model-checked and simulated claim in this paper grants exactly this reading.
+
+\paragraph{Holdover's widening window.} The plausibility pre-filter
+(reject sources disjoint from the estimate by more than $\Dsrc$) has a
+\emph{liveness hazard} the reference corpus's own baseline hunt discovered:
+during holdover the estimate drifts at the local oscillator's rate
+($\rho$-class, typically $\le 10$\,ppm $\approx 36$\,ms/hour), and a
+fixed $\Dsrc = 50$\,ms would reject \emph{every} honest source after
+$\sim$hour --- holdover deadlock, the node unable to re-acquire without
+a resync. The window therefore widens with the holdout duration
+$\tau$:
+\[
+\Dsrc(\tau) \;=\; \Dsrc_0 + \rho\,\tau
+\]
+(NTP-class clock models' standard form): honest intervals survive
+filtering while the node's own drift stays modelled, and Table 1
+carries the constraint $\esrc + e_{\mathrm{hold}} \le \Dsrc(\tau)$ ---
+the \emph{availability} class stated explicitly: the pre-filter
+protects safety only while this inequality holds, and the
+resynchronisation-with-proof class (the bounded step above) is the
+recovery path when it fails. The MSTF model's premise class now
+carries this form (the holdover-drift negative control: the simulated
+double-outage with $\Dsrc(\tau)$ never starves; the fixed-$\Dsrc$
+variant starves --- the control that makes the widening load-bearing).
 
 \section{WTP: Witnessed Timestamps}\label{sec:wtp}
 
