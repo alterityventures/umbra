@@ -5,6 +5,72 @@ All notable changes to the suite are recorded here. The paper
 acknowledgment; the per-finding repair record lives in this file (layer
 separation: the paper is the read artifact, the ledger is the work record).
 
+## v0.5.0 — the two-review repair pass (2026-10-15)
+
+Applied from the merged repair-order over TWO external reviews: the
+v0.3.0 review (Astra, 20 findings, repaired in v0.4.0) and the second
+blind review of v0.4.0 (Fable 5.1, `review/fable-5.1-review-2026-10-15.md`,
+28 corrections in classes A/B/C). The two reviews' critical findings
+converged on the same wounds from independent readings. The merged
+order's 28 classes were audit-verified green against the final text.
+
+Structural (the elegance class):
+- **The acceptance-region form** — MSTF and WTP now share ONE mechanism:
+  R = {x : coverage ≥ threshold}, publish iff R ≠ ∅, output = the
+  midpoint of hull(R). No tie-break class, no sliver degeneracy,
+  refinement-monotone. The Marzullo-collapse stated: WTP = Lemma 1
+  under the substitution (m, f_s, ε_src) → (w, f_max, Δt/2).
+- **The quorum identity proven one-line** (w = ⌊w/2⌋ + ⌈w/2⌉), retiring
+  the w = 4..13 enumeration.
+- **The Chernoff closed-form sizing rule** w ≥ 40·ln2 / D(½‖φ) added
+  next to the exact table; the deployed w is odd (111/423/1217).
+- The composition table (assume–guarantee, 5 layers) added.
+
+Criticals closed:
+- **The heartbeat defined** (the scheduled instant t_h): delivery gates
+  arrival, not value; δ_skew drops from the committee-time error-bound
+  (bounded separately as certificate-availability); Δt re-derived ≈
+  2ε_src + guard (ms-class achievable; the 2 s profile = conservative
+  guard).
+- **The Δ_w/WARNED contradiction fixed**: Δ_w > ε_src + Δt + e_i — an
+  in-cluster honest witness never warns; sortition eligibility =
+  ACTIVE-class only, resampled not empty-seated; the e_s streak gates
+  the flip; the WARNED→ACTIVE transition stated.
+- **The sound-witness class** defined (honest ∧ Lemma 1's premise
+  holds); one-timestamp-per-seat ENFORCED (conflicting certificates =
+  chain-visible equivocation evidence).
+- **The cluster tie-break fixed**: minimal occupied width, then
+  earliest (defeats the 3-seats-at-h₁−Δt plant).
+- **Lemma 1's budget-split corrected**: safety survives m − f_s − 1
+  corrupt sources, liveness f_s; the m = 2f_s+2 asymmetry stated as
+  the design choice.
+- **The holdover deadlock removed**: Δsrc(τ) = Δsrc⁽⁰⁾ + ρτ widening;
+  the availability constraint in Table 1.
+- **CHT timeout-certificates**: every ladder step = a quorum-signed,
+  height-scoped consensus artifact (the ladder inherits the committee
+  fault model).
+- **CREB shares VRF-verifiable**, the commit phase removed (reveal =
+  commitment); the VDF factor-2 derived; the zero-gain claim narrowed
+  to cannot-condition-on-output.
+- **The DQP transition table** (9 transitions, deterministic,
+  alternating-node case resolved) + the robust thresholds
+  (|Cᵢ − T| > Δq + E_C + E_T).
+- **The census corrected** (exact hypergeometric 27.4/47.9/22.1/2.6;
+  two prior analytic cells were miscomputed).
+- The F-24 counterexample dissolved by the region-form; the B.8
+  adaptive-adversary caveat, B.18's strategy-space, B.20's
+  pinned-vs-eligibility relationship, B.19's odd-w rule all stated;
+  the C.22 mid-range alternative noted; C.27's fused-error compared
+  against ε_src; the A.6 metadata (v0.5.0 date) closed; F23's
+  author-block verified intact.
+
+Artifacts: the sim re-run green post-repair (C1–C5 identical to the
+paper's tables, byte-identical C2, quarantines = 0); the A.3/Δt
+annotations carried into `sim/umbra_sim.py`'s profile comments.
+Build: clean, 196.4 KB. Commits f913d70..7fa7512 (17),
+the reformat 7fa7512..bdc1e27+ (strip-pass: the reviewer-tags
+retired from reader-facing prose; the ledger keeps them).
+
 ## v0.4.0 — the repair pass (2026-10-09; kanban t_2be4fa53)
 
 Applied from the external mathematics-and-design review of v0.3.0
