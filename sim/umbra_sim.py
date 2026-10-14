@@ -43,7 +43,12 @@ class Params:
     N: int = 21
     w: int = 7
     f: int = 3
-    delta_t: float = 2.0                # witness cluster width (s)
+    delta_t: float = 2.0                # witness cluster width (s) — the CONSERVATIVE
+                                        # guard profile: delta_t = 2*eps_src + guard;
+                                        # ms-class achievable per paper §WTP; the
+                                        # profile deliberately runs the wide guard so
+                                        # every measured bound stays conservative
+                                        # (NOT a latency bound)
     assemble_after: float = 2.5         # signature must arrive within this (s)
     block_time: float = 30.0
     lat_mu: float = 0.15                # lognormal delivery latency median (s)
@@ -51,7 +56,13 @@ class Params:
     witness_err_sd: float = 0.002       # honest fused-clock error (s, ~ms)
     wtp_heights: int = 2000
     # --- DQP-007 ---
-    delta_w: float = 1.0
+    delta_w: float = 1.0                # WARNING: A.3-class — the honest-in-cluster
+                                        # spread can reach ~dt/2 + eps_src; a delta_w
+                                        # INSIDE that band warns honest witnesses.
+                                        # Kept for the legacy pinned-report rows;
+                                        # the paper's v0.5.0 table carries
+                                        # delta_w > eps_src + dt + e_i (>= 3.0 s at
+                                        # this profile)
     delta_q: float = 5.0
     q_conf: int = 3                     # consecutive heights to quarantine
     r_reentry: int = 5                  # consecutive consistent heights to re-enter
@@ -803,7 +814,9 @@ def build_report(p, mstf, wtp, dqp, creb, cht):
     A("")
     A(f"Run: 2026-09-20 · seed {p.seed} · suite spec v0.2.1 (q_w revision, F-20) ·")
     A("parameters: m=4/f_s=1, w=7/f=3, delta_src=50 ms, delta_t=2 s,")
-    A("delta_w=1 s, delta_q=5 s, q=3, r=5, o_max=12, Delta_R=8 heights.")
+    A("delta_w=1 s (legacy band; v0.5.0 paper carries the A.3-corrected "
+      "delta_w > eps_src + dt + e_i), delta_q=5 s, q=3, r=5, o_max=12, "
+      "Delta_R=8 heights.")
     A("")
     A("## Exit criteria verdicts (suite overview §7)")
     A("")
