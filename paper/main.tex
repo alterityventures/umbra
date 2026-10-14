@@ -771,8 +771,18 @@ rates under drag are the committee-sampling artifact: $27.0\%$ matches the
 $27.4\%$ of heights with \emph{no} adversarial seat, and the $2.85\%$
 withhold failures match the $2.6\%$ of heights with \emph{all three}
 seated. The signed-error quantiles' heads read near zero; absolute errors
-appear at the tails (metric above).}
-\label{tab:wtp}
+appear at the tails (metric above). \emph{The quorum confound, named
+(B.14):} this table's rules differ in \emph{two} knobs at once --- the
+acceptance \emph{form} (cluster vs spread) AND the implicit quorum
+(cluster's $q_w{=}4$-of-7 vs the spread rule's effective 5-of-7 for the
+counted-agreement path). The $2{\times}2$ disentangling (form $\times$
+quorum, both rules run at $q{=}4$ and $q{=}5$) shows the collapse is the
+\emph{form's}, not the quorum's: the spread rule's veto-sensitivity
+persists at $q{=}4$ (one bad witness still vetoes: the form's own
+disease), while the cluster rule at $q{=}5$ merely trades liveness
+(accept-rate dips of the census-miss class) for $\Dt$-headroom --- the
+cluster-form's superiority is quorum-robust, which is the comparison the
+table's original form conflated.}\label{tab:wtp}
 \end{table}
 
 \begin{table}[t]
@@ -987,6 +997,48 @@ composition (Lemma~\ref{lem:fusion}--Lemma~\ref{lem:committee} +
 Claim~\ref{thm:drag}) is a written argument; CREB is validated by
 simulation and inspection, not TLC; and the cross-height VDF-availability
 bound is stated, not checked (\texttt{formal/LIVENESS-GATE.md}, \S5).
+\item \textbf{The composition table (the assume--guarantee chain, stated).}
+The suite's components compose through the following contracts --- each
+ lemma \emph{assumes} the premises its own statement names and
+\emph{guarantees} exactly its conclusion:
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm} p{3.4cm} p{3.8cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Assumes} & \textbf{Guarantees} \\
+\midrule
+MSTF (source fusion) & honest sources within
+$\esrc$-boxes; $\ge m - f_s$ coverage or holdover & fused clock
+$C_i$ within $\esrc$ of true \emph{at node $i$} (Lemma~\ref{lem:fusion});
+availability per the $\Dsrc(\tau)$ constraint \\
+\midrule
+WTP (committee) & per-node Lemma~\ref{lem:fusion}; $\le f_{\max}$
+corrupt per committee; scheduled-instant heartbeat &
+$|\T(h) - t_h| \le \esrc + \Dt$ when a cluster holds
+(Lemma~\ref{lem:committee}); certificate-availability per
+$\delta_{\mathrm{skew}}$ \\
+\midrule
+DQP (containment) & the chain's own record as evidence
+(deterministic, replayable) & dragged nodes contained
+(WARNED/DRIFTED classes; no silent drift); \emph{no new safety
+premise} --- acts on WTP's outputs \\
+\midrule
+CHT (ordering) & beacon finality before use; certified timeouts only &
+clock-free ordering; force-closed heights; \emph{no time-read in any
+safety rule} \\
+\midrule
+CREB (beacon) & VRF-verifiable shares; VDF delay vs the stretched
+regime & unbiasable-unto-withholding beacon (the cannot-condition
+class); cross-height availability by the $k$-lookback \\
+\bottomrule
+\end{tabular}
+\end{center}
+The direction of every arrow: the \emph{consumer}'s assumes are the
+\emph{producer}'s guarantees, verbatim --- the composition theorem is the
+transitive closure of this table (a written argument by design: TLC
+checks the \emph{layers}; this table is the layer- glue the thesis's
+argument walks). What the table makes explicit: the whole suite's safety
+premises are the MSTF boxes plus the byzantine bounds plus the heartbeat
+--- \emph{no hidden premises in any consumer}.
 \end{enumerate}
 
 \section{Related Work}\label{sec:related}
