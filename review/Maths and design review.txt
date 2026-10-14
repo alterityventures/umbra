@@ -1,0 +1,192 @@
+Maths and design review
+-----------------------
+
+Overall verdict: the core ideas are sensible and the writing is unusually candid about limitations. But several headline mathematical claims are wrong or vacuous as stated. The three most serious problems:
+
+-   The committee size makes the security assumption fail often.
+-   The "quorum revision" changes nothing.
+-   The cluster safety bound is off by a factor of two and uses the wrong way of combining errors.
+
+These need fixing before the paper goes anywhere near a venue.
+
+### Critical issues
+
+#### 1. The "quorum revision" is mathematically a no-op
+
+Problem. The paper presents changing the quorum from ⌊w/2⌋+1 to w − f_max as a key contribution (Contribution 2, Theorem 2 discussion). But with f_max = ⌈w/2⌉ − 1:
+
+w − f_max = w − ⌈w/2⌉ + 1 = ⌊w/2⌋ + 1
+
+That holds for every w, odd or even. For w = 7, both rules give 4.
+
+Consequences:
+
+-   The story that "the earlier quorum NACKs the honest cluster under a full coordinated drag" can't be true. The thresholds are identical.
+-   The claim that the revision "raises the adversarial bar" is false. A captured majority of 4 reaches quorum and controls the median under both rules.
+-   Whatever liveness bug v0.1 had must have come from something else, most likely the max–min spread rule or a different quorum definition (for example, relative to delivered rather than total timestamps).
+
+Fix: remove the revision from the contributions, or find out what actually changed between v0.1 and v0.2.1 and describe that. Re-check design-review finding F-20.
+
+#### 2. A committee of 7 cannot meet the adversary model
+
+Problem. The model says the adversary controls under half of all nodes, and also that within any committee of 7 it controls at most 3. With random sampling, the first assumption doesn't imply the second. The chance that a random 7-member committee has 4 or more adversarial members:
+
+Adversary share overall
+
+P(committee is captured, ≥4 of 7)
+
+20%
+
+≈ 3.3% per height
+
+33%
+
+≈ 17% per height
+
+40%
+
+≈ 29% per height
+
+At these rates, capture happens within a handful to a few dozen heights. No adaptive corruption is needed, so Theorem 1's "drag cost" argument never comes into play.
+
+Fix:
+
+-   Size the committee so that P(≥ w/2 adversarial) is negligible (for example, below 2⁻⁴⁰) at the stated overall bound, and state that bound explicitly (e.g., ≤ 1/3). Algorand-style committees are in the hundreds to thousands, not 7.
+-   Alternatively, keep w = 7 as a toy simulation profile and say clearly that it is not a security parameter.
+
+#### 3. Theorem 2 / Lemma 2 safety bound is wrong (should be Δt, combined additively)
+
+Problem (a). The safety argument says the median is "within Δt/2 of an honest witness's timestamp." It only shows that the cluster (width Δt) contains at least one honest timestamp. Any two points in an interval of width Δt can be up to Δt apart, not Δt/2.
+
+Concrete case: 3 adversarial values at one edge of the cluster, 1 honest at the other. The median of 4 values is then an adversarial value Δt away from the honest one.
+
+Problem (b). The bound is written as max(ε_src, Δt/2). Errors from different stages add up; they don't take the larger of the two. If an honest timestamp is within ε_src (plus delivery skew) of true time, and T is within Δt of that timestamp, then |T − true| ≤ ε_src + skew + Δt. The same mistake appears in Lemma 2.
+
+Problem (c). The claim "whenever ≥ q_w honest witnesses assemble, they form the largest cluster, so the median is honest" is false. Counterexample with Δt = 2 s:
+
+-   Honest timestamps: {0, 0.5, 1.5, 2.0}. Spread is 2, so they are a valid cluster of 4.
+-   Adversary timestamps: {2.5, 3.0, 3.5}.
+-   The window [1.5, 3.5] holds 5 timestamps, which beats the honest 4. Its median is 2.5, an adversarial value.
+
+Fix:
+
+-   Restate safety as |T(h) − true| ≤ ε_src + δ_skew + Δt, or prove a tighter bound under a stated honest-spread assumption.
+-   Drop the "median is honest" claim, or prove it under the extra condition honest spread ≪ Δt. That condition is what the simulation actually exercises (σ ≈ 2 ms against Δt = 2 s), which is why it never surfaced this.
+-   Define the median for even-sized clusters and the tie-break between equal-size clusters. Neither is specified.
+
+#### 4. The simulation probably isn't testing the worst case it claims (inference)
+
+Problem. The beacon section says the adversary is 3 of 21 nodes, randomly sampled into committees of 7. Under that setup:
+
+-   P(no adversary on the committee) = C(18,7)/C(21,7) ≈ 27.4%.
+-   P(all 3 adversaries seated) ≈ 2.6%.
+
+Compare that with Table 2:
+
+-   The v0.1 rule accepts 27.0% under coordinated drag. That matches "the adversary had no seats" almost exactly; a deterministic coordinated drag of 3 at +3 s should give 0%.
+-   The v0.1 rule fails 2.85% under "withhold f=3 of 7". That matches "all 3 adversaries seated."
+-   The "73.2% of rounds with ≥1 seat" in C4 matches the hypergeometric 72.6%.
+
+So the row labelled "withhold f=3 of 7" most likely contains only about 50 of 2000 heights where 3 of 7 actually withheld. The other ~1950 had 0–2 adversaries. The "100% liveness under attack" figures are mostly measured on easier configurations. The 27% "collapse" figure is a property of committee sampling, not of the rule.
+
+Fix:
+
+-   Run worst-case scenarios with exactly f adversaries pinned into every committee.
+-   Report the actual number of adversarial seats per height.
+-   Relabel the table so "f=3 of 7" means what it says.
+
+#### 5. The fallback-ladder design is impossible as written (CHT)
+
+Problem. The leader fallback ladder "advances on accepted blocks, never on timers." If the chosen leader has crashed or is withholding, no block is accepted, so the ladder never advances and the chain stalls. A known impossibility result (FLP) says deterministic consensus can't guarantee liveness without some timing assumption. Appendix B's rule (1), "no rule reads a local … clock," therefore rules out liveness.
+
+Fix: restate CHT as "no safety decision reads a clock." Allow local timeouts for liveness only, which is the standard partial-synchrony approach and loses none of the drag-resistance story. Timeouts can be counted in local elapsed time, not consensus time.
+
+#### 6. The VDF timing argument conflicts with the clock-free design
+
+Problem. The reveal window Δ_R is measured in heights (8). The VDF delay is a wall-clock duration ("≥ 2Δ_R"), so the units are mixed. More importantly, block heights have no fixed duration. An adversary that slows block production stretches the reveal window in real time beyond t_VDF. It can then evaluate the VDF before the deadline, and the blinding fails.
+
+There's a related gap: the beacon output must be ready before it's used. Leader and committee selection read E_{h−k} with "k ≥ 1," but with a VDF of ≥ 2Δ_R the output isn't available for roughly 3Δ_R heights. With k = 1 the system stalls.
+
+Fix:
+
+-   State t_VDF ≥ A_max × (maximum wall-clock duration of Δ_R heights), where A_max is the attacker's hardware speed advantage.
+-   Bound that duration, for example by force-closing the reveal window on a liveness timeout (see item 5).
+-   Add the constraint k ≥ Δ_R + ⌈t_VDF / min block time⌉ to Table 1.
+
+### Significant issues
+
+#### 7. Lemma 1 (fusion) is missing an acceptance threshold
+
+Problem. The lemma only covers points "covered by ≥ m − f_s sources." The algorithm, however, selects the maximum-count interval with no minimum. The paper also states that honest intervals "need not intersect one another at all." In that case the maximum count can fall below m − f_s, and the lemma says nothing. If every count is 1, the minimal-width tie-break can select a single faulty sliver.
+
+The definition of "report true time within ε_src" is also ambiguous. It could mean the interval contains true time, or that the whole interval lies within ±ε_src. The lemma only works under the second reading.
+
+Fix:
+
+-   Define an honest interval as I_j ⊆ [t − ε_src, t + ε_src].
+-   Add an explicit rule: accept only if coverage ≥ m − f_s; otherwise enter holdover.
+-   Model-check that rule.
+
+#### 8. The described TLC counterexample doesn't match the text
+
+Problem. The text says honest sources "need not intersect one another at all." The quoted counterexample uses honest intervals [−2, 0] and [−1, 0], which do overlap on [−1, 0]. It also mentions a "miscalibrated estimate," which points to an interaction with the pre-filter rather than pure interval fusion.
+
+Fix: publish the full TLC trace (all four intervals, the estimate, and the accepted point) and describe it accurately. A cleaner counterexample under the standard Marzullo assumptions also exists and would be more convincing. For example, with honest [−2,2], [−2,2], [−1.5,0.5] and faulty [1,2], the minimal-width tie-break selects [1,2], which lies outside the third honest interval.
+
+#### 9. Quarantine leaves a gap that defeats the lemma chain
+
+Problem. A node becomes DRIFTED only if its error exceeds Δq = 5 s. The witness cluster, however, is only Δt ≈ 2 s wide. A node dragged by, say, 3 s:
+
+-   is always out-of-cluster, so it contributes nothing to quorum, but
+-   is never quarantined, so it stays in the sortition pool indefinitely.
+
+With quorum margin zero at f = 3 (4 honest needed, 4 available), one such dragged honest node plus 3 adversaries causes a liveness failure. The Corollary claims "nodes failing Lemma 1 are quarantined," but DQP only catches failures above 5 s.
+
+Fix:
+
+-   Set Δq ≤ Δt/2 (or tie it to Δt).
+-   Alternatively, define WARNED, which is currently listed but never specified, as "excluded from committees."
+-   Test drags between Δt/2 and Δq in the simulation (C3 only tests +8 s).
+-   Add o_max to Table 1.
+
+#### 10. Slew-only correction contradicts the reported re-entry times
+
+Problem. MSTF says corrections only slew and a backward step is "an attack signature." A node captured at +8 s and then fixed would need to slew back 8 s. At typical slew rates (around 500 ppm) that takes hours. Yet C3 reports re-entry at h = 44, exactly r = 5 heights after the fix at h = 40. That implies an instant step.
+
+Fix: specify that a resync proof authorises a one-off step, and say how that step is distinguished from an attack. Or report realistic re-entry times.
+
+#### 11. "Deterministic shares" in CREB can't be verified as written
+
+Problem. share_j(t) = H(sk_j ‖ Block_{t−1}) cannot be checked by anyone else without revealing the secret key. Other nodes can't tell a correct share from an arbitrary one, so a cheater could submit anything.
+
+Fix: use a VRF output or a unique signature (for example, BLS) on Block_{t−1}. Once shares are verifiable and deterministic, the commit phase is also redundant, which simplifies the protocol.
+
+#### 12. Fixed committee size conflicts with secret self-selection
+
+Problem. Algorand-style private VRF sortition produces a random committee size, not exactly w = 7. A fixed w with ranking needs everyone's VRF values compared, which breaks "membership secret until signatures are produced."
+
+Fix: either use expected committee size τ with thresholds as fractions of τ, as Algorand does and which changes every quorum formula here, or drop the secrecy claim and admit an adaptive-corruption window.
+
+#### 13. Theorem 1 is not a theorem
+
+Problem. "Expected attack cost grows superlinearly in the committee count and selection secrecy" has no definitions and no derivation, and "selection secrecy" isn't a quantity. Algorand doesn't make this claim either. The paper also uses "majority" and "supermajority" interchangeably and says the cost "scales with the network," when it actually depends on committee size.
+
+Fix: retitle it "Claim" or "Conjecture." Or derive a concrete capture probability as a function of w, the adversary fraction, and the corruption window, which item 2 shows is the real driver.
+
+### Data, consistency and presentation
+
+14.  "T err" isn't measured against true time (inference). With honest witness error σ ≈ 2 ms, the median absolute error against true time should be roughly 0.5–1 ms. The paper reports p50 = 0.00 ms. That only makes sense if error is measured against the honest median. With network latency at p99 ≈ 0.76 s, receipt timestamps would also differ by hundreds of ms, yet p99 error is about 2 ms. Fix: define exactly what is timestamped (event time or receipt time) and what the error is measured against.
+15.  Δt in the simulation doesn't match Table 1. The formula max(2 × p99 skew, 1 s) gives about 1.52 s, but the simulation uses 2 s.
+16.  The paper contradicts itself on who found the bugs. The conclusion says "two of the four corrections were found by those artifacts." Section 9 says three came from building the models and simulation and the fourth from the model checker. Appendix A says all four were "produced by the validation artifacts."
+17.  "Exhaustive" model checking covers tiny cases only. 3,888 is not k⁷ for any number of values k, so "= all timestamp assignments" needs an explanation. In any case, TLC checks small discretised configurations, not all w or real-valued time. Fix: state the exact domains and constants, and call it bounded model checking.
+18.  Liveness has zero margin. At f = 3, one honest message lost or late causes a NACK. Report acceptance rates with honest loss above 0%.
+19.  Citation problems (please double-check):
+     -   RFC 8915 (NTS) is by Franke, Sibold, Teichel et al., not "K. Deutsch."
+     -   The cited Srikanth–Toueg paper is about authenticated broadcast. Their clock-sync result is "Optimal Clock Synchronization" (JACM 1987).
+     -   Dolev et al. (approximate agreement) is cited for "consensus with authenticated messages," which it isn't about.
+     -   The Marzullo year/venue, the drand venue, and the Bhatti–Humphreys venue are worth verifying.
+20.  Minor:
+     -   "vetto" → "veto".
+     -   "Figure-row" refers to a table.
+     -   Table 2 says "v0.2.1" while the paper is v0.3.0.
+     -   The symbol f is used both for the adversary bound and for actual adversarial seats.
