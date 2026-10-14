@@ -152,3 +152,56 @@ second-pass target.
 The majors (F2/F3/F4/F7/F8/F11/F12/F13/F15) hang off the criticals'
 foundations; the notation-table (F19) underwrites everything.
 EOF
+---
+## 2026-10-15 UPDATE — THE SECOND BLIND REVIEW LANDED (Fable 5.1, 252 lines)
+
+Fable-5.1's verdict: **"the load-bearing mathematics holds"** — the
+plateau-law class (the quorum identity, the w=7 capture tails, the
+deployment sizing 108/416/1208 all *reproduce exactly*), with **2
+numeric errors + 4 false/unprovable statements + 1 design-level
+problem + the rigor-gap cluster (the HEARTBEAT undefined)**.
+
+THE COMPARISON (the three reviews' consensus):
+Astra-6's three criticals (the committee-time lemma's timestamp-model /
+the CREB's zero-gain narrowing / the VDF's stretched-block gap) =
+Fable-5.1's three top-ranked items (§B.7 the HEARTBEAT undefined —
+*the root-cause class under Astra's F1* + §B.9 the pre-filter's
+holdover deadlock + §B.15 the CHT ladder-certification). Different
+vocabulary, the same three wounds — INDEPENDENTLY FOUND.
+Fable-5.1's unique catches (beyond Astra's): the Δ_w/WARNED
+contradiction (§A.3: the honest witness inside an accepted cluster
+sits up to Δt=2s from the median; Δ_w=1s WARNs every honest witness
+in the class = the DQP's own parameters contradict the WTP's
+acceptance); the F-24 tie-not-max finding (§A.5); the B.8
+adaptive-adversary (2000ms mean drag = the worst case NOT
+simulated); the B.13 tie-break exploit; the B.14 quorum-confound
+(the spread-rule at q=5 vs cluster at q=4 = the comparison's
+confound); B.20 (pinned-mode vs WARNED-eligibility conflict).
+THE REPAIR-ORDER'S REVISION (the two reviewers' findings merged
+topologically):
+1. **§B.7 the HEARTBEAT defined** (NEW PREREQUISITE: everything
+   else's form depends on it: Lemma 2's δ_skew, Δt's derivation,
+   the WTP model's checked-class): choose reading-2 (the scheduled
+   instant) and derive Δt from the honest spread (millisecond-class)
+   — this SHRINKS every downstream bound.
+2. F1 (the timestamp-model) = B.7's downstream (the clock/delivery
+   distinction, once the heartbeat's defined)
+3. §A.3 the Δ_w/WARNED fix (the transition-table + the streak)
+4. §B.9 the pre-filter's holdover-deadlock (the Δsrc(τ) widening)
+5. §B.15 the CHT ladder-certification (the timeout-certificates
+   class: the p = consensus-artifact fix)
+6. §B.17 the CREB shares' VRF-verifiability (the commit-phase
+   removal: the construction named RANDAO+VDF)
+7. B.16 the VDF factor-2's derivation (t_VDF > Δ_R·t_block,max)
+8. F7/F8 the sampling-model + the horizon (Fable's C.25 the
+   Chernoff-based closed-form sizing rule: w ≥ 40·ln2/D(½‖φ))
+9. F2/F3 (the fusion-selection rule + the pre-filter's metrics)
+10. F9 (the CREB's zero-gain → narrow: cannot-condition-on-output)
+11. F12/F13 (the DQP transition-table + the ELIGIBILITY fix: the
+    WARNED-nodes' exclusion FROM SORTITION)
+12. B.14 (the 2x2 ablation: spread/cluster × quorum 4/5)
+13. F15 (the composition table) — last
+THE BLIND-TWO-SOURCE CONVERGENCE = THE WEEK'S QUORUM PROTOCOL
+WORKING: Astra's criticals + Fable's top-three overlap at the
+same wounds from independent readings; the repair-order's
+authoritative form = the merged class.
