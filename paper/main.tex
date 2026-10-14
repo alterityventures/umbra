@@ -599,11 +599,59 @@ certificates.
 \item \textbf{RE-ENTRY}: after a resync proof, $r$ consecutive consistent
 heights return the node to ACTIVE; the episode remains in the chain record.
 \end{itemize}
-The OFFLINE/DRIFTED split is the difference between a protocol that survives
+\paragraph{The transition table (F12: every transition, deterministic).}
+Eligibility and state are a deterministic function of the committed
+heartbeat record --- every node evaluating height $h$'s end computes the
+same next-state for every seat, from the same committed $\T$-class values,
+with the comparison made against the \emph{currently committed} $\T$ (no
+look-ahead to provisional values, no local clock in any decision):
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{From} & \textbf{Condition at $h$} & \textbf{To} \\
+\midrule
+ACTIVE & no delivered data for $o_{\max}$ consecutive heights & OFFLINE \\
+ACTIVE & consistent reading; $|C_i - \T| \le \Dw$ & ACTIVE (hold) \\
+ACTIVE & $\Dw < |C_i - \T| \le \Dq$, streak $\ge e_s$ & WARNED \\
+ACTIVE & $|C_i - \T| > \Dq$ (single height) & WARNED-urgent (streak $=e_s$) \\
+WARNED & $|C_i - \T| \le \esrc{+}\Dt{+}e_i$ for 1 height & ACTIVE \\
+WARNED & $|C_i - \T| > \Dq$ for $q$ consecutive heights & DRIFTED \\
+WARNED & no delivered data for $o_{\max}$ heights & OFFLINE \\
+DRIFTED & resync proof + $r$ consistent heights & RE-ENTRY$\to$ACTIVE \\
+OFFLINE & first consistent reading & ACTIVE \\
+\bottomrule
+\end{tabular}
+\end{center}
+The alternating-node case resolved: an adversary toggling in/out of the
+band re-arms its \emph{streak} each flip but the DRIFTED counter counts
+\emph{heights over} $\Dq$ within a rolling window, so alternation
+between WARNED and over-$\Dq$ accumulates the $q$-counter regardless of
+intervening reads (the $q$-counter resets only on ACTIVE, and ACTIVE
+requires the in-band reading --- the toggle thus costs the adversary the
+resync class before any re-entry, and never resets the quarantine
+count). Eligibility: only ACTIVE-class seats are sortition-sampled at
+$h{+}1$; all other classes' selections are resampled. The
+OFFLINE/DRIFTED split is the difference between a protocol that survives
 partitions and one that excommunicates its own honest members: absence of
 evidence is not evidence of drag. Protocol violations (late reveals,
 withholding) are slashing matters and are never routed into quarantine ---
 conflating the two punishes partition victims as adversaries.
+
+\paragraph{The robust thresholds (F13: the error-budget form).} The
+trigger-thresholds carry the measurement errors explicitly: with $E_T$
+the committed-$\T$ error bound ($\esrc + \Dt$, Lemma~\ref{lem:committee}'s
+form) and $E_C$ the local clock's error bound ($e_i$-class, plus the
+holdover drift already inside $\Dsrc(\tau)$'s constraint), the
+quarantine-trigger is not $|C_i - \T| > \Dq$ but
+\[
+|C_i - \T| \;>\; \Dq + E_C + E_T
+\]
+--- the threshold placed above everything honest error can produce
+(the same shape as A.3's $\Dw$-fix, at the $\Dq$-edge), so no honest
+node's error realisation can seat it in DRIFTED; the re-entry threshold
+inherits the same sum. The conservatism's cost is the adversary's
+quarantine-band headroom growing by $E_C + E_T$ (a bounded price,
+measured in Section~\ref{sec:sim}'s drag rows).
 
 \section{CHT: Clock-Free Ordering}\label{sec:cht}
 
