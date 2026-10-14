@@ -646,18 +646,58 @@ Table~\ref{tab:params} and rests in this section on the force-close; a
 multi-height pipeline model checking it end-to-end is future work
 (\texttt{formal/LIVENESS-GATE.md}, \S5).
 
+\paragraph{The ladder's timeout-certificates (the certification class).}
+Fable's review (B.15) names the gap the v0.4.0 ladder carried: a
+\emph{timeout} is a local, private event --- a node deposing a leader on
+its own clock has produced no evidence any other node can check, and the
+ladder's step is then an \emph{uncertified} transition: $f+1$ colluding
+nodes can each claim a timeout (none verifiable) and \emph{skip} the
+legitimate leader's turn, installing a sympathetic rung without any
+rule being violated. The v0.5.0 form: the ladder's every step is itself
+a \emph{consensus artifact} --- a timeout counts only when certified by
+the same quorum discipline as a block: a rung-advancement certificate
+collects $\ge q_w$ signatures on the claim ``leader$_h$ did not produce
+a timely block \emph{as observed at height $h$ with the ladder at rung
+$r$}''; the signature's payload names the observed state, the claim is
+height-scoped, and no rule reads any wall-clock. The certification
+changes the adversary's cost: skipping the leader now requires
+$\ge q_w$ colluders to \emph{sign} a false timeout-claim, which (i)
+leaves a slashable, chain-visible artifact (the certificate names its
+rung; two conflicting certificates on the same rung are equivocation
+evidence, Section~\ref{sec:dqp}'s class), and (ii) is \emph{budgeted} ---
+the same $f_{\max}+1$-colluder requirement the rest of the suite's
+safety bounds already carry: the ladder inherits the committee-fault
+model rather than inventing its own. The ladder-certification's TLA+
+class is a \emph{model-checked extension} (the existing
+\texttt{CHT\_V02} model extended with the certificate-state; the
+properties re-checked: the ladder advances \emph{only} with a
+certificate now --- \texttt{PropLadderAdvances} re-stated with the
+certificate-premise; the force-close unchanged). The honest-node liveness
+cost: a false-timeout attack now costs the adversary $q_w$ signatures
+per skipped leader (was: $f+1$ unverifiable claims); the liveness bound
+picks that up as a slowed-advancement constant, not a safety term.
+
 \section{CREB: The Beacon}\label{sec:creb}
 
 Shares are deterministic functions of validator key and chain position,
 $\mathrm{share}_j(t) = H(sk_j \| \mathrm{Block}_{t-1})$: there is no candidate
 set to grind, and key rotation within a cooldown is slashable. The seed is the
 canonical set of revealed shares; the beacon output is $E_t =
-\mathrm{VDF}(\mathrm{seed}_t)$ with delay $t_{\mathrm{VDF}} \ge 2\Delta_R
-\cdot t_{\mathrm{block}}$ in wall-clock units, where $t_{\mathrm{block}}$ is
-the minimum block-production time --- the reveal window $\Delta_R$ is
-$\Delta_R \cdot t_{\mathrm{block}}$ of wall-clock time at \emph{best}: an
-adversary slowing block production stretches it, so the VDF delay has to be
-calibrated against the stretched regime, and the beacon's output for height
+\mathrm{VDF}(\mathrm{seed}_t)$ where the shares are
+\emph{VRF-verifiable} (each share carries the VRF proof of
+$(sk_j, \mathrm{Block}_{t-1})$, verifiable by any node without the
+signer's key: a share cannot be forged, and the canonical set is
+\emph{self-certifying} --- the commit phase of the former construction
+is \emph{removed}: no commit-round exists to attack, the reveal is the
+commitment, exactly the RANDAO+VDF class of the design lineage). The
+delay is $t_{\mathrm{VDF}} \ge 2\Delta_R \cdot t_{\mathrm{block}}$ in
+wall-clock units, with the factor-derived from the stretch regime: the
+reveal window is worth $\Delta_R \cdot t_{\mathrm{block}}$ of wall-clock
+at \emph{best}; an adversary slowing block production stretches it, so
+the VDF delay must be calibrated against the stretched regime
+($t_{\mathrm{VDF}}$ sized at twice the best-case window: one factor for
+the stretch, one for the margin --- B.16's derivation), and the beacon's
+output for height
 $h$ must exist $k \ge \Delta_R + \lceil t_{\mathrm{VDF}} / t_{\mathrm{block}}
 \rceil$ heights before it is consumed (Table~\ref{tab:params}). A height
 whose beacon never arrives is force-closed by the CHT liveness rule
@@ -670,7 +710,12 @@ VDF it can do strictly better --- evaluate candidate outcomes and withhold
 only when a veto wins. With $t_{\mathrm{VDF}} \ge 2\Delta_R \cdot
 t_{\mathrm{block}}$ (wall-clock) the withholder
 cannot evaluate $E_t$ before the reveal deadline, so withholding is blind,
-slashable, and carries zero expected gain. Section~\ref{sec:sim} measures both
+slashable, and carries zero expected gain under the stated timing premise ---
+the narrow form the claim was always entitled to: \emph{the adversary
+cannot condition its withholding decision on the final VDF output} given
+the delay against the stretched regime (the zero-expected-gain of the
+blind class; conditioning requires evaluating $E_t$ early, which the
+delay forecloses). Section~\ref{sec:sim} measures both
 regimes, under committee sampling and with the adversary pinned at maximum
 seats. We claim bounding, not elimination: one bit of veto power at a
 priced, detectable cost is the honest statement.
