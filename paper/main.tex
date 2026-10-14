@@ -316,13 +316,26 @@ value (the scheduled-instant reading of Section~\ref{sec:wtp}). The
 $\delta_{\mathrm{skew}}$ class survives in its actual role: a
 \emph{certificate-availability} bound (an upper bound on the wall-clock
 span of signature collection, relevant to the height-closing rule), and is
-stated there. Premises, made explicit: each member contributes exactly one
-timestamp per certificate (more is an equivocation class, slashable:
-Section~\ref{sec:dqp}$'$s evidence rule); the honest member's clock
-premise is Lemma~\ref{lem:fusion} at the height --- an honest-but-dragged
-witness (its sources spoofed) does \emph{not} satisfy the premise, and is
-counted faulty for this bound (the faulty-or-dragged class,
-Sections~\ref{sec:mstf} and~\ref{sec:dqp}). Dragging $\T$ beyond
+stated there. Premises, made explicit (B.12's class): each member
+contributes exactly one timestamp per certificate --- \emph{enforced},
+not assumed: a byzantine seat signing two timestamps and sending them to
+different assemblers produces two certificates for the same height, and
+conflicting certificates are the \emph{equivocation evidence}
+Section~\ref{sec:dqp}'s rule acts on (the certificates are
+chain-artifacts: any two, published, are slashable in the same class as
+double-signing; an assembler accepting a second timestamp from a seat
+that already certified is itself a slashable conformance violation ---
+the one-timestamp rule is thus a chain-visible contract, not a private
+courtesy); a \emph{sound witness} is defined as honest $\wedge$
+Lemma~\ref{lem:fusion}'s premise holds at the height (B.11's class: an
+honest-but-dragged witness (its sources spoofed beyond $f_s$) does
+\emph{not} satisfy the premise, and is counted faulty-or-dragged for
+this bound, Sections~\ref{sec:mstf} and~\ref{sec:dqp}: \emph{honest}
+does not imply \emph{sound} --- every committee premise below is
+stated on the sound-witness class, and the adversary model's per-node
+$f_s$-bound is the suite's \emph{design contract} (enforced by the DQP,
+which exists precisely because capture can breach it: DQP is the
+breach-detector, not a proof the bound always holds). Dragging $\T$ beyond
 $\esrc + \Dt$ requires either corrupting $f_{\max}+1$ committee members
 (beyond the fault bound) or dragging an honest witness's local fusion
 beyond $\esrc$ (the DQP class: quarantined, not silent).
@@ -553,13 +566,20 @@ fused clock; signatures are broadcast (never privately returned to an
 originator, closing the aggregator hole). Any node may assemble a certificate.
 
 \paragraph{Cluster-quorum acceptance.} Sort the delivered timestamps; find
-the largest cluster of width $\Dt$; set $\T(h)$ to the cluster median ---
+the largest cluster of width $\Dt$---with ties between equal-size clusters
+broken on \emph{minimal occupied width} (the max${}-{}$min of the
+cluster's own members), then earliest: the earliest-only rule is
+adversarially exploitable (B.13: with 3 seats placed at
+$h_{(1)} - \Dt$ the adversary forms a 4-cluster $\{a,a,a,h_{(1)}\}$
+tying the honest 4-cluster and winning the earliest-tie-break by having
+its planted timestamp sit earlier than any honest one; the
+\emph{occupied-width} criterion defeats the plant, since the adversary's
+cluster spans $[\,h_{(1)}{-}\Dt,\; h_{(1)}\,]$ while the honest cluster's
+occupied width is the honest spread --- milliseconds --- and minimal
+width wins). Set $\T(h)$ to the cluster median ---
 the median of the $n$-element set (elements $v_{(1)} \le \dots \le v_{(n)}$
 within the cluster) is $v_{((n+1)/2)}$ for odd $n$ and
-$(v_{(n/2)} + v_{(n/2+1)})/2$ for even $n$; ties between equal-size
-clusters are broken toward the cluster containing the earliest timestamp,
-which affects neither safety nor liveness (every max-size cluster's median
-satisfies the same bound --- the checked form, Section~\ref{sec:formal});
+$(v_{(n/2)} + v_{(n/2+1)})/2$ for even $n$;
 accept iff the cluster contains at least
 \begin{equation}
 q_w \;=\; w - f_{\max}, \qquad f_{\max} = \lceil w/2 \rceil - 1
