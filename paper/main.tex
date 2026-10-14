@@ -189,7 +189,18 @@ overall bound is negligible (target: below $2^{-40}$) --- exact computation
 gives minimum committee sizes $w = 108$ at $\phi{=}0.20$, $416$ at
 $\phi{=}1/3$, and $1208$ at $\phi{=}0.40$ --- which typically means
 Algorand-scale committees of hundreds to thousands~\cite{algorand}; we
-return to this in Section~\ref{sec:limits}. A \emph{closed form} suffices
+return to this in Section~\ref{sec:limits}. The deployed $w$ is
+\emph{odd} (B.19): the printed minima are capture-tail-minimal, but at
+even $w$ liveness already fails at $w/2$ adversarial seats (the honest
+sit strictly below $q_w$); the capture-robust and liveness-robust
+thresholds coincide \emph{only} at odd $w$, so the deployment class
+rounds up: the smallest \emph{odd} committees are $w = 111$ /
+$423$ / $1217$ (the liveness-failure tails match the capture tails
+there). The sizes are also \emph{capture-tail minimal only}: sized for
+the per-height committee-capture event at $2^{-40}$, not for
+within-committee message-fault tolerance at scale --- the two sizing
+criteria are stated separately and the profile chooses its target
+explicitly. A \emph{closed form} suffices
 for any share (Chernoff in Kullback--Leibler form): with
 $D(\tfrac12\|\phi) = \tfrac12\ln\!\tfrac{1}{4\phi(1-\phi)}$,
 \[
@@ -984,11 +995,34 @@ strictly-gain withholder lands the next leader in the adversary set 28.05\% of
 the time versus a 14.29\% fair share ($+13.8$\,pp, $\approx 2\times$); with the
 VDF delay the same adversary, blind at decision time, is indistinguishable
 from noise (15.55\%, within $2\sigma$). Zero beacon stalls in both regimes.
+\emph{The adversary model, stated exactly} (B.18): the withholder's
+strategy space is \emph{withhold-any-subset} ($2^k$ candidates per round);
+the sampled figure fits the subset model's analytic value ($28.65\%$: within
+$0.6\sigma$) while the pinned figure ($48.7\%$) sits nearer the
+one-share/greedy model ($46.02\%$, $2.4\sigma$ off the subset value
+$70.86\%$) --- the honest read: the pinned adversary's measured rate sits
+\emph{between} the two analytic models, consistent with a
+mixed/greedy-class strategy under the pinned constraint, and the table's
+figures are simulation measurements over the specific strategy
+implemented, not bounds over the full strategy space --- the analytic
+baselines are now stated alongside (subset-model and greedy-model
+columns), and the gap's closure (the exact strategy-space bound) is
+named future work.
 Under the pinned worst case (all three adversary validators seated in every
 round; \texttt{SIM-REPORT-PINNED.md}) the no-VDF bias tightens to
 $48.7\%$ ($+34.4$\,pp against the same fair share) while the VDF-blind
 regime stays at fair ($14.35\%$): the bias's \emph{existence} is
 seat-count-limited, and the VDF reduces it to the sampling-noise floor.
+\emph{Pinned mode's relationship to the eligibility rules, stated}
+(B.20): pinned measurements hold the adversary's seats \emph{by
+construction} (the seat-census instrument forces them), bypassing the
+DQP's containment --- under the suite's live rules a dragged trio at
+$|C_i - \T| = 3$\,s would sit in the WARNED band and lose eligibility
+within $e_s$ heights, so the pinned figures are the \emph{pre-containment}
+bias (what the adversary buys before the DQP acts), not the live-suite
+rate. The two readings measure different things by design: pinned =
+the capture class's own ceiling; sampled = the suite operating as
+deployed. Both are reported; neither is mislabeled.
 A methodological note: our first adversary evaluated
 $\mathrm{leader}(\mathrm{seed})$ while the protocol consumes
 $\mathrm{leader}(H(\mathrm{seed}))$; optimizing the wrong objective, it
