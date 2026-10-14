@@ -247,6 +247,30 @@ Separately: WARNED nodes "remain in the sortition pool" but are "excluded from c
 
 A Δt-wide window holding n timestamps ⇔ the n intervals [ts_i − Δt/2, ts_i + Δt/2] share a point. The cluster rule is therefore Marzullo with threshold q_w, and WTP is Lemma 1 under the substitution (m, f_s, ε_src) → (w, f_max, Δt/2). Lemma 2 becomes a one-line corollary; the paper gains a single mechanism checked by a single model.
 
-### C.22 State the median bound as tight; present the mid-range as the alternative
+The cluster mid-range (max + min)/2, equivalently the midpoint of the Marzullo intersection, is within Dt/2 of *every* cluster member, so its worst case is eps_src + dt_skew + **Dt/2** against **Dt** for the median. The trade-off is real (table in §B.8): under the all-merge +1.5 s attack the median errs by 2 ms and the mid-range by 749 ms; under the adaptive attack, 2000 ms versus 1000 ms. Neither dominates. Keep the median, add the tightness example, and note that with a millisecond-class Dt (§B.7) the difference becomes immaterial.
 
-The cluster mid-range (max + min)/2, equivalently the midpoint of t
+### C.28 Make the conditional structure of the capture analysis explicit (lines 158, 172-183, 301-316)
+
+The adversary model asserts f <= f_max per committee, then the capture paragraph says the assertion fails routinely. State it as: all committee-level results are conditional on f <= f_max; per height that condition fails with probability P_cap(phi) (binomial approximation; hypergeometric for finite pools); the suite's security is the conjunction of the conditional theorem and the sizing rule of §C.25.
+
+---
+
+## D. Verified correct
+
+- P_cap at w = 7: 3.334% (phi = 0.20), 17.330% (phi = 1/3), 16.821% (phi = 0.33), 28.979% (phi = 0.40).
+- Minimum w for the capture tail below 2^-40: 108, 416, 1208 (exact rational arithmetic; the preceding w fails in each case).
+- Theorem 1's example: honest {0, 0.5, 1.5, 2.0} + adversarial {2.5, 3.0, 3.5}, Dt = 2: largest window [1.5, 3.5], size 5, median 2.5.
+- Quorum identity q_w = floor(w/2) + 1 for all w.
+- 28.05 - 14.29 = 13.76 pp; 48.7 - 14.29 = 34.41 pp; "approximately 2x".
+- "Within 2 sigma" for 15.55%: 1.6 sigma at n = 2000.
+- Median absolute T error approximately 0.6 ms with no attack: median of seven N(0, 2 ms) has sd approximately 0.95 ms, median absolute approximately 0.64 ms; p99 approximately 2.2 ms and max approximately 3.1 ms over 2000 heights are consistent.
+- +1.95 ms pinned sub-Dt bias: expected maximum of four N(0, 2 ms) = 2.06 ms.
+- C3 arithmetic: DRIFTED at h = 22 after q = 3 dragged heights from h = 20; ACTIVE at h = 44 after r = 5 consistent heights from the h = 40 fix; 23 = 30 - 5 - 2 always-connected honest nodes.
+- Look-back k >= Delta_R + ceil(t_VDF / t_block) with t_block the minimum block time is the correct availability bound (slower blocks only help).
+- All twelve bibliography entries (venues, volumes, pages, years).
+
+---
+
+## E. Reproduction
+
+    python3 alarms_check.py > alarms_check-output.txt

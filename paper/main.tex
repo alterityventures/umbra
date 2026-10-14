@@ -374,7 +374,15 @@ random sortition at overall adversary share $\phi$, the per-height capture
 probability is the binomial tail $P_{\mathrm{cap}}(\phi)$ of
 Section~\ref{sec:suite} --- adversarially controlled heights accumulate at
 exactly that expected rate, so committee sizing (large $w$) is the knob, not
-drag resistance. We state this as an argued cost model, not a
+drag resistance. \emph{The claim's conditional form is the point}
+(C.28): every committee-level bound in this suite presumes
+$f \le f_{\max}$ for the committee \emph{at that height}; that premise
+fails with probability $P_{\mathrm{cap}}(\phi)$ per height (binomial in
+the infinite-pool reading, hypergeometric at finite pools), so the
+suite's security is the \emph{conjunction} --- condition failure rate
+driven negligible by the sizing rule, the sizing rule's meaning supplied
+by the conditional bounds; neither carries alone. We state this as an
+argued cost model, not a
 machine-checked theorem; the adaptive variant (corruption after sortition
 revelation) is excluded only by the sortition-secrecy assumption
 (Section~\ref{sec:limits}).
