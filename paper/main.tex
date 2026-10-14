@@ -266,8 +266,17 @@ gains the WARNED band (Section~\ref{sec:dqp}).}
 If at most $f_s$ of $m$ sources are faulty ($m \ge 2f_s{+}1$) and honest sources
 report true time within $\esrc$, then any point covered by $\ge m - f_s$
 sources is covered by $\ge m - 2f_s$ honest sources and hence lies within
-$\esrc$ of true time; so do the accepted interval and the fused clock. Moving
-the fused clock beyond $\esrc$ requires corrupting $f_s{+}1$ sources.
+$\esrc$ of true time; so do the accepted region and the fused clock. The
+budget splits (the default profile $m = 2f_s + 2$ makes the split
+\emph{asymmetric by one} --- C.26's feature, not an accident):
+\emph{safety} (every published clock is within $\esrc$ of true time)
+survives up to $m - f_s - 1$ corrupt sources; \emph{liveness} (an
+honest-only point reaches the threshold, so the node publishes) survives
+up to $f_s$ corrupt sources. These coincide only when $m = 2f_s{+}1$;
+at the default profile the safety budget is one source larger than the
+liveness budget --- a corrupt source can deny coverage (pushing the node
+to holdover, the availability class), but moving the published clock
+beyond $\esrc$ requires corrupting $m - f_s$ sources, not $f_s{+}1$.
 \end{lemma}
 
 This is the \emph{corrected} form. Our earlier drafts (and, we suspect, the
@@ -380,9 +389,18 @@ outside every admissible cluster depends on the honest spread (a node at
 $d$ contributes to a certificate exactly when some $\Dt$-window holds it
 and $q_w$ honest members --- for $d$ just above $\Dt$ with millisecond
 honest spread, a window anchored at the node still contains the honest
-honest spread; exclusion becomes reliable only for $|d| - \Dt$ well beyond
-the honest spread). Both effects are measured in
-Section~\ref{sec:sim}'s drag-band table.
+spread; exclusion becomes reliable only for $|d| - \Dt$ well beyond the
+honest spread). \emph{The WARNED class's validation status, stated
+exactly} (A.4): the transition-table's WARNED mechanics are
+\emph{specified}, not yet machine-checked (the DQP model's checked
+surface is the DRIFTED/quarantine class, Section~\ref{sec:formal}); the
+sim exercises the drag-band's \emph{physics} through the C3
+quarantine-hygiene rows (false-quarantine 0; the $+8$\,s captures
+entering DRIFTED at the modelled class) and the sampled-drag rows of
+Table~\ref{tab:wtp}, but the \emph{WARNED-band edge} specifically (the
+$d$-just-above-$\Dt$ case) has no dedicated table yet --- it is listed
+as \emph{unvalidated, specified-only} in the limitations, with the
+edge-table its named follow-up.
 
 \section{MSTF: Per-Node Time Fusion}\label{sec:mstf}
 
@@ -697,8 +715,10 @@ quarantine-trigger is not $|C_i - \T| > \Dq$ but
 (the same shape as A.3's $\Dw$-fix, at the $\Dq$-edge), so no honest
 node's error realisation can seat it in DRIFTED; the re-entry threshold
 inherits the same sum. The conservatism's cost is the adversary's
-quarantine-band headroom growing by $E_C + E_T$ (a bounded price,
-measured in Section~\ref{sec:sim}'s drag rows).
+quarantine-band headroom growing by $E_C + E_T$ (a bounded price: the
+C3 hygiene rows already run at this class --- zero false quarantines
+under the profile's errors --- and the headroom's own edge-table is the
+named follow-up, shared with the WARNED edge-table above).
 
 \section{CHT: Clock-Free Ordering}\label{sec:cht}
 
@@ -834,8 +854,11 @@ nodes at $3/21$, the sortition that seats the committee is itself a
 confound the tables must account for: the sampled runs of
 Table~\ref{tab:wtp} saw \emph{zero} adversarial seats in $26.1\%$ of
 heights, one seat in $48.4\%$, two in $22.3\%$, and all three in $3.3\%$
-(analytic hypergeometric: $27.4\% / 47.6\% / 22.4\% / 2.6\%$; census
-instrument \texttt{sim/umbra\_sim\_pinned.py}). The rows below are
+(exact hypergeometric: $27.4\% / 47.9\% / 22.1\% / 2.6\%$ --- two of the
+paper's prior ``analytic'' cells were miscomputed, caught in review and
+corrected here; \texttt{sim/umbra\_sim\_pinned.py} is the census
+instrument, and the sampled values sit within Monte-Carlo error of the
+exact column throughout). The rows below are
 therefore read \emph{through} that distribution, and
 Table~\ref{tab:pinned} re-runs every scenario with exactly
 $f_{\max}$ adversarial seats in every committee --- the worst case the
@@ -1087,6 +1110,15 @@ witnesses meet $q_w$ \emph{exactly}: one additional honest loss (delivery
 failure) NACKs the height (pinned Table~\ref{tab:pinned}). Margin against
 partial loss is bought with either larger committees or redundancy, both
 future work.
+\item \textbf{The WARNED band is specified-only.} The WARNED transitions
+(the state-machine of Section~\ref{sec:dqp}) are specified but not yet
+machine-checked or edge-tabled: the DQP model's checked surface is the
+DRIFTED/quarantine class, and the band's statistical edges (the
+$d$-just-above-$\Dt$ case, the threshold-headroom class) have named
+edge-tables as follow-up --- the honest statement of what is
+\emph{checked} vs what is \emph{specified} (the property-statement
+discipline: a claim names its own model-checked class or it is not
+model-checked).
 \item \textbf{The VDF is modeled as an evaluation-availability oracle}, not as
 a timed computation; with/without contrasts are the claim tested, not VDF
 internals.
