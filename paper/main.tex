@@ -1069,7 +1069,18 @@ adversary share (Section~\ref{sec:suite}); Claim~\ref{thm:drag}'s cost model
 is an argued committee-sampling analysis, not a machine-checked theorem, the
 adaptive-adversary window (sortition secrecy) is an assumption inherited
 from the VRF construction, and sizing $w$ for a negligible capture tail is
-a deployment requirement this paper states but does not itself size.
+a deployment requirement the closed-form rule now supplies
+(Section~\ref{sec:suite}: $w \ge 40\ln 2 / D(\tfrac12\|\phi)$ for any
+share $\phi$) --- with the \emph{adaptive} caveat named (Fable's B.8):
+sortition secrecy is the \emph{only} shield against an adversary that
+waits to drag its seated members after seeing the committee, the
+simulated worst case is the \emph{pinned} adversary (Table~\ref{tab:pinned}),
+and the 2000\,ms-mean adaptive-drag regime between them is simulated as
+an upper-middle bound, not the true worst case --- the drag cost's
+operational reading: \emph{adaptive capture costs the adversary its
+secrecy} (dragging reveals knowledge of the committee; the VRF
+construction's security contract prices that revelation, and pinned-mode
+measurements are what the adversary's revelation buys the defender).
 \item \textbf{Liveness margin at the toy profile is zero.} With
 $f = f_{\max}$ dragging or withholding, the remaining $w - f_{\max}$ honest
 witnesses meet $q_w$ \emph{exactly}: one additional honest loss (delivery
