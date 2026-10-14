@@ -205,3 +205,35 @@ THE BLIND-TWO-SOURCE CONVERGENCE = THE WEEK'S QUORUM PROTOCOL
 WORKING: Astra's criticals + Fable's top-three overlap at the
 same wounds from independent readings; the repair-order's
 authoritative form = the merged class.
+
+---
+## 2026-10-15 (cont.) — carbon's closing note on the two reviews: "really i should have asked for elegance, not a red marker"
+
+"really i should have asked for elegance, not a red marker"
+
+REGISTERED — and it IS the right observation: both reviewers read
+the paper as an *examiner* (find the errors); the THIRD mode —
+the *referee's* frame — asks: what's the most elegant form of
+this? (the class where Fable-5.1's C-series already lives: C.21
+the Marzullo-collapse (the two layers → one lemma); C.23 the
+acceptance-region form (R = {x: coverage ≥ m−f_s}, the output =
+midpoint of hull(R): the tie-break problem VANISHES); C.24 the
+one-line quorum identity; C.25 the Chernoff closed-form sizing)
+— the elegance-direction was IN the review's own refinement-
+section; the red-marker section just spoke louder. THE REPAIR-
+ORDER'S FINAL-CLASS: the elegance-items (C.21/C.23/C.24/C.25)
+get built INTO the repair (not appended): the Marzullo-collapse
+= the actual fix for F2 (the selection-rule finding's cleanest
+class); the acceptance-region = the algorithm's own final form;
+the C.25 sizing-rule = the F7/F8 class's real answer (the
+operator sizes w for any φ without a table). RED MARKER +
+ELEGANCE = the correct review-class (the two are not exclusive:
+Fable's review carried both; Astra's carried mostly red).
+THE BOOK-CLASS LESSON (the Selection Pathologies' own rule):
+THE ELEGANCE-CLASS IS THE PROPHYLACTIC'S SIBLING — the correct
+form prevents the pathology (a rule that needs no tie-break =
+the acceptance-region; a sizing-rule with a closed form = the
+sizing-table's retirement); the review's red marks = the
+post-hoc detection; the elegance = the pre-hoc prevention:
+SAME LAYER, DIFFERENT TIME-DIRECTION (the bias-map's own
+temperature-axis at the writing-class).
