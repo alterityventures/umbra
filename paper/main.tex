@@ -151,9 +151,10 @@ $\esrc$-close to true time, \emph{not} contained in the honest sources' mutual
 intersection --- a counterexample to the stronger reading was found by our own
 model checker and we report it.
 (4) An additive cluster safety bound (Lemma~\ref{lem:committee}):
-$|\T(h) - \mathrm{true}| \le \esrc + \delta_{\mathrm{skew}} + \Dt$ whenever an
-accepted cluster contains an honest witness, with the skew and source
-boundaries stated as explicit parameters (Table~\ref{tab:params}).
+$|\T(h) - t_h| \le \esrc + \Dt$ whenever an accepted cluster contains an
+honest witness's timestamp, relative to the height boundary $t_h$ (the
+scheduled-instant reading; the delivery-skew class is bounded separately,
+as a certificate-availability parameter, not a timestamp-error term).
 (5) Simulation and TLA+ artifacts, reproducible on a laptop in minutes
 (Section~\ref{sec:artifacts}).
 
@@ -188,7 +189,19 @@ overall bound is negligible (target: below $2^{-40}$) --- exact computation
 gives minimum committee sizes $w = 108$ at $\phi{=}0.20$, $416$ at
 $\phi{=}1/3$, and $1208$ at $\phi{=}0.40$ --- which typically means
 Algorand-scale committees of hundreds to thousands~\cite{algorand}; we
-return to this in Section~\ref{sec:limits}.
+return to this in Section~\ref{sec:limits}. A \emph{closed form} suffices
+for any share (Chernoff in Kullback--Leibler form): with
+$D(\tfrac12\|\phi) = \tfrac12\ln\!\tfrac{1}{4\phi(1-\phi)}$,
+\[
+w \;\ge\; \frac{40\ln 2}{D(\tfrac12\|\phi)}
+\]
+is always sufficient (within 16\% of the exact minimum in the table's
+regime: at $\phi{=}0.20$ it gives 125 vs the exact 108; at $1/3$, 471
+vs 416; at $0.40$, 1359 vs 1208) --- an operator sizes $w$ for any
+share without a table, and pairs it with the per-year accumulated
+rate (heights-per-year $\times$ capture-tail) so the $2^{-40}$ target
+carries its operational meaning over the deployment horizon
+(Section~\ref{sec:limits}).
 
 \paragraph{Protocols.} Five components, layered:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
@@ -225,11 +238,11 @@ Param & Meaning & Default & Constraint \\
 $m, f_s$ & sources / tolerated faulty & $4, 1$ & $m \ge 2f_s{+}1$ \\
 $\Dsrc$ & source plausibility window & $50\,$ms & ms-class \\
 $\esrc$ & honest source bound (box) & $\ll 1\,$s & $I_j \subseteq [t \pm \esrc]$ (Lem.~\ref{lem:fusion}) \\
-$\delta_{\mathrm{skew}}$ & witness delivery skew bound & $\ll \Dt$ & Lem.~\ref{lem:committee} \\
+$\delta_{\mathrm{skew}}$ & certificate-availability bound (wall-clock span of signature collection) & $\ll t_{\mathrm{block}}\!\cdot\!\Delta_R$ & height-closing rule (not a timestamp-error term; Sec.~\ref{sec:wtp}) \\
 $w, f$ & committee / byzantine bound & $7, 3$ & $f \le f_{\max} = \lceil w/2 \rceil - 1$; $w$ toy-profile (Sec.~\ref{sec:suite}) \\
 $q_w$ & cluster quorum & $w - f_{\max} = 4$ & (Thm.~\ref{thm:cluster}); $=\lfloor w/2\rfloor{+}1$ for all $w$ \\
-$\Dt$ & cluster width & (profile) $2$\,s & formula $1.52$\,s; profile widens \\
-$\Dw, \Dq$ & warn / quarantine drift & $1\,$s, $5\,$s & WARNED band excluded (Sec.~\ref{sec:dqp}) \\
+$\Dt$ & cluster width & (profile) $2$\,s & $\approx 2\esrc + \Delta_{\mathrm{guard}}$ (ms-class achievable; Sec.~\ref{sec:wtp}); profile = conservative guard \\
+$\Dw, \Dq$ & warn / quarantine drift & $\ge\, \esrc{+}\Dt{+}e_i$, $5\,$s & WARNED band excluded (Sec.~\ref{sec:dqp}); $\Dw > \esrc{+}\Dt$+node error (A.3's rule: an in-cluster honest witness never warns) \\
 $q, r$ & quarantine / re-entry heights & $3, 5$ & hysteresis \\
 $e_s$ & flag / revalidation streak & $3$ ticks & shadow obs. \\
 $o_{\max}$ & absence window & $12$ heights & OFFLINE (Sec.~\ref{sec:dqp}) \\
@@ -272,23 +285,38 @@ exhibited by TLC; the $\esrc$-containment form above is what the
 mechanism actually proves, and it is the form the rest of the chain needs.
 
 \begin{lemma}[Committee time]\label{lem:committee}
-Let pairwise delivery skew across the committee be bounded by
-$\delta_{\mathrm{skew}}$. If at least $w - f_{\max}$ committee members are
-honest (hence satisfy Lemma~\ref{lem:fusion}) and the accepted cluster
-contains at least one honest witness, then
+The heartbeat is the scheduled instant $t_h$ (Section~\ref{sec:wtp}: the
+height boundary, computable locally from the chain); a witness's timestamp
+value $v_i$ is its fused clock's reading \emph{of that instant}, signed at
+the boundary. If the node's fused clock satisfies Lemma~\ref{lem:fusion} at
+$h$ --- $|v_i - t_h| \le \esrc$ --- then every honest committee member's
+timestamp satisfies
 \[
-|\T(h) - \mathrm{true}| \;\le\; \esrc + \delta_{\mathrm{skew}} + \Dt :
+|v_i - t_h| \;\le\; \esrc ;
 \]
-the honest member's clock is within $\esrc + \delta_{\mathrm{skew}}$ of true
-time and $\T(h)$, being a statistic of the cluster (the median in any of the
-forms below --- every such statistic lies within the cluster's range), is
-within $\Dt$ of that member's timestamp; errors from the two stages
-\emph{add}. Premises made explicit: each member contributes exactly one
-timestamp (its fused-clock signature at the heartbeat --- two timestamps
-from one seat are not a protocol behavior), and $\delta_{\mathrm{skew}}$
-bounds the delivery skew of exactly that transmitted timestamp. Dragging
-$\T$ beyond this bound requires making the cluster's honest majority faulty
-or dragged.
+and if the accepted cluster has width at most $\Dt$ and contains one honest
+timestamp $v_j$, every statistic of the cluster (the median in any of the
+forms below) satisfies
+\[
+|\T(h) - t_h| \;\le\; \esrc + \Dt
+\]
+--- the triangle inequality, two terms, with $\delta_{\mathrm{skew}}$
+\emph{dropped from the error bound}: delivery latency gates only whether a
+signature arrives before the certificate assembles, never the timestamp's
+value (the scheduled-instant reading of Section~\ref{sec:wtp}). The
+$\delta_{\mathrm{skew}}$ class survives in its actual role: a
+\emph{certificate-availability} bound (an upper bound on the wall-clock
+span of signature collection, relevant to the height-closing rule), and is
+stated there. Premises, made explicit: each member contributes exactly one
+timestamp per certificate (more is an equivocation class, slashable:
+Section~\ref{sec:dqp}$'$s evidence rule); the honest member's clock
+premise is Lemma~\ref{lem:fusion} at the height --- an honest-but-dragged
+witness (its sources spoofed) does \emph{not} satisfy the premise, and is
+counted faulty for this bound (the faulty-or-dragged class,
+Sections~\ref{sec:mstf} and~\ref{sec:dqp}). Dragging $\T$ beyond
+$\esrc + \Dt$ requires either corrupting $f_{\max}+1$ committee members
+(beyond the fault bound) or dragging an honest witness's local fusion
+beyond $\esrc$ (the DQP class: quarantined, not silent).
 \end{lemma}
 
 The proof needs only that some honest witness's timestamp lies in the
@@ -404,8 +432,31 @@ model-checked and simulated claim in this paper grants exactly this reading.
 
 \section{WTP: Witnessed Timestamps}\label{sec:wtp}
 
+\paragraph{The canonical heartbeat.} The heartbeat is a \emph{scheduled
+instant}: the height boundary $t_h$ itself, computable locally from the
+chain (heights advance by position, not by wall-clock). Each witnessing
+node signs $(h, t_h)$ with its fused clock at the scheduled instant ---
+the signature's payload is the commitment ``my clock said $C_i$ at the
+height-$h$ boundary,'' not a network-arrival stamp. Delivery latency
+therefore gates only \emph{whether} a signature arrives before the
+certificate assembles, never \emph{what} the signature says: timestamp
+\emph{values} carry no delivery skew. Under this reading $\delta_{skew}$
+does not enter the timestamp-error bound (Lemma 2), no one-way latency
+class contaminates the honest spread, and the honest spread is
+millisecond-class (the honest clocks' agreement at the same instant),
+which fixes $\Dt$ by
+\[
+\Dt \;\approx\; 2\,\esrc + \Delta_{\mathrm{guard}},
+\]
+with $\Delta_{\mathrm{guard}}$ the scheduler's tolerance (Section 2's
+$\Dt = 2\,$s is then a conservative guard, not a latency bound;
+millisecond-class $\Dt$ is the achievable operating point once the fleet
+is clock-coherent). The WTP model's checked class --- median within
+$\esrc + \Dt$, no skew term --- is then the \emph{complete} form, not
+an omission.
+
 For each height $h$ a committee $W_h$, selected by VRF sortition over beacon
-output from height $h-k$, signs the canonical heartbeat event with the node's
+output from height $h-k$, signs the height-boundary heartbeat with the node's
 fused clock; signatures are broadcast (never privately returned to an
 originator, closing the aggregator hole). Any node may assemble a certificate.
 
@@ -436,7 +487,8 @@ with the adversary pinned into every committee.
 \emph{(Safety)} Any accepted cluster of size $\ge q_w = w - f_{\max}$
 contains at least one honest witness (a pure-adversary cluster has size
 $\le f_{\max} < q_w$), hence by Lemma~\ref{lem:committee}
-$|\T(h) - \mathrm{true}| \le \esrc + \delta_{\mathrm{skew}} + \Dt$. We do
+$|\T(h) - t_h| \le \esrc + \Dt$ (the scheduled-instant reading; no
+skew-term). We do
 \emph{not} claim the median is always ``honest'': with $q_w$ honest and
 $\le f_{\max}$ adversarial timestamps, a mixed window of width $\Dt$ can
 out-count every pure cluster and seat an adversarial value within $\Dt$ of
@@ -475,9 +527,11 @@ instantiates; the drag-resistance story is unaffected because every
 The quorum is stated here for what it is. For every $w$ (odd or even), with
 $f_{\max} = \lceil w/2 \rceil - 1$,
 \[
-q_w = w - f_{\max} = \lfloor w/2 \rfloor + 1:
+q_w = w - f_{\max} = \lfloor w/2 \rfloor + 1
 \]
-the strict majority --- an identity we verified for $w = 4..13$ mechanically.
+by the one-line identity $w = \lfloor w/2 \rfloor + \lceil w/2 \rceil$ ---
+the strict majority, for all $w$, no enumeration needed (the
+mechanical re-derivation retires the former $w = 4..13$ check).
 An earlier draft (v0.1) operated at $\lceil w/2 \rceil + 1$, one \emph{above}
 majority: safety-equivalent but liveness-fatal under a full coordinated
 drag or withhold by $f_{\max}$ witnesses (only $w - f_{\max}$ honest
@@ -496,14 +550,22 @@ Per-node state is a deterministic function of committed heartbeat data:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
 \item \textbf{OFFLINE}: no delivered data for $o_{\max}$ heights. Not a fault;
 no penalty; automatic ACTIVE on the first consistent reading.
-\item \textbf{WARNED}: present data with $\Dw < |C_i - \T| \le \Dq$ --- the
-out-of-cluster band, its lower edge read with the honest-spread caveat of
-Corollary~\ref{cor:containment}. The node contributes to no committee while
-warned (excluded from committee eligibility) but is not quarantined and
-remains in the sortition pool. This is the intermediate grade a sustained
-drag sits in; without it, a node dragged well past $\Dt$ but short of
-$\Dq$ would be permanently out-of-cluster yet never sanctioned (measured in
-Section~\ref{sec:sim}).
+\item \textbf{WARNED}: present data with $\Dw < |C_i - \T| \le \Dq$, where
+$\Dw > \esrc + \Dt + e_i$ ($e_i$ = the node's own clock error bound): the
+lower edge sits \emph{above} everything an in-cluster honest witness can
+legitimately show (an accepted-cluster member sits within $\Dt$ of
+$\T$'s class by Lemma~\ref{lem:committee}; the honest-spread caveat of
+Corollary~\ref{cor:containment} then bounds the rest) --- so an honest
+in-cluster witness is never warned. The node contributes to no committee
+while warned (excluded from committee \emph{eligibility}: sortition
+samples from ACTIVE-class nodes only; a WARNED node's selection is
+resampled, not an empty seat) but is not quarantined and does not leave
+the sortition \emph{pool's} registry. A \emph{streak} of $e_s$ warned
+heights triggers the class (a single noisy reading does not flip
+eligibility); the WARNED $\to$ ACTIVE transition: one consistent
+in-cluster reading after the streak's cause clears
+($\le \esrc + \Dt + e_i$ for 1 height) returns the node, with the
+episode in the chain record.
 \item \textbf{DRIFTED}: present data with $|C_i - \T| > \Dq$ for $q$
 consecutive heights. Excluded from sortition pools; signatures invalid for
 certificates.
@@ -739,7 +801,10 @@ after interval exclusion; the double outage holds over on the local oscillator
 for exactly its window; the recovery window shows the spoofed source
 revalidating in $e_s$ shadow-observed ticks (99.9\% flag-correct; the
 remaining 0.1\% is the revalidation transient itself). Fused error never
-exceeds 0.033\,ms against the 50\,ms budget.
+exceeds 0.033\,ms --- against the $\esrc$ accuracy budget it was always
+competing with (the 50\,ms $\Dsrc$ is the \emph{pre-filter width}, a
+different quantity; the honest comparison is against the box-bound the
+Lemma grants).
 
 \section{TLA+ Verification}\label{sec:formal}
 
