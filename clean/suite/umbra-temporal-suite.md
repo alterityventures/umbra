@@ -1,7 +1,12 @@
-# Umbra Temporal-Integrity Suite — Overview (v0.2)
+# Umbra Temporal-Integrity Suite — Overview (v0.2 / v0.2.1 Archive)
 
-Status: working draft · Hardware-agnostic by design · Supersedes the v0.1 drafts
-embedded in `~/umbra/umbra_wp1.txt`.
+Status: archived Phase-0 draft (v0.2.1) · Hardware-agnostic by design · Supersedes the v0.1 drafts embedded in `~/umbra/umbra_wp1.txt` · **Superseded for normative definitions and proofs by v0.5.0 (`../../paper/main.tex`)**.
+
+> **v0.5.0 Supersession Note (Authoritative Spec: `../../paper/main.tex`; Audit Trail: `../../CHANGELOG.md`)**
+> This document is preserved as the Phase-0 specification record referenced by `sim/umbra_sim.py` and `clean/review.md` (F-1–F-24). Later formal verification and mathematical reviews (v0.3.0–v0.5.0) refined the suite as follows:
+> - **Parameter table (§3):** Adds `ε_src` (per-source error bound), `δ_skew` (honest height-boundary availability skew), `o_max` (offline grace heights), and `k ≥ Δ_R + ⌈t_VDF / t_block⌉` (sortition look-back); tightens `Δ_w > ε_src + Δ_t + e_i` (replacing the unguarded `Δ_w = 1 s`); states `t_VDF ≥ 2Δ_R · t_block` in wall-clock units; clarifies `q_w = w − f_max = ⌊w/2⌋ + 1` (resolving v0.1's `⌈w/2⌉ + 1` F-20 stall).
+> - **Composition chain (§5):** Lemma 1 uses acceptance-region coverage `R = {x : N(x) ≥ m − f_s}` (`midpoint(hull(R))`) with holdover widening `Δ_src(τ) = Δ_src^(0) + ρτ` (`formal/MSTF_HOLD.tla`); Lemma 2 anchors WTP on the scheduled height-boundary instant `t_h` to give `|T(h) − t_h| ≤ ε_src + Δ_t` (separating `δ_skew` availability from timestamp error, replacing `max(ε_src, Δ_t/2)`); Claim 3 replaces the informal "superlinear drag" wording with exact hypergeometric/binomial capture tails and closed-form Chernoff sizing `w ≥ 40 ln 2 / D(1/2 ‖ φ)`.
+> - **Sub-protocols:** See the v0.5.0 supersession headers in `rfc-mstf-006.md`, `rfc-wtp-005.md`, `rfc-dqp-007.md`, `rfc-cht-008.md`, and `rfc-creb-002.md`.
 
 ## 1. What this suite is
 

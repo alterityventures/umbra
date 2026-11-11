@@ -1,8 +1,13 @@
-# RFC-CREB-002 (v0.2) — Commit-Reveal Entropy Beacon (drag-proof network randomness)
+# RFC-CREB-002 (v0.2 / v0.2.1 Archive) — Commit-Reveal Entropy Beacon (drag-proof network randomness)
 
-Status: working draft · Supersedes v0.1 "Commit-Reveal Entropy Binding"
-(see review F-3, F-4, F-12: grinding, last-revealer bias, enforcement split)
-Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3
+Status: archived Phase-0 draft (v0.2.1) · Supersedes v0.1 "Commit-Reveal Entropy Binding"
+(see review F-3, F-4, F-12: grinding, last-revealer bias, enforcement split) · **Superseded by v0.5.0 (`../../paper/main.tex` §6)**
+Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3 (v0.5.0 Table 1 in `../../paper/main.tex`)
+
+> **v0.5.0 Supersession Deltas (`../../paper/main.tex` §6)**
+> - **Self-certifying VRF shares (`RANDAO + VDF`):** Replaces two-phase commit-reveal of `H(sk_j ‖ Block_{t−1})` (whose `pk_j → sk_j` link lacked non-interactive public verification without revealing `sk_j`) with single-phase VRF-verifiable reveals `share_j(t) = VRF(sk_j, H("creb", t, Block_{t−1}))`, eliminating the commit phase.
+> - **Explicit wall-clock VDF & sortition look-back bounds:** Replaces unitless `t_VDF ≥ 2·Δ_R` with wall-clock `t_VDF ≥ 2Δ_R · t_block` and explicit committee look-back `k ≥ Δ_R + ⌈t_VDF / t_block⌉` heights so `E_{h−k}` is finalized before height `h`.
+> - **Scoped withholding claim:** States precisely that the VDF makes withholding *blind* (adversaries cannot condition reveal/withhold decisions on the post-VDF beacon output), while multi-seat skipping/resetting remains bounded only in combination with slashing.
 
 ## 1. Abstract and scope correction
 

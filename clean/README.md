@@ -1,26 +1,34 @@
 # Umbra — clean corpus README
 
-Reorganization of 2026-09-20, session with Hermes. Everything here derives from
-`../umbra_wp1.txt` (3,257-line LLM session transcript; preserved untouched as the
-source of record).
+Reorganization of 2026-09-20, session with Hermes (updated for v0.5.0 provenance).
+Everything in `clean/` derives from `../umbra_wp1.txt` (3,257-line LLM session
+transcript; preserved untouched as the v0.1 source of record).
+
+> **Authoritative v0.5.0 Specification:** `clean/suite/` preserves the Phase-0
+> (v0.2 / v0.2.1) markdown RFCs referenced by `review.md` (F-1–F-24) and
+> `../sim/umbra_sim.py`, each annotated with a v0.5.0 supersession header. For
+> normative formulas, proofs, and parameter bounds, see **`../paper/main.tex`**
+> (v0.5.0) and **`../CHANGELOG.md`**.
 
 ## Directory map
 
     umbra/
     ├── umbra_wp1.txt          ORIGINAL — untouched transcript, source of record
-    ├── tools/strip_wp.py      artifact stripper (chat scaffolding remover)
+    ├── CHANGELOG.md           v0.1 → v0.5.0 audit trail and repair log
+    ├── tools/
+    │   ├── strip_wp.py        artifact stripper (chat scaffolding remover)
+    │   └── package_submission.py  deterministic ePrint / arXiv bundle builder
     └── clean/
         ├── README.md          this file (provenance + mapping)
-        ├── review.md          in-depth RFC portfolio review: verdicts, F-1..F-23
+        ├── review.md          in-depth RFC portfolio review: verdicts, F-1..F-24
         │                     findings, ratification path
-        ├── suite/             THE LIVING WORK — temporal-integrity suite v0.2.1
-        │   ├── umbra-temporal-suite.md   overview: model, params, lemma chain,
-        │   │                            Phase-0 sim status (all criteria PASS)
-        │   ├── rfc-mstf-006.md           multi-source time fusion (rewritten)
-        │   ├── rfc-wtp-005.md            witnessed timestamp protocol (rewritten)
-        │   ├── rfc-dqp-007.md            drift quarantine (rewritten)
-        │   ├── rfc-cht-008.md            clock-free ordering/conformance (rewritten)
-        │   └── rfc-creb-002.md           commit-reveal beacon (rewritten)
+        ├── suite/             ARCHIVED PHASE-0 SUITE (v0.2.1 + v0.5.0 delta headers)
+        │   ├── umbra-temporal-suite.md   overview: model, params, lemma chain
+        │   ├── rfc-mstf-006.md           multi-source time fusion
+        │   ├── rfc-wtp-005.md            witnessed timestamp protocol
+        │   ├── rfc-dqp-007.md            drift quarantine
+        │   ├── rfc-cht-008.md            clock-free ordering/conformance
+        │   └── rfc-creb-002.md           commit-reveal beacon
         ├── deferred/verdicts.md  why the other 10 RFCs are parked + unpark
         │                        conditions (PoE, ZK, VRF, ENT, DPRT, AJRF,
         │                        SENT, EMSEC, LRW, DEB)
@@ -28,24 +36,27 @@ source of record).
             ├── white-paper-I.md      artifacts stripped, review warnings appended)
             ├── white-paper-II.md
             └── master-doc.md
-    └── sim/                   PHASE-0 VALIDATION (2026-09-20, all criteria PASS)
-        ├── umbra_sim.py        deterministic sim (seed 20260920): WTP/DQP/CHT/
-        │                       CREB/MSTF adversarial scenarios
-        └── SIM-REPORT.md       full results: criteria verdicts, attack tables,
-                                spec findings F-20/F-21/F-23, limitations
-    └── paper/                PREPRINT DRAFT (2026-09-20, built with tectonic)
-        ├── main.tex           "Byzantine-Robust Consensus Timestamping" — 9pp
-        ├── main.pdf           built output, all content verified post-build
+    └── sim/                   SIMULATION SUITE (deterministic seed 20260920, all PASS)
+        ├── umbra_sim.py        Phase-0 C1–C5 baseline → SIM-REPORT.md
+        ├── umbra_sim_pinned.py Seat census + pinned worst case → SIM-REPORT-PINNED.md
+        └── umbra_sim_v05.py    v0.5.0 hull(R)/holdover, tie-break, DQP → SIM-REPORT-V05.md
+    └── paper/                 AUTHORITATIVE v0.5.0 PREPRINT (built with tectonic)
+        ├── main.tex           "Byzantine-Robust Consensus Timestamping" (v0.5.0)
+        ├── main.pdf           built output, verified post-build
         └── README.md          build instructions + pre-submission checklist
-    └── formal/                TLA+ MODELS (2026-09-20, TLC v1.8.0, all verified)
-         ├── MSTF.tla/.cfg      fusion: pre-filter safety + corrected Lemma 1
-        │                      (144k states exhaustive; InvSpecClaim deliberately
-        │                      fails -> finding F-24, spec sentence corrected)
-        ├── WTP.tla/.cfg       cluster rule: liveness + safety over ALL
-        │                      timestamp assignments, any tie-break (3.9k states)
-        ├── DQP.tla/.cfg       state machine: no-false-quarantine, containment,
-        │                      re-entry (full state graph)
-        └── tla2tools.jar      TLC v1.8.0 (repo is tlaplus/tlaplus, not tlapack)
+    └── formal/                TLA+ MODELS (9 modules, 16 TLC configs incl. 7 controls)
+        ├── MSTF.tla/.cfg      fusion pre-filter + corrected Lemma 1 (144k states)
+        ├── MSTF_HOLD.tla/.cfg holdover widening Δ_src(τ) (69k states + control)
+        ├── WTP.tla/.cfg       cluster safety + liveness (3.9k states)
+        ├── WTP_LIVE.tla/.cfg  height liveness + premise-drop control
+        ├── DQP.tla/.cfg       v0.2.1 state machine
+        ├── DQP_LIVE.tla/.cfg  quarantine/re-entry temporal properties + control
+        ├── DQP_V05.tla/.cfg   v0.5.0 9-transition WARNED + rolling q-counter + control
+        ├── CHT.tla/.cfg       partial-synchrony leader ladder + control (CHT_V02.tla)
+        ├── CHT_CERT.tla/.cfg  q_w-quorum timeout certificates + control
+        ├── LIVENESS-GATE.md   16/16 formal property & negative-control inventory
+        ├── tlc-logs/          recorded TLC output logs for all 16 runs
+        └── tla2tools.jar      TLC2 2026.09.17.032053
 
 ## Provenance mapping (transcript -> clean corpus)
 
@@ -93,20 +104,14 @@ which.
 
 ## Next steps (from review §3)
 
-1. ~~Phase-0 simulation against suite overview §7 exit criteria~~ **DONE 2026-09-20
-   — all five criteria PASS** (sim/umbra_sim.py, deterministic seed 20260920; full
-   results in sim/SIM-REPORT.md). The sim surfaced and validated three spec
-   refinements now folded into the suite: F-20 (cluster quorum), F-21 (Marzullo
-   selection policy + streak flagging), F-23 (shadow revalidation).
+1. ~~Phase-0 simulation against suite overview §7 exit criteria~~ **DONE — all
+   suites PASS** (`sim/umbra_sim.py`, `sim/umbra_sim_pinned.py`, `sim/umbra_sim_v05.py`,
+   deterministic seed 20260920; reports in `sim/SIM-REPORT*.md`).
 2. ~~TLA+ models: MSTF fusion invariants, WTP cluster rule, DQP state machine~~
-   **DONE 2026-09-20 — all verified** (formal/*.tla, TLC v1.8.0 exhaustive):
-   MSTF pre-filter safety + corrected Lemma 1 (144k states); WTP liveness +
-   safety over every timestamp assignment and tie-break; DQP no-false-quarantine,
-   containment, re-entry. The model checker also refuted the v0.2 Lemma-1
-   sentence (finding F-24, spec corrected to ε_src-containment form).
-3. ~~arXiv/ePrint preprint of suite + simulation results~~ **DRAFTED 2026-09-20 —
-   paper/main.pdf** ("Byzantine-Robust Consensus Timestamping: A Composable
-   Temporal-Integrity Suite for Distributed Ledgers", 9pp, tectonic-built).
-   Awaiting Curtis's full read; pre-submission checklist in paper/README.md
-   (author line, Theorem-3 softening decision, drand citation check).
+   **DONE — 9 modules / 16 TLC configs verified** (`formal/*.tla`, TLC2
+   2026.09.17.032053 exhaustive; inventory in `formal/LIVENESS-GATE.md`).
+3. ~~arXiv/ePrint preprint of suite + simulation results~~ **READY FOR SUBMISSION
+   (v0.5.0) — `paper/main.pdf` & `submission/`** ("Byzantine-Robust Consensus
+   Timestamping: A Composable Temporal-Integrity Suite for Distributed Ledgers",
+   tectonic-built; submission bundles built by `tools/package_submission.py`).
 4. Then, and only then, standards conversation / any hardware thinking.

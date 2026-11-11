@@ -1,7 +1,12 @@
-# RFC-WTP-005 (v0.2) — Witnessed Timestamp Protocol
+# RFC-WTP-005 (v0.2 / v0.2.1 Archive) — Witnessed Timestamp Protocol
 
-Status: working draft · Supersedes v0.1 (see review F-1, F-2, F-13, F-15, F-16)
-Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3
+Status: archived Phase-0 draft (v0.2.1) · Supersedes v0.1 (see review F-1, F-2, F-13, F-15, F-16) · **Superseded by v0.5.0 (`../../paper/main.tex` §4)**
+Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3 (v0.5.0 Table 1 in `../../paper/main.tex`)
+
+> **v0.5.0 Supersession Deltas (`../../paper/main.tex` §4, `formal/WTP.tla`, `sim/umbra_sim_v05.py`)**
+> - **Scheduled height-boundary heartbeat `t_h`:** Witnesses timestamp the deterministic boundary instant `t_h` rather than arbitrary packet-arrival instants, cleanly separating honest delivery skew `δ_skew` (a certificate-availability condition) from the consensus timestamp error bound `|T(h) − t_h| ≤ ε_src + Δ_t`.
+> - **Minimal-occupied-width tie-break:** Tie-breaking among maximum-cardinality `Δ_t`-clusters selects minimal occupied width (`max − min` of cluster members) before earliest midpoint, defeating the `w = 7, f = 3` planted-cluster bias (`−2001.95 ms` → `−0.03 ms` in `sim/umbra_sim_v05.py`).
+> - **Equivocation slashing & sound witness definition:** Enforces at most one signed timestamp per witness seat per height (with equivocation slashing) and defines a *sound witness* explicitly; notes the algebraically exact identity `q_w = w − f_max = ⌊w/2⌋ + 1` for all `w` (`f_max = ⌈w/2⌉ − 1`).
 
 ## 1. Abstract
 

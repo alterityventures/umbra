@@ -1,7 +1,11 @@
-# RFC-CHT-008 (v0.2) — Clock-Free Ordering & Conformance (Chain-Position Ordering)
+# RFC-CHT-008 (v0.2 / v0.2.1 Archive) — Clock-Free Ordering & Conformance (Chain-Position Ordering)
 
-Status: working draft · Supersedes v0.1 (see review F-14: novelty claims rescoped)
-Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3
+Status: archived Phase-0 draft (v0.2.1) · Supersedes v0.1 (see review F-14: novelty claims rescoped) · **Superseded by v0.5.0 (`../../paper/main.tex` §4.1 & Appendix B)**
+Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3 (v0.5.0 Table 1 in `../../paper/main.tex`)
+
+> **v0.5.0 Supersession Deltas (`../../paper/main.tex` §4.1 & App. B, `formal/CHT_V02.tla`, `formal/CHT_CERT.tla`)**
+> - **FLP reconciliation (safety vs. liveness clocks):** Refutes the blanket v0.2 claim that consensus proceeds "with no time-based timeouts at all" (`formal/CHT_V02.tla` exhibits the 1-state silent-leader stall). Restates the conformance rule cleanly: **no *safety* decision (block validity, acceptance, ordering) reads a clock**, while **liveness-only local elapsed-time timers** depose silent leaders under standard partial synchrony (DLS88).
+> - **Quorum timeout certificates & empty-block force-close:** Specifies `q_w`-quorum timeout certificates (`formal/CHT_CERT.tla`) to advance the ranked-leader ladder and force-close stalled heights with an empty block without consulting consensus or wall-clock timestamps for safety.
 
 ## 1. Abstract
 

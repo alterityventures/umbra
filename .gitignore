@@ -20,3 +20,8 @@ formal/Trace.dump
 *.synctex.gz
 *.toc
 paper/*.log
+
+# Generated submission archives (rebuild deterministically via tools/package_submission.py)
+submission/*.pdf
+submission/*.tar.gz
+submission/*.zip

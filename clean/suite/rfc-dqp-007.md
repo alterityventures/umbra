@@ -1,7 +1,12 @@
-# RFC-DQP-007 (v0.2) — Drift Quarantine Protocol
+# RFC-DQP-007 (v0.2 / v0.2.1 Archive) — Drift Quarantine Protocol
 
-Status: working draft · Supersedes v0.1 (see review F-10, F-11, F-12)
-Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3
+Status: archived Phase-0 draft (v0.2.1) · Supersedes v0.1 (see review F-10, F-11, F-12) · **Superseded by v0.5.0 (`../../paper/main.tex` §5)**
+Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3 (v0.5.0 Table 1 in `../../paper/main.tex`)
+
+> **v0.5.0 Supersession Deltas (`../../paper/main.tex` §5, `formal/DQP_V05.tla`, `sim/umbra_sim_v05.py`)**
+> - **Guarded warn threshold & eligibility exclusion:** Sets `Δ_w > ε_src + Δ_t + e_i` (replacing the unguarded `Δ_w = 1 s`, which lay inside the `±2 s` WTP adversarial shift envelope) and renames `WARN` → `WARNED` (entered after `e_s` consecutive warn-band readings), excluding `WARNED` nodes from committee sortition eligibility.
+> - **Nine-transition deterministic state machine & rolling `q`-counter:** Replaces consecutive-only `badRun` (which an alternating adversary could reset via single warn-band or offline steps) with a rolling `q`-counter that quarantines alternating drifters while preserving zero false quarantines for honest nodes (`formal/DQP_V05.tla`).
+> - **Robust quarantine trigger:** Evaluates drift against combined uncertainty bounds `|C_i − T| > Δ_q + E_C + E_T` when per-reading uncertainty bounds are carried.
 
 ## 1. Abstract
 

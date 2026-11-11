@@ -1,7 +1,12 @@
-# RFC-MSTF-006 (v0.2) — Multi-Source Time Fusion
+# RFC-MSTF-006 (v0.2 / v0.2.1 Archive) — Multi-Source Time Fusion
 
-Status: working draft · Supersedes v0.1 (see review F-5, F-6, F-7, F-8, F-9)
-Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3
+Status: archived Phase-0 draft (v0.2.1) · Supersedes v0.1 (see review F-5, F-6, F-7, F-8, F-9) · **Superseded by v0.5.0 (`../../paper/main.tex` §3)**
+Suite: Umbra Temporal-Integrity Suite · Parameter table: overview §3 (v0.5.0 Table 1 in `../../paper/main.tex`)
+
+> **v0.5.0 Supersession Deltas (`../../paper/main.tex` §3, `formal/MSTF_HOLD.tla`, `sim/umbra_sim_v05.py`)**
+> - **Acceptance-region fusion:** Replaces atomic-subinterval Marzullo selection with the full acceptance region `R = {x : N(x) ≥ m − f_s}` and output `C_i = midpoint(hull(R))`, `e_i = ε_src` (or half-width bound), collapsing MSTF and WTP onto one coverage rule.
+> - **Holdover uncertainty widening:** Replaces static `±Δ_src` during oscillator holdover (`s_D`) with explicit linear drift widening `Δ_src(τ) = Δ_src^(0) + ρ·τ`, preventing pre-filter starvation when external references recover after prolonged jamming (`formal/MSTF_HOLD.tla`, 2 h starvation control in `sim/umbra_sim_v05.py`).
+> - **Pre-filter budget at `m = 2f_s + 2`:** Clarifies the safety/liveness budget split when one source is jammed and `f_s` sources spoof near the pre-filter edge.
 
 ## 1. Abstract
 

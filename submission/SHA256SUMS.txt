@@ -1,0 +1,4 @@
+a5bdb59ccf53741213d03bcbce5bcc16b959cfcc680dab3b05da34b5d246aad0  umbra-v0.5.0-eprint.pdf
+9170af4404dbeba5c3046a678652deb94cb2072845dd6b52e77de843b3f16b6e  umbra-v0.5.0-arxiv-src.tar.gz
+ce382f72c42488d6f5876daf3502c081dad4c76065ea1253ffac5ed51c99f7eb  umbra-v0.5.0-artifacts.zip
+9d929d880fee55c5dc41e5adb361a13a8aa3150dbc2c8a863e9252809fbcdb0d  umbra-v0.5.0-artifacts-lite.tar.gz
