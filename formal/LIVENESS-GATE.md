@@ -96,8 +96,26 @@ EXTENDS chain; identical state counts = the paper's cited numbers.)
 | WTP_LIVE under WTP_LIVE_CTRL.cfg (WF premise DROPPED) | LiveGate | **VIOLATED (as designed)** — log control-WTP_LIVE_CTRL-EXPECTED-VIOLATION.log | `ts = <-1,-1,-1,-5,-5>`: three present in-band honest witnesses, D = {} and no fair-loss, so they are never delivered; only adversarial −5 values visible → max delivered-window count 2 < qW → never accepts. **Fair-loss is load-bearing** |
 | DQP_LIVE under DQP_LIVE_CTRL.cfg (stream premise DROPPED) | BareProgress `[]<>(state # DRIFTED)` | **VIOLATED (as designed)** — log control-DQP_LIVE_CTRL-EXPECTED-VIOLATION.log | Dragged reads force DRIFTED (state 103) once badRun reaches q; then an all-Warn stream holds the node there forever — the machine never releases without healthy evidence. **The data assumption is load-bearing** (a timer-releasing machine would be a false-negative factory) |
 
-Outcome matrix: 9/9 runs as designed — 3 originals PASS, 3 gate
-properties PASS, 3 controls FIRE.
+Outcome matrix (v0.4.0 base): 9/9 runs as designed — 3 originals PASS, 3 gate
+properties PASS, 3 controls FIRE (+ `MSTF-CLAIMTRACE.cfg` F-24 trace = 10/10).
+
+### 3d. v0.5.0 extension layer (new modules; originals untouched)
+
+| Module | Properties checked | Stated liveness / domain premise | Outcome | Domain |
+|---|---|---|---|---|
+| `MSTF_HOLD.tla` | `TypeOK`, `InvHonestKeptWidened`, `InvReacquireLive`, `InvRegionSafety`, `InvHullMidpointSafety` | Static exhaustive check of acceptance-region `hull(R)` midpoint safety + holdover widening `DeltaSrc(tau) = DeltaSrc0 + rho*tau` | **PASS** — 69,120 distinct states, no error, 45s (`tlc-logs/MSTF_HOLD-positive.log`) | `m=4, fS=1, T=0, eps=1, DeltaSrc0=2, rho=1, MaxTau=3, FaultRange=4, need=3` |
+| `CHT_CERT.tla` | `TypeOK`, `InvBeaconBeforeUse`, `InvCertifiedStep`, `InvNoByzantineSkip`, `PropLadderAdvances`, `PropChainProgress`, `PropNoDeadWait` | WF on `LocalTick`, `HonestSignTimeout(j)`, `LadderAdvance`, `SkipHeight`, `ProposeLive`, `BeaconArrive`; `NetworkTick` and `AdvSignTimeout` unfair | **PASS** — 824 distinct states (2,472 temporal product states), no error, <1s (`tlc-logs/CHT_CERT-positive.log`) | `w=5, fMax=2, qW=3, lMax=3, TimeoutTicks=2, kDelay=2` |
+| `DQP_V05.tla` | `TypeOK`, `InvNoFalsePos`, `InvNoFalseWarn`, `InvSingleWarnGrace`, `InvContainment`, `InvReentry`, `EvQuarantine`, `EvWarnExclusion`, `EvAltQuarantine`, `EvRelease` | `WF_vars(FeedStep)`; 9-transition machine with `e_s` warn streak, `ACTIVE`-only eligibility, and rolling `badCount` | **PASS** — 401 distinct states (1,604 temporal product states), no error, <1s (`tlc-logs/DQP_V05-positive.log`) | `eS=3, q=3, r=5, OMax=12` |
+
+### 3e. v0.5.0 negative controls (expected-violation runs; logs shipped in `tlc-logs/`)
+
+| Control | Property | Outcome | What the counterexample IS |
+|---|---|---|---|
+| `MSTF_HOLD` under `MSTF_HOLD_CTRL.cfg` (widening DROPPED: fixed `DeltaSrc0`) | `InvNoHoldoverDeadlockFixed` (`RegionFixed # {}`) | **VIOLATED (as designed)** — `tlc-logs/control-MSTF_HOLD_CTRL-EXPECTED-VIOLATION.log` | `tau = 2, est = 3, lo = <-1,-1,-1,-4>, hi = <0,0,0,-4>`: fixed window `[1, 5]` rejects all three honest sources -> `RegionFixed = {}` (holdover starvation deadlock). **Widening `Delta_src(tau)` is load-bearing** |
+| `CHT_CERT` under `CHT_CERT_CTRL.cfg` (`WF` on `HonestSignTimeout` DROPPED) | `PropLadderAdvances` | **VIOLATED (as designed)** — `tlc-logs/control-CHT_CERT_CTRL-EXPECTED-VIOLATION.log` | Byzantine nodes `4, 5` sign early (`sigs = {4, 5}`), reaching `fMax = 2 < qW = 3`; without honest timeout signatures, `HasQuorumCert` never holds and `adv = 1` forever. **Quorum timeout certification is load-bearing** |
+| `DQP_V05` under `DQP_V05_CTRL.cfg` (`SpecLegacyReset`: `Warn` resets `badCount = 0`) | `EvAltQuarantine` | **VIOLATED (as designed)** — `tlc-logs/control-DQP_V05_CTRL-EXPECTED-VIOLATION.log` | 2-state cycle alternating `Dragged` (`badCount = 1, state = WARNED`) and `Warn` (`badCount = 0, state = WARNED`): node toggles forever without entering `DRIFTED`. **Rolling `q`-counter is load-bearing** |
+
+Full suite matrix (v0.5.0): **16/16 runs as designed** (6 static/ gate + 3 v0.5.0 modules PASS; 7 negative controls FIRE).
 
 ## 4. Deltas disclosed (additive design; originals untouched)
 

@@ -66,10 +66,37 @@ Criticals closed:
 
 Artifacts: the sim re-run green post-repair (C1–C5 identical to the
 paper's tables, byte-identical C2, quarantines = 0); the A.3/Δt
-annotations carried into `sim/umbra_sim.py`'s profile comments.
-Build: clean, 196.4 KB. Commits f913d70..7fa7512 (17),
-the reformat 7fa7512..bdc1e27+ (strip-pass: the reviewer-tags
-retired from reader-facing prose; the ledger keeps them).
+annotations carried into `sim/umbra_sim.py`'s profile comments; dead
+shadowed `mstf_run` removed from `sim/umbra_sim.py` (`SIM-REPORT.md`
+verified byte-identical).
+v0.5.0 artifact & manuscript verification pass (2026-11-11):
+- **New TLA+ modules & controls (`formal/`, 16/16 runs as designed)**:
+  - `MSTF_HOLD.tla` (69,120 states) + `MSTF_HOLD_CTRL.cfg`: checks
+    acceptance-region `hull(R)` midpoint safety, re-acquisition liveness
+    under `Delta_src(tau) = Delta_src^(0) + rho*tau`, and the fixed-window
+    holdover starvation deadlock (`RegionFixed = {}`).
+  - `CHT_CERT.tla` (824 states / 2,472 temporal product states) +
+    `CHT_CERT_CTRL.cfg`: checks `q_w`-quorum timeout certificates on CHT
+    ladder steps (`InvNoByzantineSkip`, `InvCertifiedStep`, plus all three
+    temporal liveness properties; dropping honest signature fairness stalls
+    at `f_max < q_w`).
+  - `DQP_V05.tla` (401 states / 1,604 temporal product states) +
+    `DQP_V05_CTRL.cfg`: checks the 9-transition `WARNED` eligibility machine
+    with `e_s` streak and rolling `badCount` (`EvAltQuarantine` catches
+    alternating `Warn`/`Dragged` toggles; legacy reset control exhibits the
+    2-state evasion cycle).
+- **New companion simulation (`sim/umbra_sim_v05.py` → `sim/SIM-REPORT-V05.md`)**:
+  verifies `hull(R)` C5 accuracy + 4 pre-filter metrics + 2-hour 10 ppm TCXO
+  holdover starvation control (0.0% vs 100.0% re-acquisition), WTP
+  minimal-occupied-width tie-break vs planted cluster (-2001.95 ms vs -0.03 ms,
+  100% defeat) + 2x2 form/quorum ablation, and DQP `WARNED`-band edge table
+  (16.1% 5-cluster overlap at +2.0005 s; 0% false warnings) + alternating-node
+  containment.
+- **Manuscript polish (`paper/main.tex` → `paper/main.pdf`)**: repaired all
+  tag-strip punctuation/parenthesis scars and leaked reviewer codenames,
+  fixed Table 1's 465 pt page overflow (wrapping `p{}` columns; 0 page-boundary
+  warnings), reconciled all formal/simulation citations with the checked
+  artifacts, and rebuilt `main.pdf` cleanly via `tectonic`.
 
 ## v0.4.0 — the repair pass (2026-10-09; kanban t_2be4fa53)
 

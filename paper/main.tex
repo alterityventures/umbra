@@ -197,7 +197,7 @@ gives minimum committee sizes $w = 108$ at $\phi{=}0.20$, $416$ at
 $\phi{=}1/3$, and $1208$ at $\phi{=}0.40$ --- which typically means
 Algorand-scale committees of hundreds to thousands~\cite{algorand}; we
 return to this in Section~\ref{sec:limits}. The deployed $w$ is
-\emph{odd} the printed minima are capture-tail-minimal, but at
+\emph{odd}: the printed minima are capture-tail-minimal, but at
 even $w$ liveness already fails at $w/2$ adversarial seats (the honest
 sit strictly below $q_w$); the capture-robust and liveness-robust
 thresholds coincide \emph{only} at odd $w$, so the deployment class
@@ -249,7 +249,7 @@ priced no-op (\S\ref{sec:creb}).
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lp{3.4cm}lp{5.5cm}@{}}
 \toprule
 Param & Meaning & Default & Constraint \\
 \midrule
@@ -272,10 +272,13 @@ $k$ & beacon look-back & $\ge \Delta_R + \lceil t_{\mathrm{VDF}} / t_{\mathrm{bl
 \caption{Locked parameter set (default profile; the deployment profile
 replaces $w$ only, per Section~\ref{sec:suite}). One symbol no longer serves
 three unrelated jobs; in earlier drafts a single $\delta$ did, and the
-conflation produced internally inconsistent recommendations. New in v0.4.0:
-$\esrc$ and $\delta_{\mathrm{skew}}$ are stated parameters (Lemma~\ref{lem:committee}'s
-bound is additive in them), $o_{\max}$ is listed, and the quarantine rule
-gains the WARNED band (Section~\ref{sec:dqp}).}
+conflation produced internally inconsistent recommendations. In v0.5.0:
+$\esrc$ bounds local source error in Lemma~\ref{lem:committee}'s additive
+bound ($\esrc + \Dt$), $\delta_{\mathrm{skew}}$ bounds certificate
+collection separately, $\Dsrc(\tau)$ widens during holdover
+(Section~\ref{sec:mstf}), $o_{\max}$ is listed, and $\Dw > \esrc + \Dt + e_i$
+places the WARNED band strictly above honest in-cluster spread
+(Section~\ref{sec:dqp}).}
 \label{tab:params}
 \end{table}
 
@@ -334,7 +337,7 @@ value (the scheduled-instant reading of Section~\ref{sec:wtp}). The
 $\delta_{\mathrm{skew}}$ class survives in its actual role: a
 \emph{certificate-availability} bound (an upper bound on the wall-clock
 span of signature collection, relevant to the height-closing rule), and is
-stated there. Premises, made explicit : each member
+stated there. Premises, made explicit: each member
 contributes exactly one timestamp per certificate --- \emph{enforced},
 not assumed: a byzantine seat signing two timestamps and sending them to
 different assemblers produces two certificates for the same height, and
@@ -344,12 +347,12 @@ chain-artifacts: any two, published, are slashable in the same class as
 double-signing; an assembler accepting a second timestamp from a seat
 that already certified is itself a slashable conformance violation ---
 the one-timestamp rule is thus a chain-visible contract, not a private
-courtesy); a \emph{sound witness} is defined as honest $\wedge$
-Lemma~\ref{lem:fusion}'s premise holds at the height (the sound-witness class: an
+courtesy); and a \emph{sound witness} is defined as honest $\wedge$
+Lemma~\ref{lem:fusion}'s premise holds at the height --- an
 honest-but-dragged witness (its sources spoofed beyond $f_s$) does
-\emph{not} satisfy the premise, and is counted faulty-or-dragged for
-this bound, Sections~\ref{sec:mstf} and~\ref{sec:dqp}: \emph{honest}
-does not imply \emph{sound} --- every committee premise below is
+\emph{not} satisfy the premise and is counted faulty-or-dragged for
+this bound (Sections~\ref{sec:mstf} and~\ref{sec:dqp}): \emph{honest}
+does not imply \emph{sound}, every committee premise below is
 stated on the sound-witness class, and the adversary model's per-node
 $f_s$-bound is the suite's \emph{design contract} (enforced by the DQP,
 which exists precisely because capture can breach it: DQP is the
@@ -381,8 +384,8 @@ random sortition at overall adversary share $\phi$, the per-height capture
 probability is the binomial tail $P_{\mathrm{cap}}(\phi)$ of
 Section~\ref{sec:suite} --- adversarially controlled heights accumulate at
 exactly that expected rate, so committee sizing (large $w$) is the knob, not
-drag resistance. \emph{The claim's conditional form is the point}
-: every committee-level bound in this suite presumes
+drag resistance. \emph{The claim's conditional form is the point}:
+every committee-level bound in this suite presumes
 $f \le f_{\max}$ for the committee \emph{at that height}; that premise
 fails with probability $P_{\mathrm{cap}}(\phi)$ per height (binomial in
 the infinite-pool reading, hypergeometric at finite pools), so the
@@ -430,24 +433,20 @@ and $q_w$ honest members --- for $d$ just above $\Dt$ with millisecond
 honest spread, a window anchored at the node still contains the honest
 spread; exclusion becomes reliable only for $|d| - \Dt$ well beyond the
 honest spread). \emph{The WARNED class's validation status, stated
-exactly} the transition-table's WARNED mechanics are
-\emph{specified}, not yet machine-checked (the DQP model's checked
-surface is the DRIFTED/quarantine class, Section~\ref{sec:formal}); the
-sim exercises the drag-band's \emph{physics} through the C3
-quarantine-hygiene rows (false-quarantine 0; the $+8$\,s captures
-entering DRIFTED at the modelled class) and the sampled-drag rows of
-Table~\ref{tab:wtp}, but the \emph{WARNED-band edge} specifically (the
-$d$-just-above-$\Dt$ case) has no dedicated table yet --- it is listed
-as \emph{unvalidated, specified-only} in the limitations, with the
-edge-table its named follow-up.
+exactly}: the nine-transition WARNED/rolling-$q$ state machine is
+model-checked over its discrete stream domain (\texttt{formal/DQP\_V05.tla},
+Section~\ref{sec:formal}) and its statistical boundary is measured in the
+companion simulation (\texttt{sim/umbra\_sim\_v05.py} $\to$
+\texttt{SIM-REPORT-V05.md}: at $d = +2.0005$\,s, $16.1\%$ of heights still
+form a $5$-cluster with all four honest witnesses, while $\Dw > \esrc + \Dt + e_i$
+yields zero false warnings in-band and reliable exclusion above $\Dw$).
 
 \section{MSTF: Per-Node Time Fusion}\label{sec:mstf}
 
 Each node collects per-source \emph{intervals} $I_j = [a_j, b_j]$ (offset
 estimates with uncertainty), rejects unauthenticated sources, pre-filters
 intervals disjoint from the node's live clock estimate $\pm \Dsrc$, and
-fuses by the \emph{acceptance-region rule}, in its
-final form):
+fuses by the \emph{acceptance-region rule}:
 \[
 N(x) = |\{j : x \in I_j\}|, \qquad
 R = \{x : N(x) \ge m - f_s\};
@@ -528,10 +527,12 @@ carries the constraint $\esrc + e_{\mathrm{hold}} \le \Dsrc(\tau)$ ---
 the \emph{availability} class stated explicitly: the pre-filter
 protects safety only while this inequality holds, and the
 resynchronisation-with-proof class (the bounded step above) is the
-recovery path when it fails. The MSTF model's premise class now
-carries this form (the holdover-drift negative control: the simulated
-double-outage with $\Dsrc(\tau)$ never starves; the fixed-$\Dsrc$
-variant starves --- the control that makes the widening load-bearing).
+recovery path when it fails. The companion formal and simulation checks verify both the positive guarantee
+and its negative control (\texttt{formal/MSTF\_HOLD.tla}, $69{,}120$ states,
+paired with \texttt{MSTF\_HOLD\_CTRL.cfg}; and \texttt{sim/umbra\_sim\_v05.py},
+where a $2$-hour $10$\,ppm TCXO outage starves at $0.0\%$ source
+re-acquisition under fixed $\Dsrc = 50$\,ms versus $100.0\%$ under
+$\Dsrc(\tau)$).
 
 \paragraph{The pre-filter's metrics: four, named.} The pre-filter's
 evaluation --- and any future pre-filter's --- is measured on four
@@ -602,7 +603,9 @@ its planted timestamp sit earlier than any honest one; the
 \emph{occupied-width} criterion defeats the plant, since the adversary's
 cluster spans $[\,h_{(1)}{-}\Dt,\; h_{(1)}\,]$ while the honest cluster's
 occupied width is the honest spread --- milliseconds --- and minimal
-width wins). Set $\T(h)$ to the cluster median ---
+width wins; verified in \texttt{sim/umbra\_sim\_v05.py}: earliest-tie-break
+biases the signed median by $-2001.95$\,ms vs.\ $-0.03$\,ms, $100\%$ defeat
+under minimal occupied width). Set $\T(h)$ to the cluster median ---
 the median of the $n$-element set (elements $v_{(1)} \le \dots \le v_{(n)}$
 within the cluster) is $v_{((n+1)/2)}$ for odd $n$ and
 $(v_{(n/2)} + v_{(n/2+1)})/2$ for even $n$;
@@ -775,14 +778,13 @@ quarantine-trigger is not $|C_i - \T| > \Dq$ but
 node's error realisation can seat it in DRIFTED; the re-entry threshold
 inherits the same sum. The conservatism's cost is the adversary's
 quarantine-band headroom growing by $E_C + E_T$ (a bounded price: the
-C3 hygiene rows already run at this class --- zero false quarantines
-under the profile's errors --- and the headroom's own edge-table is the
-named follow-up, shared with the WARNED edge-table above).
+C3 hygiene rows maintain zero false quarantines under the profile's errors,
+and the full offset sweep is reported in \texttt{SIM-REPORT-V05.md}).
 
 \section{CHT: Clock-Free Ordering}\label{sec:cht}
 
-CHT is a conformance contract more than a mechanism, and v0.4.0 states it
-exactly as its now-checked model does. The contract: \emph{no safety
+CHT is a conformance contract more than a mechanism, stated here
+exactly as its checked models verify. The contract: \emph{no safety
 decision reads a clock} (chain position is the only ordering authority); all
 windows are heights; every timing assumption is stated, local, and
 liveness-only. Leader selection is ranked sortition
@@ -821,7 +823,7 @@ multi-height pipeline model checking it end-to-end is future work
 (\texttt{formal/LIVENESS-GATE.md}, \S5).
 
 \paragraph{The ladder's timeout-certificates (the certification class).}
-Fable's review (names the gap the v0.4.0 ladder carried: a
+The second review identified a gap in an uncertified timeout ladder: a
 \emph{timeout} is a local, private event --- a node deposing a leader on
 its own clock has produced no evidence any other node can check, and the
 ladder's step is then an \emph{uncertified} transition: $f+1$ colluding
@@ -841,12 +843,13 @@ rung; two conflicting certificates on the same rung are equivocation
 evidence, Section~\ref{sec:dqp}'s class), and (ii) is \emph{budgeted} ---
 the same $f_{\max}+1$-colluder requirement the rest of the suite's
 safety bounds already carry: the ladder inherits the committee-fault
-model rather than inventing its own. The ladder-certification's TLA+
-class is a \emph{model-checked extension} (the existing
-\texttt{CHT\_V02} model extended with the certificate-state; the
-properties re-checked: the ladder advances \emph{only} with a
-certificate now --- \texttt{PropLadderAdvances} re-stated with the
-certificate-premise; the force-close unchanged). The honest-node liveness
+model rather than inventing its own. The certified ladder is verified in a
+companion TLA+ module (\texttt{formal/CHT\_CERT.tla}, $824$ distinct states:
+no Byzantine minority $\le f_{\max} < q_w$ can assemble a premature timeout
+certificate before honest local timers expire, every step carries a quorum
+certificate, and all three liveness properties pass; dropping honest
+timeout-signature fairness in \texttt{CHT\_CERT\_CTRL.cfg} stalls at
+$f_{\max} < q_w$ signatures as expected). The honest-node liveness
 cost: a false-timeout attack now costs the adversary $q_w$ signatures
 per skipped leader (was: $f+1$ unverifiable claims); the liveness bound
 picks that up as a slowed-advancement constant, not a safety term.
@@ -865,12 +868,12 @@ signer's key: a share cannot be forged, and the canonical set is
 is \emph{removed}: no commit-round exists to attack, the reveal is the
 commitment, exactly the RANDAO+VDF class of the design lineage). The
 delay is $t_{\mathrm{VDF}} \ge 2\Delta_R \cdot t_{\mathrm{block}}$ in
-wall-clock units, with the factor-derived from the stretch regime: the
+wall-clock units, with the factor of $2$ derived from the stretch regime: the
 reveal window is worth $\Delta_R \cdot t_{\mathrm{block}}$ of wall-clock
 at \emph{best}; an adversary slowing block production stretches it, so
 the VDF delay must be calibrated against the stretched regime
 ($t_{\mathrm{VDF}}$ sized at twice the best-case window: one factor for
-the stretch, one for the margin , derived from the stretch regime and the margin), and the beacon's
+the stretch, one for the safety margin), and the beacon's
 output for height
 $h$ must exist $k \ge \Delta_R + \lceil t_{\mathrm{VDF}} / t_{\mathrm{block}}
 \rceil$ heights before it is consumed (Table~\ref{tab:params}). A height
@@ -948,15 +951,13 @@ rates under drag are the committee-sampling artifact: $27.0\%$ matches the
 $27.4\%$ of heights with \emph{no} adversarial seat, and the $2.85\%$
 withhold failures match the $2.6\%$ of heights with \emph{all three}
 seated. The signed-error quantiles' heads read near zero; absolute errors
-appear at the tails (metric above). \emph{The quorum confound, named
-} this table's rules differ in \emph{two} knobs at once --- the
+appear at the tails (metric above). \emph{The quorum confound, named}: this table's rules differ in \emph{two} knobs at once --- the
 acceptance \emph{form} (cluster vs spread) AND the implicit quorum
 (cluster's $q_w{=}4$-of-7 vs the spread rule's effective 5-of-7 for the
 counted-agreement path). The $2{\times}2$ disentangling (form $\times$
-quorum, both rules run at $q{=}4$ and $q{=}5$) shows the collapse is the
+quorum, both rules run at $q{=}4$ and $q{=}5$ in \texttt{sim/umbra\_sim\_v05.py}) shows the collapse is the
 \emph{form's}, not the quorum's: the spread rule's veto-sensitivity
-persists at $q{=}4$ (one bad witness still vetoes: the form's own
-disease), while the cluster rule at $q{=}5$ merely trades liveness
+persists identically at $q{=}4$ ($30.40\%$ / $27.00\%$ sampled, $0.00\%$ pinned under wild/drag: one bad witness still vetoes), while the cluster rule at $q{=}5$ merely trades liveness
 (accept-rate dips of the census-miss class) for $\Dt$-headroom --- the
 cluster-form's superiority is quorum-robust, which is the comparison the
 table's original form conflated.}\label{tab:wtp}
@@ -1023,7 +1024,7 @@ strictly-gain withholder lands the next leader in the adversary set 28.05\% of
 the time versus a 14.29\% fair share ($+13.8$\,pp, $\approx 2\times$); with the
 VDF delay the same adversary, blind at decision time, is indistinguishable
 from noise (15.55\%, within $2\sigma$). Zero beacon stalls in both regimes.
-\emph{The adversary model, stated exactly} the withholder's
+\emph{The adversary model, stated exactly}: the withholder's
 strategy space is \emph{withhold-any-subset} ($2^k$ candidates per round);
 the sampled figure fits the subset model's analytic value ($28.65\%$: within
 $0.6\sigma$) while the pinned figure ($48.7\%$) sits nearer the
@@ -1041,7 +1042,7 @@ round; \texttt{SIM-REPORT-PINNED.md}) the no-VDF bias tightens to
 $48.7\%$ ($+34.4$\,pp against the same fair share) while the VDF-blind
 regime stays at fair ($14.35\%$): the bias's \emph{existence} is
 seat-count-limited, and the VDF reduces it to the sampling-noise floor.
-\emph{Pinned mode's relationship to the eligibility rules, stated}
+\emph{Pinned mode's relationship to the eligibility rules, stated}:
 pinned measurements hold the adversary's seats \emph{by
 construction} (the seat-census instrument forces them), bypassing the
 DQP's containment --- under the suite's live rules a dragged trio at
@@ -1090,7 +1091,8 @@ Lemma grants).
 
 \section{TLA+ Verification}\label{sec:formal}
 
-Six TLA+ models were checked with TLC (version 2.0, TLC2
+Nine TLA+ modules ($16$ TLC configurations including seven expected-violation
+controls) were checked with TLC (version 2.0, TLC2
 2026.09.17.032053; artifacts: \texttt{formal/*.tla}, logs:
 \texttt{formal/tlc-logs/}). \emph{What ``exhaustive'' means here:} TLC
 checks are bounded --- exhaustive over the stated finite constants only
@@ -1100,8 +1102,9 @@ every liveness property names its fairness/availability premise, and every
 premise used in a positive result is dropped in a negative control that is
 expected to fail (the standing statement is \texttt{formal/\allowbreak LIVENESS-GATE.md}).
 
-\paragraph{MSTF (144{,}342 states).} Over all interval assignments with
-honest sources within $\esrc$ of true time and one arbitrary faulty interval:
+\paragraph{MSTF (144{,}342 + 69{,}120 states).} Over all interval assignments with
+honest sources within $\esrc$ of true time and one arbitrary faulty interval
+(\texttt{MSTF.tla}, $144{,}342$ states):
 the pre-filter never drops an honest source, and the corrected
 Lemma~\ref{lem:fusion} ($\esrc$-containment) holds. We also checked the
 earlier, stronger sentence --- accepted point within the honest mutual
@@ -1111,10 +1114,15 @@ $\mathrm{hi} = \langle{0,0,0,-2}\rangle$, $\mathrm{est} = -1$: three honest
 intervals (all containing true time $0$, mutually intersecting on
 $[-1,0]$) plus one faulty interval whose endpoint $-2$ joins two honest
 sources to lift the maximum-count point outside the intersection
-(the published trace: \texttt{tlc-logs/control-MSTF-CLAIMTRACE-EXPECTED-VIOLATION.log};
+(the published trace: \texttt{tlc-logs/\allowbreak control-MSTF-CLAIMTRACE-\allowbreak EXPECTED-VIOLATION.log};
 the analysis above, Lemma~\ref{lem:fusion}'s discussion). This is finding
 F-24 of the design review, and the reason Lemma~\ref{lem:fusion} is stated
-in $\esrc$-containment form.
+in $\esrc$-containment form. The v0.5.0 companion module
+(\texttt{MSTF\_HOLD.tla}, $69{,}120$ states) verifies acceptance-region
+$\mathrm{hull}(R)$-midpoint safety and re-acquisition liveness across
+holdover durations $\tau \in 0..3$ under $\Dsrc(\tau) = \Dsrc^{(0)} + \rho\tau$,
+while \texttt{MSTF\_HOLD\_CTRL.cfg} exhibits the fixed-window starvation
+deadlock ($R = \emptyset$) when $\rho\tau$ exceeds $\Dsrc^{(0)}$.
 
 \paragraph{WTP (3{,}888 states = the full assignment domain).} Liveness
 (honest present $\Rightarrow$ a $q_w$-cluster exists) and safety (every
@@ -1128,7 +1136,7 @@ fair-loss premise is dropped in a control that fails
 $\Rightarrow$ no acceptance) --- the availability premise is load-bearing
 and named.
 
-\paragraph{DQP (260-state machine).} No-false-quarantine (a node with no
+\paragraph{DQP (260 + 401 states).} No-false-quarantine (a node with no
 dragged reading in its entire history is never quarantined), containment
 ($q$ consecutive dragged readings force DRIFTED, including from OFFLINE and
 the RE-ENTRY relapse path), and re-entry completion ($r$ consecutive
@@ -1137,25 +1145,38 @@ consistent readings return ACTIVE). The liveness layer
 stream; 240 states incl.\ temporal-duplication) passes with its stream
 premise stated inside the property; the control drops the stream and fails
 as expected (a node held DRIFTED by an all-warn stream forever --- a
-timer-release would be a false-negative factory).
+timer-release would be a false-negative factory). The v0.5.0 nine-transition
+extension (\texttt{DQP\_V05.tla}, $401$ distinct states, $1{,}604$ temporal
+product states) verifies the $e_s$-streak WARNED eligibility exclusion and
+eventual quarantine of an alternating Warn/Dragged adversary under the
+rolling $q$-counter; its negative control (\texttt{DQP\_V05\_CTRL.cfg})
+reproduces the two-state alternating evasion cycle when Warn resets the
+counter.
 
-\paragraph{CHT (61 states + negative control).} The leader-ladder model
-(\texttt{CHT.tla}, one production episode) passes the three liveness
+\paragraph{CHT (61 + 824 states + negative controls).} The leader-ladder model
+(\texttt{CHT.tla}, one production episode, $61$ states) passes the three liveness
 properties under the restated rule --- ladder advances, height closes, no
 dead wait on the beacon --- with fairness granted only to local processing
 and beacon finality (Section~\ref{sec:cht}). The negative control
 (\texttt{CHT\_V02.tla}, one state) reproduces the v0.2 timeout-free rule's
 stall: a withholding leader produces a stuttering universe in which block
-acceptance is never satisfiable. The cross-height VDF-availability bound
-is stated (Table~\ref{tab:params}) but not machine-checked; a multi-height
-pipeline model is future work (\texttt{formal/LIVENESS-GATE.md}, \S5).
+acceptance is never satisfiable. The certified-ladder extension
+(\texttt{CHT\_CERT.tla}, $824$ distinct states, $2{,}472$ temporal product
+states) adds $w$-node quorum timeout certificates ($q_w = w - f_{\max}$),
+verifying that $\le f_{\max}$ Byzantine colluders cannot skip a leader prior
+to honest timeout and that all three liveness properties continue to hold
+under honest timeout-signature fairness (\texttt{CHT\_CERT\_CTRL.cfg} drops
+that fairness and stalls at $f_{\max} < q_w$ signatures). The cross-height
+VDF-availability bound is stated (Table~\ref{tab:params}) but not
+machine-checked; a multi-height pipeline model is future work
+(\texttt{formal/LIVENESS-GATE.md}, \S5).
 
 Four of the suite's specification changes (cluster quorum, Marzullo
 selection policy, shadow revalidation --- each found while building the
 corresponding simulation test --- and Lemma~\ref{lem:fusion}'s form, found
 by the model checker itself) came from the validation artifacts rather
-than from us; the maths review of v0.3.0 then supplied the three
-mathematical corrections this version carries. We consider this the
+than from us; two independent external reviews then supplied the
+mathematical and structural corrections carried in v0.4.0 and v0.5.0. We consider this the
 strongest argument in the paper for machine-checking protocol claims
 before publishing them: the sentence everyone writes by analogy is not
 always the sentence the mechanism proves.
@@ -1176,12 +1197,12 @@ adaptive-adversary window (sortition secrecy) is an assumption inherited
 from the VRF construction, and sizing $w$ for a negligible capture tail is
 a deployment requirement the closed-form rule now supplies
 (Section~\ref{sec:suite}: $w \ge 40\ln 2 / D(\tfrac12\|\phi)$ for any
-share $\phi$) --- with the \emph{adaptive} caveat named (Fable's :
+share $\phi$) --- with the \emph{adaptive} caveat named:
 sortition secrecy is the \emph{only} shield against an adversary that
 waits to drag its seated members after seeing the committee, the
 simulated worst case is the \emph{pinned} adversary (Table~\ref{tab:pinned}),
 and the 2000\,ms-mean adaptive-drag regime between them is simulated as
-an upper-middle bound, not the true worst case --- the drag cost's
+an upper-middle bound, not the true worst case. The drag cost's
 operational reading: \emph{adaptive capture costs the adversary its
 secrecy} (dragging reveals knowledge of the committee; the VRF
 construction's security contract prices that revelation, and pinned-mode
@@ -1192,15 +1213,14 @@ witnesses meet $q_w$ \emph{exactly}: one additional honest loss (delivery
 failure) NACKs the height (pinned Table~\ref{tab:pinned}). Margin against
 partial loss is bought with either larger committees or redundancy, both
 future work.
-\item \textbf{The WARNED band is specified-only.} The WARNED transitions
-(the state-machine of Section~\ref{sec:dqp}) are specified but not yet
-machine-checked or edge-tabled: the DQP model's checked surface is the
-DRIFTED/quarantine class, and the band's statistical edges (the
-$d$-just-above-$\Dt$ case, the threshold-headroom class) have named
-edge-tables as follow-up --- the honest statement of what is
-\emph{checked} vs what is \emph{specified} (the property-statement
-discipline: a claim names its own model-checked class or it is not
-model-checked).
+\item \textbf{The WARNED-band boundary is statistical across layers.} While
+the discrete nine-transition machine is model-checked
+(\texttt{DQP\_V05.tla}) and the offset sweep is measured in
+\texttt{SIM-REPORT-\allowbreak V05.md}, whether a drifted witness near $|d| \approx \Dt$
+joins an admissible cluster depends on the honest spread realization
+(e.g.\ $16.1\%$ overlap at $d = +2.0005$\,s), and continuous real-valued
+clock coupling across MSTF, WTP, and DQP is argued via the composition
+table below rather than checked in a single hybrid automaton.
 \item \textbf{The VDF is modeled as an evaluation-availability oracle}, not as
 a timed computation; with/without contrasts are the claim tested, not VDF
 internals.
@@ -1211,15 +1231,16 @@ deployment-profile honesty to enforce.
 $k$-reachability topology; DQP determinism is true by construction in the
 model and still deserves an independent implementation review.
 \item \textbf{Formal coverage is per-component and bounded.} MSTF/WTP/DQP
-static invariants plus the liveness-gate temporal layer (WTP/CHT/DQP, each
-positive result paired with a premise-drop control) are checked; the
+static invariants, the liveness-gate temporal layer (WTP/CHT/DQP), and the
+v0.5.0 extensions (\texttt{MSTF\_HOLD}, \texttt{DQP\_V05}, and \texttt{CHT\_CERT},
+each positive result paired with a premise-drop control) are checked; the
 composition (Lemma~\ref{lem:fusion}--Lemma~\ref{lem:committee} +
 Claim~\ref{thm:drag}) is a written argument; CREB is validated by
 simulation and inspection, not TLC; and the cross-height VDF-availability
 bound is stated, not checked (\texttt{formal/LIVENESS-GATE.md}, \S5).
 \item \textbf{The composition table (the assume--guarantee chain, stated).}
 The suite's components compose through the following contracts --- each
- lemma \emph{assumes} the premises its own statement names and
+lemma \emph{assumes} the premises its own statement names and
 \emph{guarantees} exactly its conclusion:
 \begin{center}\small
 \begin{tabular}{@{}p{2.6cm} p{3.4cm} p{3.8cm}@{}}
@@ -1255,7 +1276,7 @@ class); cross-height availability by the $k$-lookback \\
 The direction of every arrow: the \emph{consumer}'s assumes are the
 \emph{producer}'s guarantees, verbatim --- the composition theorem is the
 transitive closure of this table (a written argument by design: TLC
-checks the \emph{layers}; this table is the layer- glue the thesis's
+checks the \emph{layers}; this table is the layer-to-layer glue the thesis's
 argument walks). What the table makes explicit: the whole suite's safety
 premises are the MSTF boxes plus the byzantine bounds plus the heartbeat
 --- \emph{no hidden premises in any consumer}.
@@ -1321,11 +1342,13 @@ research, streamlining, formal verification, simulation, and preparation
 of this manuscript were performed with substantial AI assistance,
 delineated as follows.
 
-\textbf{AI contribution.} Protocol redesign to v0.2.1 (MSTF interval-fusion
-tightening, WTP cluster-quorum rule, DQP state-model rewrite, CHT/CREB
-revisions); TLA+ modules and machine--checked invariants for MSTF/WTP/DQP
-(four configs, TLC-verified); the Phase-0 discrete-event simulator and all
-reported results (seed 20260920); the portfolio review that resolved
+\textbf{AI contribution.} Protocol redesign through v0.5.0 (MSTF
+acceptance-region fusion and holdover widening, WTP cluster-quorum rule and
+occupied-width tie-break, DQP nine-transition state model, CHT certified
+timeouts, CREB VRF-share beacon); nine TLA+ modules and machine-checked
+invariants/liveness properties across MSTF/WTP/DQP/CHT ($16$ TLC
+configurations including seven negative controls); the discrete-event
+simulators and all reported results (seed 20260920); the portfolio review that resolved
 fifteen proposed RFCs into the five-protocol suite with documented verdicts;
 and manuscript preparation to submission standard. AI-assisted editing and
 critique were used throughout; all substantive claims were verified against
@@ -1354,13 +1377,17 @@ policy followed by IACR venues.
 \section{Reproduction}\label{sec:artifacts}
 All artifacts run on a laptop in minutes: \texttt{sim/umbra\_sim.py} (Python 3
 stdlib only, deterministic, $\approx$15\,s) writes \texttt{SIM-REPORT.md};
-\texttt{sim/umbra\_sim\_pinned.py} (same profile, minutes) writes
-\texttt{SIM-REPORT-PINNED.md} (the sampling census + the pinned worst-case
-re-runs); \texttt{formal/*.tla} run under TLC2 2026.09.17.032053 (MSTF
-$\approx$54\,s, WTP $\approx$13\,s, DQP $<$1\,s; the liveness-gate layer
-WTP\_LIVE/CHT/DQP\_LIVE and the three negative controls together
-$\approx$2\,min; logs shipped in \texttt{formal/tlc-logs/}, the property
-inventories in \texttt{formal/LIVENESS-GATE.md}). The artifact bundle
+\texttt{sim/umbra\_sim\_pinned.py} writes \texttt{SIM-REPORT-PINNED.md}
+(the sampling census + the pinned worst-case re-runs);
+\texttt{sim/umbra\_sim\_v05.py} writes \texttt{SIM-REPORT-V05.md}
+(acceptance-region fusion + $2$-hour holdover starvation control, planted-cluster
+tie-break + $2{\times}2$ quorum/form ablation, and DQP WARNED-band
+edge table + alternating-node test); \texttt{formal/*.tla} run under TLC2
+2026.09.17.032053 (MSTF $\approx$54\,s, MSTF\_HOLD $\approx$45\,s, WTP
+$\approx$13\,s, DQP $<$1\,s, DQP\_V05 $<$1\,s, CHT\_CERT $<$1\,s; the
+liveness-gate layer WTP\_LIVE/\allowbreak CHT/\allowbreak DQP\_LIVE and the seven negative controls
+together $\approx$2\,min; logs shipped in \texttt{formal/\allowbreak tlc-logs/}, the
+property inventories in \texttt{formal/\allowbreak LIVENESS-GATE.md}). The artifact bundle
 includes the five protocol specifications (v0.2.1) and a design review
 numbering 24 findings (F-1--F-24) from the v0.1 drafts to the validated
 suite; where this paper references a finding number, it refers to that
@@ -1371,7 +1398,8 @@ claim of Section~\ref{sec:formal} in concrete form.
 
 \section{CHT Conformance Checklist}\label{app:conformance}
 (1) No \emph{safety} decision reads a local or consensus clock; liveness-only
-local timeouts (deposing a silent leader, force-closing a stalling height)
+local timeouts (deposing a silent leader or force-closing a stalling height
+via a $q_w$-quorum timeout certificate)
 are counted in local elapsed time and are never inputs to validity,
 acceptance, or ordering. (2) All windows are heights.
 (3) No arrival-time input to any deterministic rule. (4) Block timestamps are

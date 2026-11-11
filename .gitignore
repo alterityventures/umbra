@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# TLC transient state & trace dumps (keep formal/tlc-logs/*.log tracked)
+formal/states/
+formal/*_TTrace_*
+formal/Trace.dump
+
+# TeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+paper/*.log

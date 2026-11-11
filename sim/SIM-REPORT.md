@@ -2,7 +2,7 @@
 
 Run: 2026-09-20 · seed 20260920 · suite spec v0.2.1 (q_w revision, F-20) ·
 parameters: m=4/f_s=1, w=7/f=3, delta_src=50 ms, delta_t=2 s,
-delta_w=1 s, delta_q=5 s, q=3, r=5, o_max=12, Delta_R=8 heights.
+delta_w=1 s (legacy band; v0.5.0 paper carries the A.3-corrected delta_w > eps_src + dt + e_i), delta_q=5 s, q=3, r=5, o_max=12, Delta_R=8 heights.
 
 ## Exit criteria verdicts (suite overview §7)
 

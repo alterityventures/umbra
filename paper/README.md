@@ -9,17 +9,21 @@ hbox warnings).
 
 ## Status of this draft
 
-- **v0.4.0** (2026-10-09): the repair pass from the external maths review —
-  additive safety bound, quorum rule stated as the majority it is, honest
-  committee sizing (toy-profile labeling + exact deployment sizing numbers),
-  CHT rewritten around the checked models, VDF constraints in Table 1,
-  citation repairs, the pinned-adversary simulation
-  (`../sim/umbra_sim_pinned.py` → `SIM-REPORT-PINNED.md`). Every fix is
-  itemized per review finding in `../CHANGELOG.md`; the blind
-  second-family review record lives there too.
-- Suite specs remain v0.2.1 (`../clean/suite/`); Phase-0 sim numbers and
-  TLA+ verification results are pulled from the actual artifacts
-  (`../sim/SIM-REPORT.md`, `../formal/` runs), not re-derived.
+- **v0.5.0** (repaired + artifact-verified): incorporates both external
+  mathematics-and-design reviews (v0.3.0 and v0.4.0), collapsing MSTF and WTP
+  onto the shared acceptance-region coverage rule, separating certificate
+  availability (`delta_skew`) from timestamp error (`eps_src + Delta_t`) via
+  the scheduled height-boundary heartbeat `t_h`, adding holdover widening
+  `Delta_src(tau)`, WTP minimal-occupied-width tie-breaking, DQP nine-transition
+  `WARNED` eligibility exclusion + rolling `q`-counter, CHT quorum timeout
+  certificates, and CREB VRF-verifiable shares (`RANDAO + VDF`).
+- **Artifacts verified (16/16 TLC runs + 3 Python simulation suites)**:
+  - `../sim/umbra_sim.py` → `SIM-REPORT.md` (Phase-0 C1–C5 baseline)
+  - `../sim/umbra_sim_pinned.py` → `SIM-REPORT-PINNED.md` (seat census + pinned worst case)
+  - `../sim/umbra_sim_v05.py` → `SIM-REPORT-V05.md` (`hull(R)` + 2h holdover starvation control, planted-cluster tie-break + 2x2 quorum/form ablation, `WARNED` edge table + alternating-node test)
+  - `../formal/*.tla` (9 modules, 16 configs incl. 7 premise-drop negative controls; inventory in `../formal/LIVENESS-GATE.md`).
+- Suite prose specs in `../clean/suite/` remain archived at v0.2.1; `main.tex`
+  is the authoritative v0.5.0 specification.
 - Author line: Curtis Fox + the AI Contribution Disclosure section
   (IACR "Substantial AI contribution" designation).
 - Intended venues (in order of fit): ePrint (IACR) first for timestamping;

@@ -1,0 +1,97 @@
+TLC2 Version 2026.09.17.032053 (rev: 142d0ba)
+Running breadth-first search Model-Checking with fp 124 and seed 8112929765736595269 with 8 workers on 8 cores with 3641MB heap and 64MB offheap memory [pid: 64389] (Mac OS X 26.7.2 aarch64, Homebrew 26.0.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/curtisfox/umbra/formal/CHT_CERT.tla
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/Integers.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/FiniteSets.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/TLC.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/_TLCTrace.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/Naturals.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/Sequences.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/w2/nccr98550ds_3sjbftlc51s80000gn/T/tlc-16086026247715415489/TLCExt.tla (jar:file:/Users/curtisfox/umbra/formal/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module CHT_CERT
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module CHT_CERT
+Starting... (2026-11-11 23:32:25)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-11 23:32:25.
+Progress(30) at 2026-11-11 23:32:25: 2,897 states generated, 824 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 824 total distinct states at (2026-11-11 23:32:25)
+Error: Temporal property PropLadderAdvances was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ tickT = 0
+/\ skipDone = FALSE
+/\ rounds = 0
+/\ beaconReady = FALSE
+/\ sigs = {}
+/\ adv = 1
+/\ blockAccepted = FALSE
+/\ certRungs = {}
+
+State 2: <AdvSignTimeout(5) line 85, col 3 to line 88, col 86 of module CHT_CERT>
+/\ tickT = 0
+/\ skipDone = FALSE
+/\ rounds = 0
+/\ beaconReady = FALSE
+/\ sigs = {5}
+/\ adv = 1
+/\ blockAccepted = FALSE
+/\ certRungs = {}
+
+State 3: <NetworkTick line 64, col 3 to line 66, col 84 of module CHT_CERT>
+/\ tickT = 0
+/\ skipDone = FALSE
+/\ rounds = 1
+/\ beaconReady = FALSE
+/\ sigs = {5}
+/\ adv = 1
+/\ blockAccepted = FALSE
+/\ certRungs = {}
+
+State 4: <LocalTick line 78, col 3 to line 81, col 85 of module CHT_CERT>
+/\ tickT = 1
+/\ skipDone = FALSE
+/\ rounds = 1
+/\ beaconReady = FALSE
+/\ sigs = {5}
+/\ adv = 1
+/\ blockAccepted = FALSE
+/\ certRungs = {}
+
+State 5: <AdvSignTimeout(4) line 85, col 3 to line 88, col 86 of module CHT_CERT>
+/\ tickT = 1
+/\ skipDone = FALSE
+/\ rounds = 1
+/\ beaconReady = FALSE
+/\ sigs = {4, 5}
+/\ adv = 1
+/\ blockAccepted = FALSE
+/\ certRungs = {}
+
+State 6: <LocalTick line 78, col 3 to line 81, col 85 of module CHT_CERT>
+/\ tickT = 2
+/\ skipDone = FALSE
+/\ rounds = 1
+/\ beaconReady = FALSE
+/\ sigs = {4, 5}
+/\ adv = 1
+/\ blockAccepted = FALSE
+/\ certRungs = {}
+
+State 7: Stuttering
+Finished checking temporal properties in 00s at 2026-11-11 23:32:25
+2897 states generated, 824 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 30.
+Finished in 00s at (2026-11-11 23:32:25)
+Trace exploration spec path: /Users/curtisfox/umbra/formal/CHT_CERT_TTrace_1794400345.tla
